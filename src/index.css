@@ -117,8 +117,8 @@ body {
 /* 연도 슬라이더 (native) */
 /*
  * range 핸들은 의사 요소(::-webkit-slider-thumb, ::-moz-range-thumb)라 Tailwind 유틸로 꾸밀 수 없어 여기서만 쓴다.
- * input 자체(트랙)는 투명하고 클릭을 받지 않으며, 핸들만 클릭을 받는다 → 겹친 두 input의 핸들을 모두 잡을 수 있다.
- * 트랙·선택 구간·핸들 숫자는 YearRangeSlider.tsx에서 따로 그린다.
+ * input 자체(트랙)는 투명하고 클릭을 받지 않으며, 핸들만 클릭을 받는다 → 겹친 input의 핸들을 모두 잡고, 그 아래 구간 버튼도 누를 수 있다.
+ * 트랙·구간·핸들 숫자는 YearRangeSlider.tsx에서 따로 그린다.
  */
 .year-range-input {
   appearance: none;
@@ -150,6 +150,13 @@ body {
   border-radius: 9999px;
   background: var(--color-ink);
   cursor: pointer;
+}
+/* 4핸들 실험: 맞닿은 구간이 모두 선택 해제된 핸들은 회색(시안 1700·2000) */
+.year-range-input[data-active='false']::-webkit-slider-thumb {
+  background: var(--color-track);
+}
+.year-range-input[data-active='false']::-moz-range-thumb {
+  background: var(--color-track);
 }
 /* 키보드 포커스 링: 대륙 탭·버튼과 같은 모양(검정 2px, 2px 띄움) */
 .year-range-input:focus-visible {

@@ -6,7 +6,7 @@ import YearRangeSlider from '../components/YearRangeSlider'
 import { PLACES } from '../data/places'
 import { filterPlaces, INITIAL_FILTER, type PlaceFilter } from '../lib/filterPlaces'
 
-// 섹션 3 / R4: 대륙 + 연도 범위로 장소 카드를 거른다.
+// 섹션 3 / R4: 대륙 + 연도 구간(4핸들 실험)으로 장소 카드를 거른다.
 const PlacesSection = () => {
   // 필터 값만 state로 둔다. 결과는 PLACES와 필터에서 매번 계산(CONVENTIONS 3번).
   const [filter, setFilter] = useState<PlaceFilter>(INITIAL_FILTER)
@@ -37,9 +37,8 @@ const PlacesSection = () => {
           onChange={(continent) => setFilter((current) => ({ ...current, continent }))}
         />
         <YearRangeSlider
-          from={filter.from}
-          to={filter.to}
-          onChange={(from, to) => setFilter((current) => ({ ...current, from, to }))}
+          eras={filter.eras}
+          onChange={(eras) => setFilter((current) => ({ ...current, eras }))}
         />
       </div>
 

@@ -1,11 +1,30 @@
 import { describe, expect, it } from 'vitest'
 import { PLACES } from '../data/places'
-import { filterPlaces, INITIAL_FILTER, YEAR_MAX, YEAR_MIN, type PlaceFilter } from './filterPlaces'
+import {
+  filterPlaces,
+  INITIAL_ERAS,
+  INITIAL_FILTER,
+  YEAR_MAX,
+  YEAR_MIN,
+  type Era,
+  type PlaceFilter,
+} from './filterPlaces'
 
 const idsFor = (filter: PlaceFilter) => filterPlaces(PLACES, filter).map((place) => place.id)
 
+// 구간을 직접 정한 필터(대륙 All). selected: 구간마다 선택 여부
+const erasFilter = (boundaries: number[], selected: boolean[]): PlaceFilter => ({
+  continent: 'All',
+  eras: selected.map((isSelected, index): Era => ({
+    id: `era-${index + 1}`,
+    from: boundaries[index] ?? YEAR_MIN,
+    to: boundaries[index + 1] ?? YEAR_MAX,
+    isSelected,
+  })),
+})
+
 describe('filterPlaces', () => {
-  it('초기값(All, 1000~2000)이면 모든 장소를 데이터 순서대로 돌려준다', () => {
+  it('초기값(All, 구간 전부 선택)이면 모든 장소를 데이터 순서대로 돌려준다', () => {
     expect(idsFor(INITIAL_FILTER)).toEqual(PLACES.map((place) => place.id))
   })
 
@@ -28,40 +47,65 @@ describe('filterPlaces', () => {
     expect(idsFor({ ...INITIAL_FILTER, continent })).toEqual(expected)
   })
 
+  // 장소 연도: 1173 pisa, 1406 forbidden-city, 1555 saint-basils, 1632 taj-mahal, 1882 sagrada, 1930·1935·1959
   it.each([
     {
-      name: '양 끝 연도와 같으면 포함',
-      from: 1930,
-      to: 1935,
-      expected: ['fallingwater', 'empire-state-building'],
+      name: '시안 상태(첫 구간만)',
+      boundaries: [1000, 1300, 1700, 2000],
+      selected: [true, false, false],
+      expected: ['pisa'],
     },
-    { name: 'from = to = 장소 연도면 그 장소만', from: 1173, to: 1173, expected: ['pisa'] },
-    { name: 'from이 1 크면 제외', from: 1174, to: 1405, expected: [] },
-    { name: 'to가 1 작으면 제외', from: 1000, to: 1172, expected: [] },
     {
-      name: '중간 범위',
-      from: 1400,
-      to: 1700,
-      expected: ['saint-basils-cathedral', 'taj-mahal', 'forbidden-city'],
+      name: '떨어진 두 구간',
+      boundaries: [1000, 1300, 1700, 2000],
+      selected: [true, false, true],
+      expected: [
+        'pisa',
+        'sagrada-familia',
+        'fallingwater',
+        'empire-state-building',
+        'sydney-opera-house',
+      ],
     },
-  ])('연도 범위: $name ($from~$to)', ({ from, to, expected }) => {
-    expect(idsFor({ continent: 'All', from, to })).toEqual(expected)
+    {
+      name: '구간 양 끝 연도와 같으면 포함',
+      boundaries: [1000, 1173, 1406, 2000],
+      selected: [false, true, false],
+      expected: ['pisa', 'forbidden-city'],
+    },
+    {
+      name: '구간 밖(첫 핸들 앞)이면 제외',
+      boundaries: [1174, 1300, 1700, 2000],
+      selected: [true, false, false],
+      expected: [],
+    },
+    {
+      name: '선택된 구간이 없으면 결과 없음',
+      boundaries: [1000, 1300, 1700, 2000],
+      selected: [false, false, false],
+      expected: [],
+    },
+  ])('연도 구간: $name', ({ boundaries, selected, expected }) => {
+    expect(idsFor(erasFilter(boundaries, selected)).toSorted()).toEqual(expected.toSorted())
   })
 
   it.each([
     {
       name: '대륙과 연도를 함께 적용',
-      filter: { continent: 'Europe', from: 1500, to: 2000 },
-      expected: ['sagrada-familia', 'saint-basils-cathedral'],
+      filter: { ...erasFilter([1000, 1300, 1700, 2000], [true, true, false]), continent: 'Europe' },
+      expected: ['pisa', 'saint-basils-cathedral'],
     },
     {
       name: '대륙은 맞지만 연도가 벗어나면 결과 없음',
-      filter: { continent: 'Oceania', from: 1000, to: 1958 },
+      filter: { continent: 'Oceania', eras: INITIAL_ERAS.slice(0, 2) },
       expected: [],
     },
-  ] as const)('$name', ({ filter, expected }) => {
-    expect(idsFor(filter)).toEqual(expected)
-  })
+  ] satisfies { name: string; filter: PlaceFilter; expected: string[] }[])(
+    '$name',
+    ({ filter, expected }) => {
+      expect(idsFor(filter).toSorted()).toEqual(expected.toSorted())
+    },
+  )
 
   it('빈 목록이면 빈 배열을 돌려준다', () => {
     expect(filterPlaces([], INITIAL_FILTER)).toEqual([])
