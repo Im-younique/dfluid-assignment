@@ -1,24 +1,25 @@
-import { useCallback, useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { validateEmail } from '../lib/validateEmail'
-import Toast from './Toast'
+import { useCallback, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { validateEmail } from '../lib/validateEmail';
+import Toast from './Toast';
 
-type NewsletterFields = { email: string }
+type NewsletterFields = { email: string };
 
-const ERROR_MESSAGE = 'Please enter a valid email!'
+const ERROR_MESSAGE = 'Please enter a valid email!';
 // 실제 발송·저장이 없으므로 [Demo]를 붙여 숨기지 않는다(DECISIONS R3). 표시 방식은 토스트(지원자 결정).
-const SUCCESS_TITLE = '[Demo] Thanks for subscribing!'
-const confirmEmailMessage = (email: string) => `Please check ${email} to confirm your subscription.`
+const SUCCESS_TITLE = '[Demo] Thanks for subscribing!';
+const confirmEmailMessage = (email: string) =>
+  `Please check ${email} to confirm your subscription.`;
 
-const EMAIL_ID = 'newsletter-email'
-const ERROR_ID = 'newsletter-email-error'
+const EMAIL_ID = 'newsletter-email';
+const ERROR_ID = 'newsletter-email-error';
 
 // 섹션 2 / R3: 뉴스레터 구독 폼. 기본·valid·invalid 세 상태(명세 @input validation).
 const NewsletterForm = () => {
   // 구독한 주소. 있으면 토스트가 열린 상태(안내 문구에 주소를 보여 준다)
-  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null)
+  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
   // Toast의 타이머 effect가 렌더마다 다시 시작되지 않도록 같은 함수를 유지한다
-  const closeToast = useCallback(() => setSubscribedEmail(null), [])
+  const closeToast = useCallback(() => setSubscribedEmail(null), []);
   const {
     register,
     handleSubmit,
@@ -29,16 +30,16 @@ const NewsletterForm = () => {
     mode: 'onSubmit',
     reValidateMode: 'onChange',
     defaultValues: { email: '' },
-  })
+  });
 
-  const isInvalid = Boolean(errors.email)
+  const isInvalid = Boolean(errors.email);
   // 제출을 한 번 시도한 뒤(재검증 중)에 오류가 없으면 valid. 입력 전·첫 제출 전에는 기본 상태.
-  const isValid = isSubmitted && !isInvalid
+  const isValid = isSubmitted && !isInvalid;
 
   const handleValidSubmit = ({ email }: NewsletterFields) => {
-    setSubscribedEmail(email.trim())
-    reset() // 값과 제출 상태를 모두 처음으로 → 테두리도 기본 상태로 돌아간다
-  }
+    setSubscribedEmail(email.trim());
+    reset(); // 값과 제출 상태를 모두 처음으로 → 테두리도 기본 상태로 돌아간다
+  };
 
   return (
     <form noValidate onSubmit={handleSubmit(handleValidSubmit)} className="mx-auto max-w-form">
@@ -101,7 +102,7 @@ const NewsletterForm = () => {
         onClose={closeToast}
       />
     </form>
-  )
-}
+  );
+};
 
-export default NewsletterForm
+export default NewsletterForm;

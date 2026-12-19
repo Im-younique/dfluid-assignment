@@ -1,12 +1,12 @@
-import { CONTINENTS } from '../data/places'
-import type { ContinentFilterValue } from '../lib/filterPlaces'
+import { CONTINENTS } from '../data/places';
+import type { ContinentFilterValue } from '../lib/filterPlaces';
 
-const OPTIONS: readonly ContinentFilterValue[] = ['All', ...CONTINENTS]
+const OPTIONS: readonly ContinentFilterValue[] = ['All', ...CONTINENTS];
 
 type ContinentFilterProps = {
-  value: ContinentFilterValue
-  onChange: (value: ContinentFilterValue) => void
-}
+  value: ContinentFilterValue;
+  onChange: (value: ContinentFilterValue) => void;
+};
 
 /**
  * 대륙 필터: 하나만 고르는 필터라 라디오 그룹(DECISIONS R4).
@@ -35,7 +35,7 @@ const ContinentFilter = ({ value, onChange }: ContinentFilterProps) => {
         </label>
       ))}
     </fieldset>
-  )
-}
+  );
+};
 
-export default ContinentFilter
+export default ContinentFilter;

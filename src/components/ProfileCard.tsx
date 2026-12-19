@@ -1,9 +1,9 @@
-import type { Profile } from '../data/profiles'
+import type { Profile } from '../data/profiles';
 
-type ProfileCardProps = { profile: Profile }
+type ProfileCardProps = { profile: Profile };
 
 const ProfileCard = ({ profile }: ProfileCardProps) => {
-  const nameId = `profile-${profile.id}-name`
+  const nameId = `profile-${profile.id}-name`;
 
   return (
     <article className="flex flex-col items-start">
@@ -27,7 +27,7 @@ const ProfileCard = ({ profile }: ProfileCardProps) => {
         Learn more
       </button>
     </article>
-  )
-}
+  );
+};
 
-export default ProfileCard
+export default ProfileCard;

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { isStoredBackground } from './background.js'
+import { describe, expect, it } from 'vitest';
+import { isStoredBackground } from './background.js';
 
 const valid = {
   source: 'unsplash',
@@ -7,7 +7,7 @@ const valid = {
   alt: 'green forest',
   authorName: 'Jane Doe',
   authorUrl: 'https://unsplash.com/@jane?utm_source=Dfluid&utm_medium=referral',
-}
+};
 
 describe('isStoredBackground', () => {
   it.each([
@@ -27,8 +27,8 @@ describe('isStoredBackground', () => {
     },
     { name: '빈 alt', value: { ...valid, alt: '' } },
   ])('통과: $name', ({ value }) => {
-    expect(isStoredBackground(value)).toBe(true)
-  })
+    expect(isStoredBackground(value)).toBe(true);
+  });
 
   it.each([
     { name: 'null', value: null },
@@ -51,6 +51,6 @@ describe('isStoredBackground', () => {
     { name: 'alt 없음', value: { ...valid, alt: undefined } },
     { name: 'url 숫자', value: { ...valid, url: 42 } },
   ])('거부: $name', ({ value }) => {
-    expect(isStoredBackground(value)).toBe(false)
-  })
-})
+    expect(isStoredBackground(value)).toBe(false);
+  });
+});

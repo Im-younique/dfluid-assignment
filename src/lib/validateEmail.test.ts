@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { validateEmail } from './validateEmail'
+import { describe, expect, it } from 'vitest';
+import { validateEmail } from './validateEmail';
 
 describe('validateEmail', () => {
   it.each([
@@ -11,8 +11,8 @@ describe('validateEmail', () => {
     { name: '하위 도메인 여러 단계', value: 'user@a.b.example.com' },
     { name: '대문자', value: 'User@Example.COM' },
   ])('올바른 형식: $name ($value)', ({ value }) => {
-    expect(validateEmail(value)).toBe(true)
-  })
+    expect(validateEmail(value)).toBe(true);
+  });
 
   it.each([
     { name: '명세 예시(@·점 없음)', value: 'emaildomaincom' },
@@ -27,6 +27,6 @@ describe('validateEmail', () => {
     { name: '도메인이 점으로 시작', value: 'user@.example.com' },
     { name: '끝이 점', value: 'user@example.com.' },
   ])('잘못된 형식: $name ($value)', ({ value }) => {
-    expect(validateEmail(value)).toBe(false)
-  })
-})
+    expect(validateEmail(value)).toBe(false);
+  });
+});

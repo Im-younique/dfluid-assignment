@@ -36,13 +36,13 @@
 
 - **컴포넌트: 화살표 함수 + default export** (지원자 결정)
   ```tsx
-  type ProfileCardProps = { profile: Profile }
+  type ProfileCardProps = { profile: Profile };
 
   const ProfileCard = ({ profile }: ProfileCardProps) => {
-    return <article>…</article>
-  }
+    return <article>…</article>;
+  };
 
-  export default ProfileCard
+  export default ProfileCard;
   ```
 - 훅·유틸·상수·타입은 named export (`export const shuffle = …`). default export는 컴포넌트만.
 - props 타입은 컴포넌트 바로 위에 `type XxxProps`로 선언.

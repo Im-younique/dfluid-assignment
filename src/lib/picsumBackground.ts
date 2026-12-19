@@ -1,4 +1,4 @@
-import type { StoredBackground } from '../../shared/background'
+import type { StoredBackground } from '../../shared/background';
 
 /**
  * Unsplash를 못 쓸 때(키 없음·한도 초과·장애)의 대체 배경. Lorem Picsum은 키·호출 제한이 없다.
@@ -8,12 +8,12 @@ import type { StoredBackground } from '../../shared/background'
  * @param random 0 이상 1 미만의 난수 함수. 테스트에서 seed를 고정하려고 주입한다.
  */
 export const createPicsumBackground = (random: () => number = Math.random): StoredBackground => {
-  const seed = Math.floor(random() * 1_000_000_000).toString(36)
+  const seed = Math.floor(random() * 1_000_000_000).toString(36);
   return {
     source: 'picsum',
     url: `https://picsum.photos/seed/${seed}/1920/1080`,
     alt: 'Random photo from Lorem Picsum',
     authorName: 'Lorem Picsum',
     authorUrl: 'https://picsum.photos/',
-  }
-}
+  };
+};

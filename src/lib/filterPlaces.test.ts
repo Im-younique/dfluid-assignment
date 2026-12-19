@@ -1,20 +1,20 @@
-import { describe, expect, it } from 'vitest'
-import { PLACES } from '../data/places'
-import { filterPlaces, INITIAL_FILTER, YEAR_MAX, YEAR_MIN, type PlaceFilter } from './filterPlaces'
+import { describe, expect, it } from 'vitest';
+import { PLACES } from '../data/places';
+import { filterPlaces, INITIAL_FILTER, YEAR_MAX, YEAR_MIN, type PlaceFilter } from './filterPlaces';
 
-const idsFor = (filter: PlaceFilter) => filterPlaces(PLACES, filter).map((place) => place.id)
+const idsFor = (filter: PlaceFilter) => filterPlaces(PLACES, filter).map((place) => place.id);
 
 describe('filterPlaces', () => {
   it('초기값(All, 1000~2000)이면 모든 장소를 데이터 순서대로 돌려준다', () => {
-    expect(idsFor(INITIAL_FILTER)).toEqual(PLACES.map((place) => place.id))
-  })
+    expect(idsFor(INITIAL_FILTER)).toEqual(PLACES.map((place) => place.id));
+  });
 
   it('데이터 연도는 모두 슬라이더 범위 안에 있다', () => {
     for (const place of PLACES) {
-      expect(place.year).toBeGreaterThanOrEqual(YEAR_MIN)
-      expect(place.year).toBeLessThanOrEqual(YEAR_MAX)
+      expect(place.year).toBeGreaterThanOrEqual(YEAR_MIN);
+      expect(place.year).toBeLessThanOrEqual(YEAR_MAX);
     }
-  })
+  });
 
   it.each([
     { continent: 'Asia', expected: ['taj-mahal', 'forbidden-city'] },
@@ -25,8 +25,8 @@ describe('filterPlaces', () => {
     { continent: 'America', expected: ['fallingwater', 'empire-state-building'] },
     { continent: 'Oceania', expected: ['sydney-opera-house'] },
   ] as const)('대륙 $continent만 남긴다', ({ continent, expected }) => {
-    expect(idsFor({ ...INITIAL_FILTER, continent })).toEqual(expected)
-  })
+    expect(idsFor({ ...INITIAL_FILTER, continent })).toEqual(expected);
+  });
 
   it.each([
     {
@@ -45,8 +45,8 @@ describe('filterPlaces', () => {
       expected: ['saint-basils-cathedral', 'taj-mahal', 'forbidden-city'],
     },
   ])('연도 범위: $name ($from~$to)', ({ from, to, expected }) => {
-    expect(idsFor({ continent: 'All', from, to })).toEqual(expected)
-  })
+    expect(idsFor({ continent: 'All', from, to })).toEqual(expected);
+  });
 
   it.each([
     {
@@ -60,10 +60,10 @@ describe('filterPlaces', () => {
       expected: [],
     },
   ] as const)('$name', ({ filter, expected }) => {
-    expect(idsFor(filter)).toEqual(expected)
-  })
+    expect(idsFor(filter)).toEqual(expected);
+  });
 
   it('빈 목록이면 빈 배열을 돌려준다', () => {
-    expect(filterPlaces([], INITIAL_FILTER)).toEqual([])
-  })
-})
+    expect(filterPlaces([], INITIAL_FILTER)).toEqual([]);
+  });
+});

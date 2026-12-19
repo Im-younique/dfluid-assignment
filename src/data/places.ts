@@ -1,19 +1,19 @@
 // 섹션 3 장소 카드 8개. 문구·연도·대륙은 docs/CONTENT.md, 이미지는 public/images/card-*.webp.
 // 순서: 시안 4개(왼쪽부터) → 추가 4개. 연도는 착공(시작) 연도(DECISIONS R4).
-export const CONTINENTS = ['Asia', 'Europe', 'America', 'Oceania'] as const
+export const CONTINENTS = ['Asia', 'Europe', 'America', 'Oceania'] as const;
 
-export type Continent = (typeof CONTINENTS)[number]
+export type Continent = (typeof CONTINENTS)[number];
 
 export type Place = {
-  id: string
-  name: string
-  country: string
-  continent: Continent
-  year: number
-  description: string
-  image: string
-  imageAlt: string
-}
+  id: string;
+  name: string;
+  country: string;
+  continent: Continent;
+  year: number;
+  description: string;
+  image: string;
+  imageAlt: string;
+};
 
 export const PLACES: readonly Place[] = [
   {
@@ -104,4 +104,4 @@ export const PLACES: readonly Place[] = [
     image: '/images/card-empire-state-building.webp',
     imageAlt: 'The Empire State Building towering over the Manhattan skyline',
   },
-]
+];

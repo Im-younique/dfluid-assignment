@@ -2,6 +2,6 @@
 // `_`로 시작하는 폴더는 Vercel이 함수로 배포하지 않는다.
 declare namespace NodeJS {
   interface ProcessEnv {
-    UNSPLASH_ACCESS_KEY?: string
+    UNSPLASH_ACCESS_KEY?: string;
   }
 }

@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Page } from '@playwright/test';
 
 /**
  * /api/background 가짜 성공 응답. 서버 응답 모양(src/lib/background.ts StoredBackground)과 같다.
@@ -10,7 +10,7 @@ export const FAKE_BACKGROUND = {
   alt: 'Random photo from Lorem Picsum',
   authorName: 'Lorem Picsum',
   authorUrl: 'https://picsum.photos/',
-}
+};
 
 /**
  * E2E에서는 서버리스 API(/api/*)를 실제로 부르지 않고 가짜 응답을 준다.
@@ -28,9 +28,9 @@ export const mockBackground = async (
 ) => {
   await page.route('https://picsum.photos/**', (route) =>
     route.fulfill({ path: 'public/images/card-pisa.webp', contentType: 'image/webp' }),
-  )
-  await mockApi(page, 'background', response)
-}
+  );
+  await mockApi(page, 'background', response);
+};
 
 export const mockApi = async (
   page: Page,
@@ -43,5 +43,5 @@ export const mockApi = async (
       contentType: 'application/json',
       body: JSON.stringify(response.body ?? {}),
     }),
-  )
-}
+  );
+};

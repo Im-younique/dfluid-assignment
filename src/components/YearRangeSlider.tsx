@@ -1,16 +1,16 @@
-import { YEAR_MAX, YEAR_MIN } from '../lib/filterPlaces'
-import { clampEnd, clampStart, isStartOnTop, valueToPercent } from '../lib/yearRange'
+import { YEAR_MAX, YEAR_MIN } from '../lib/filterPlaces';
+import { clampEnd, clampStart, isStartOnTop, valueToPercent } from '../lib/yearRange';
 
 type YearRangeSliderProps = {
-  from: number
-  to: number
-  onChange: (from: number, to: number) => void
-}
+  from: number;
+  to: number;
+  onChange: (from: number, to: number) => void;
+};
 
 // 핸들 중심이 움직이는 구간: 양 끝에서 핸들 반지름만큼 안쪽(브라우저가 range 핸들을 이렇게 놓는다).
 // 트랙·숫자를 같은 구간에 두면 left %만으로 핸들 중심과 맞는다(Zeplin: 트랙은 핸들 중심 사이).
-const HANDLE_CENTER_INSET = 'calc(var(--spacing-slider-handle) / 2)'
-const handleCenterArea = { left: HANDLE_CENTER_INSET, right: HANDLE_CENTER_INSET }
+const HANDLE_CENTER_INSET = 'calc(var(--spacing-slider-handle) / 2)';
+const handleCenterArea = { left: HANDLE_CENTER_INSET, right: HANDLE_CENTER_INSET };
 
 /**
  * 연도 범위 슬라이더(R4): 네이티브 input[type=range] 2개를 겹친다.
@@ -19,9 +19,9 @@ const handleCenterArea = { left: HANDLE_CENTER_INSET, right: HANDLE_CENTER_INSET
  * - 트랙·선택 구간·핸들 안 숫자는 같은 % 위치로 따로 그린다(핸들 안에는 글자를 넣을 수 없어서). 숫자는 화면용이라 aria-hidden.
  */
 const YearRangeSlider = ({ from, to, onChange }: YearRangeSliderProps) => {
-  const fromPercent = valueToPercent(from)
-  const toPercent = valueToPercent(to)
-  const valueText = `${from} to ${to}`
+  const fromPercent = valueToPercent(from);
+  const toPercent = valueToPercent(to);
+  const valueText = `${from} to ${to}`;
 
   return (
     <fieldset className="flex h-filter-height w-full max-w-filter items-center rounded-full border border-filter-border px-filter-inset">
@@ -72,7 +72,7 @@ const YearRangeSlider = ({ from, to, onChange }: YearRangeSliderProps) => {
         </div>
       </div>
     </fieldset>
-  )
-}
+  );
+};
 
-export default YearRangeSlider
+export default YearRangeSlider;

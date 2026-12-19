@@ -1,4 +1,4 @@
-type EmptyStateProps = { onReset: () => void }
+type EmptyStateProps = { onReset: () => void };
 
 // 결과 없음 화면(R4 "결과 없음 화면 직접 정의"): 안내 문구 + 필터 초기화 버튼.
 // 페이지 문구가 모두 영어라 영어로 쓴다.
@@ -14,7 +14,7 @@ const EmptyState = ({ onReset }: EmptyStateProps) => {
         Reset filters
       </button>
     </div>
-  )
-}
+  );
+};
 
-export default EmptyState
+export default EmptyState;

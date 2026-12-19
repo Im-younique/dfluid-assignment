@@ -1,10 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { StoredBackground } from '../../shared/background'
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { StoredBackground } from '../../shared/background';
 import {
   BACKGROUND_STORAGE_KEY,
   readStoredBackground,
   writeStoredBackground,
-} from './backgroundStorage'
+} from './backgroundStorage';
 
 const background: StoredBackground = {
   source: 'picsum',
@@ -12,18 +12,18 @@ const background: StoredBackground = {
   alt: 'Random photo from Lorem Picsum',
   authorName: 'Lorem Picsum',
   authorUrl: 'https://picsum.photos/',
-}
+};
 
 describe('backgroundStorage', () => {
   afterEach(() => {
-    window.localStorage.clear()
-    vi.restoreAllMocks()
-  })
+    window.localStorage.clear();
+    vi.restoreAllMocks();
+  });
 
   it('저장한 값을 그대로 읽는다', () => {
-    writeStoredBackground(background)
-    expect(readStoredBackground()).toEqual(background)
-  })
+    writeStoredBackground(background);
+    expect(readStoredBackground()).toEqual(background);
+  });
 
   it.each([
     { name: '저장값 없음', raw: null },
@@ -34,19 +34,19 @@ describe('backgroundStorage', () => {
       raw: JSON.stringify({ ...background, url: 'https://evil.example.com/a.jpg' }),
     },
   ])('$name이면 null(다시 받기)', ({ raw }) => {
-    if (raw !== null) window.localStorage.setItem(BACKGROUND_STORAGE_KEY, raw)
-    expect(readStoredBackground()).toBeNull()
-  })
+    if (raw !== null) window.localStorage.setItem(BACKGROUND_STORAGE_KEY, raw);
+    expect(readStoredBackground()).toBeNull();
+  });
 
   it('localStorage 접근이 막혀 있으면 읽기는 null, 쓰기는 오류 없이 넘어간다', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
-      throw new DOMException('denied', 'SecurityError')
-    })
+      throw new DOMException('denied', 'SecurityError');
+    });
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new DOMException('quota', 'QuotaExceededError')
-    })
+      throw new DOMException('quota', 'QuotaExceededError');
+    });
 
-    expect(readStoredBackground()).toBeNull()
-    expect(() => writeStoredBackground(background)).not.toThrow()
-  })
-})
+    expect(readStoredBackground()).toBeNull();
+    expect(() => writeStoredBackground(background)).not.toThrow();
+  });
+});

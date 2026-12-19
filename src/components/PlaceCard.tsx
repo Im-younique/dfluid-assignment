@@ -1,6 +1,6 @@
-import type { Place } from '../data/places'
+import type { Place } from '../data/places';
 
-type PlaceCardProps = { place: Place }
+type PlaceCardProps = { place: Place };
 
 // 장소 카드: 제목행(나라, 이름 / 연도) → 이미지 → 본문(6줄까지). 값은 REQUIREMENTS "카드 내부" 행.
 const PlaceCard = ({ place }: PlaceCardProps) => {
@@ -28,7 +28,7 @@ const PlaceCard = ({ place }: PlaceCardProps) => {
         {place.description}
       </p>
     </article>
-  )
-}
+  );
+};
 
-export default PlaceCard
+export default PlaceCard;

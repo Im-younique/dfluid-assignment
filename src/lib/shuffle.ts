@@ -8,12 +8,12 @@
  * @param random 0 이상 1 미만의 난수 함수. 테스트에서 결과를 고정하려고 주입한다.
  */
 export const shuffle = <T>(items: readonly T[], random: () => number = Math.random): T[] => {
-  const result = [...items]
+  const result = [...items];
   for (let i = result.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1))
-    const picked = result[j] as T
-    result[j] = result[i] as T
-    result[i] = picked
+    const j = Math.floor(random() * (i + 1));
+    const picked = result[j] as T;
+    result[j] = result[i] as T;
+    result[i] = picked;
   }
-  return result
-}
+  return result;
+};

@@ -1,77 +1,77 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
-import NewsletterForm from './NewsletterForm'
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import NewsletterForm from './NewsletterForm';
 
 // 상태는 aria-invalid 속성으로 확인한다. toBeInvalid()는 브라우저 기본 검증(type="email")까지 보므로
 // noValidate로 끈 기본 검증 결과와 섞여 앱의 판정만 따로 확인할 수 없다.
 const setup = () => {
-  const user = userEvent.setup()
-  render(<NewsletterForm />)
+  const user = userEvent.setup();
+  render(<NewsletterForm />);
   return {
     user,
     input: screen.getByLabelText('Subscribe to our newsletter'),
     button: screen.getByRole('button', { name: 'Subscribe' }),
-  }
-}
+  };
+};
 
 describe('NewsletterForm', () => {
   it('처음에는 오류·성공 안내 없이 placeholder만 보인다', () => {
-    const { input, button } = setup()
-    expect(input).toHaveAttribute('placeholder', 'Enter your email')
-    expect(input).toHaveAttribute('aria-invalid', 'false')
-    expect(button).not.toHaveAttribute('aria-disabled', 'true')
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-  })
+    const { input, button } = setup();
+    expect(input).toHaveAttribute('placeholder', 'Enter your email');
+    expect(input).toHaveAttribute('aria-invalid', 'false');
+    expect(button).not.toHaveAttribute('aria-disabled', 'true');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 
   it('제출 전에는 잘못된 값을 입력해도 오류를 보이지 않는다(onSubmit 모드)', async () => {
-    const { user, input } = setup()
-    await user.type(input, 'emaildomaincom')
-    expect(input).toHaveAttribute('aria-invalid', 'false')
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-  })
+    const { user, input } = setup();
+    await user.type(input, 'emaildomaincom');
+    expect(input).toHaveAttribute('aria-invalid', 'false');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 
   it('잘못된 값으로 Enter 제출하면 오류 문구를 입력창에 연결하고 전송 버튼을 비활성처럼 표시한다', async () => {
-    const { user, input, button } = setup()
-    await user.type(input, 'emaildomaincom{Enter}')
+    const { user, input, button } = setup();
+    await user.type(input, 'emaildomaincom{Enter}');
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Please enter a valid email!')
-    expect(input).toHaveAttribute('aria-invalid', 'true')
-    expect(input).toHaveAccessibleDescription('Please enter a valid email!')
-    expect(input).toHaveFocus()
-    expect(button).toHaveAttribute('aria-disabled', 'true')
-  })
+    expect(screen.getByRole('alert')).toHaveTextContent('Please enter a valid email!');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAccessibleDescription('Please enter a valid email!');
+    expect(input).toHaveFocus();
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+  });
 
   it('오류 뒤에 올바르게 고치면 입력하는 즉시 오류가 사라진다(onChange 재검증)', async () => {
-    const { user, input, button } = setup()
-    await user.type(input, 'user{Enter}')
-    expect(screen.getByRole('alert')).toBeInTheDocument()
+    const { user, input, button } = setup();
+    await user.type(input, 'user{Enter}');
+    expect(screen.getByRole('alert')).toBeInTheDocument();
 
-    await user.type(input, '@example.com')
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-    expect(input).toHaveAttribute('aria-invalid', 'false')
-    expect(button).toHaveAttribute('aria-disabled', 'false')
-  })
+    await user.type(input, '@example.com');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(input).toHaveAttribute('aria-invalid', 'false');
+    expect(button).toHaveAttribute('aria-disabled', 'false');
+  });
 
   it('올바른 값을 버튼으로 제출하면 [Demo] 성공 토스트에 확인할 주소를 보여 주고 입력을 비운다', async () => {
-    const { user, input, button } = setup()
-    await user.type(input, 'email@domain.com')
-    await user.click(button)
+    const { user, input, button } = setup();
+    await user.type(input, 'email@domain.com');
+    await user.click(button);
 
-    const status = screen.getByRole('status')
-    expect(status).toHaveTextContent('[Demo] Thanks for subscribing!')
-    expect(status).toHaveTextContent('Please check email@domain.com to confirm your subscription.')
-    expect(input).toHaveValue('')
-    expect(button).toHaveFocus() // 토스트가 포커스를 가져가지 않는다(누른 버튼에 그대로)
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-  })
+    const status = screen.getByRole('status');
+    expect(status).toHaveTextContent('[Demo] Thanks for subscribing!');
+    expect(status).toHaveTextContent('Please check email@domain.com to confirm your subscription.');
+    expect(input).toHaveValue('');
+    expect(button).toHaveFocus(); // 토스트가 포커스를 가져가지 않는다(누른 버튼에 그대로)
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 
   it('성공 뒤 다시 입력하기 시작하면 토스트를 닫는다', async () => {
-    const { user, input } = setup()
-    await user.type(input, 'user@example.com{Enter}')
-    expect(screen.getByRole('status')).toHaveTextContent('Thanks for subscribing!')
+    const { user, input } = setup();
+    await user.type(input, 'user@example.com{Enter}');
+    expect(screen.getByRole('status')).toHaveTextContent('Thanks for subscribing!');
 
-    await user.type(input, 'a')
-    expect(screen.getByRole('status')).toBeEmptyDOMElement()
-  })
-})
+    await user.type(input, 'a');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+});

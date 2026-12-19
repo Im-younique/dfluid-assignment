@@ -1,24 +1,24 @@
-import { useRef, useState } from 'react'
-import ContinentFilter from '../components/ContinentFilter'
-import EmptyState from '../components/EmptyState'
-import PlaceCard from '../components/PlaceCard'
-import YearRangeSlider from '../components/YearRangeSlider'
-import { PLACES } from '../data/places'
-import { filterPlaces, INITIAL_FILTER, type PlaceFilter } from '../lib/filterPlaces'
+import { useRef, useState } from 'react';
+import ContinentFilter from '../components/ContinentFilter';
+import EmptyState from '../components/EmptyState';
+import PlaceCard from '../components/PlaceCard';
+import YearRangeSlider from '../components/YearRangeSlider';
+import { PLACES } from '../data/places';
+import { filterPlaces, INITIAL_FILTER, type PlaceFilter } from '../lib/filterPlaces';
 
 // 섹션 3 / R4: 대륙 + 연도 범위로 장소 카드를 거른다.
 const PlacesSection = () => {
   // 필터 값만 state로 둔다. 결과는 PLACES와 필터에서 매번 계산(CONVENTIONS 3번).
-  const [filter, setFilter] = useState<PlaceFilter>(INITIAL_FILTER)
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const results = filterPlaces(PLACES, filter)
-  const hasResults = results.length > 0
+  const [filter, setFilter] = useState<PlaceFilter>(INITIAL_FILTER);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const results = filterPlaces(PLACES, filter);
+  const hasResults = results.length > 0;
 
   const handleReset = () => {
-    setFilter(INITIAL_FILTER)
+    setFilter(INITIAL_FILTER);
     // 누른 초기화 버튼이 결과 없음 화면과 함께 사라지므로, 포커스를 섹션 제목으로 옮겨 잃지 않게 한다.
-    titleRef.current?.focus()
-  }
+    titleRef.current?.focus();
+  };
 
   return (
     <section
@@ -65,7 +65,7 @@ const PlacesSection = () => {
         )}
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default PlacesSection
+export default PlacesSection;

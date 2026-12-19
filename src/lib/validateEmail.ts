@@ -8,6 +8,6 @@
  *
  * 앞뒤 공백은 따로 자르지 않는다: `type="email"` 입력창은 브라우저가 값의 앞뒤 공백을 이미 제거한다.
  */
-const EMAIL_PATTERN = /^[^\s@]+@(?:[^\s@.]+\.)+[a-zA-Z]{2,}$/
+const EMAIL_PATTERN = /^[^\s@]+@(?:[^\s@.]+\.)+[a-zA-Z]{2,}$/;
 
-export const validateEmail = (value: string): boolean => EMAIL_PATTERN.test(value)
+export const validateEmail = (value: string): boolean => EMAIL_PATTERN.test(value);

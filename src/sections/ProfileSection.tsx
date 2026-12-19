@@ -1,12 +1,12 @@
-import { useState } from 'react'
-import ProfileCard from '../components/ProfileCard'
-import { PROFILES } from '../data/profiles'
-import { shuffle } from '../lib/shuffle'
+import { useState } from 'react';
+import ProfileCard from '../components/ProfileCard';
+import { PROFILES } from '../data/profiles';
+import { shuffle } from '../lib/shuffle';
 
 // 섹션 1 / R1: 페이지를 열 때마다 프로필 카드 순서를 무작위로.
 const ProfileSection = () => {
   // 초기화 함수로 마운트 때 한 번만 섞는다. 이후 리렌더에서는 순서가 바뀌지 않는다.
-  const [profiles] = useState(() => shuffle(PROFILES))
+  const [profiles] = useState(() => shuffle(PROFILES));
 
   return (
     <section
@@ -26,7 +26,7 @@ const ProfileSection = () => {
         ))}
       </ul>
     </section>
-  )
-}
+  );
+};
 
-export default ProfileSection
+export default ProfileSection;

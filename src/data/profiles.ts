@@ -1,10 +1,10 @@
 // 섹션 1 프로필 카드 3개. 문구는 docs/CONTENT.md(Zeplin 원문), 사진은 시안 왼쪽부터 순서대로.
 export type Profile = {
-  id: string
-  name: string
-  body: string
-  image: string
-}
+  id: string;
+  name: string;
+  body: string;
+  image: string;
+};
 
 export const PROFILES: readonly Profile[] = [
   {
@@ -25,4 +25,4 @@ export const PROFILES: readonly Profile[] = [
     body: 'Consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor.',
     image: '/images/profile-3.webp',
   },
-]
+];
