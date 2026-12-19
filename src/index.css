@@ -1,45 +1,41 @@
 @import 'tailwindcss';
 
-/*
- * 디자인 토큰 — 명세(spec) 값을 여기 한 곳에만 둔다. 컴포넌트에서 px·색을 직접 쓰지 않는다.
- * 기준: 명세에 값이 있으면 명세, 없으면 Zeplin 실측 (docs/REQUIREMENTS.md "Zeplin 레이어 실측", docs/DECISIONS.md)
- * 각 토큰은 Tailwind 유틸리티로 쓰인다. 예) --color-link → text-link, --spacing-page-x → px-page-x, --text-title → text-title
- */
+/* 시안 값은 여기 한 곳에만 둔다 — 컴포넌트에 px·색을 직접 쓰면 값이 바뀔 때 흩어진 곳을 다 찾아야 한다. */
 @theme {
   /* 폰트 */
   --font-exo: 'Exo 2', sans-serif;
   --font-montserrat: 'Montserrat', sans-serif;
 
-  /* 글자 크기·줄간격·자간 (명세 타이포그래피 표) */
-  --text-title: 48px; /* 섹션 1·3 제목, Exo 2 400 */
+  /* 글자 */
+  --text-title: 48px;
   --text-title--line-height: 72px;
   --text-title--letter-spacing: -0.015em;
-  --text-heading: 24px; /* 프로필 카드 제목 · 섹션 2 제목, Montserrat 700 */
+  --text-heading: 24px;
   --text-heading--line-height: 36px;
   --text-heading--letter-spacing: -0.015em;
-  --text-body: 18px; /* 본문 · LEARN MORE */
+  --text-body: 18px;
   --text-body--line-height: 30px;
   --text-body--letter-spacing: -0.015em;
-  --text-caption: 14px; /* 섹션 2 보조 문구 */
+  --text-caption: 14px;
   --text-caption--line-height: 22px;
   --text-caption--letter-spacing: -0.015em;
-  --text-control: 16px; /* 뉴스레터 라벨·입력, 대륙 탭, 장소 카드 제목행 (줄간격 기본) */
+  --text-control: 16px;
   --text-control--letter-spacing: -0.015em;
-  --text-card-body: 14px; /* 장소 카드 본문, Montserrat 400 (줄간격 기본) */
+  --text-card-body: 14px;
   --text-card-body--letter-spacing: -0.015em;
-  --text-slider: 14px; /* 연도 슬라이더 핸들 숫자, Exo 2 400 (줄간격·자간 기본) */
+  --text-slider: 14px;
 
-  /* 색 (명세 색상 표) */
-  --color-page: #ffffff; /* 섹션 1·3 배경 */
-  --color-ink: #000000; /* 기본 글자, 활성 탭, 슬라이더 핸들·선택 구간 */
-  --color-ink-muted: rgb(0 0 0 / 0.8); /* 프로필 카드 본문 */
+  /* 색 */
+  --color-page: #ffffff;
+  --color-ink: #000000;
+  --color-ink-muted: rgb(0 0 0 / 0.8);
   --color-link: #18a0fb;
   --color-link-hover: #087dc3;
-  --color-card: #ececec; /* 장소 카드 배경 */
-  --color-track: #999999; /* 슬라이더 기본 트랙 */
+  --color-card: #ececec;
+  --color-track: #999999;
   --color-filter-border: rgb(0 0 0 / 0.5);
-  --color-overlay: rgb(0 0 0 / 0.5); /* 섹션 2 배경 이미지 위 */
-  --color-on-image: #ffffff; /* 섹션 2 제목, 입력창 테두리·글자 */
+  --color-overlay: rgb(0 0 0 / 0.5);
+  --color-on-image: #ffffff;
   --color-on-image-body: rgb(255 255 255 / 0.8);
   --color-on-image-caption: rgb(255 255 255 / 0.6);
   --color-divider: rgb(255 255 255 / 0.5);
@@ -47,35 +43,35 @@
   --color-valid: #00c300;
   --color-invalid: #ff6633;
 
-  /* 레이아웃 (1680px 기준) */
-  --container-page: 1680px; /* 최대 콘텐츠 폭 → max-w-page */
-  --container-title: 750px; /* 섹션 1·3 제목 박스 폭 (Zeplin) */
-  --container-form: 500px; /* 뉴스레터 폼 최대 폭 */
-  --container-filter: 408px; /* 대륙 필터·연도 슬라이더 최대 폭 */
+  /* 레이아웃 */
+  --container-page: 1680px;
+  --container-title: 750px;
+  --container-form: 500px;
+  --container-filter: 408px;
 
-  /* 간격 (명세 레이아웃·간격 표, 없는 값은 Zeplin) */
-  --spacing-page-x: 80px; /* 좌우 여백 */
-  --spacing-section-top: 120px; /* 섹션 1·3 위 여백 */
-  --spacing-section1-bottom: 110px; /* Zeplin */
-  --spacing-section3-bottom: 80px; /* Zeplin */
+  /* 간격 */
+  --spacing-page-x: 80px;
+  --spacing-section-top: 120px;
+  --spacing-section1-bottom: 110px;
+  --spacing-section3-bottom: 80px;
   --spacing-title-to-profiles: 134px;
-  --spacing-column-gap: 20px; /* 프로필 열 간격, 장소 카드 간격, 필터 사이 */
+  --spacing-column-gap: 20px;
   --spacing-profile-image: 108px;
-  --spacing-profile-image-gap: 40px; /* 이미지 → 제목 */
-  --spacing-profile-text-gap: 24px; /* 제목 → 본문, 본문 → 링크 */
+  --spacing-profile-image-gap: 40px;
+  --spacing-profile-text-gap: 24px;
   --spacing-section2-height: 740px;
   --spacing-section2-top: 152px;
-  --spacing-section2-title-gap: 23px; /* 제목 → 본문 */
-  --spacing-section2-divider-gap: 32px; /* 본문 → 구분선 → 보조 문구 */
-  --spacing-section2-form-gap: 106px; /* 보조 문구 → 폼 */
-  --spacing-label-gap: 16px; /* 뉴스레터 라벨 → 입력창 */
+  --spacing-section2-title-gap: 23px;
+  --spacing-section2-divider-gap: 32px;
+  --spacing-section2-form-gap: 106px;
+  --spacing-label-gap: 16px;
   --spacing-input-height: 50px;
   --spacing-send-button: 56px;
   --spacing-send-icon: 32px;
   --spacing-title-to-filters: 59px;
   --spacing-filters-to-cards: 67px;
   --spacing-filter-height: 50px;
-  --spacing-filter-inset: 5px; /* 필터 안쪽 여백(명세), 탭 사이 간격(Zeplin) */
+  --spacing-filter-inset: 5px;
   --spacing-tab-height: 40px;
   --spacing-tab-x: 16px;
   --spacing-slider-track: 10px;
@@ -89,24 +85,23 @@
   --radius-card: 10px;
   --radius-card-image: 5px;
 
-  /* 기타 (명세) */
-  --aspect-card-image: 360 / 227; /* → aspect-card-image */
-  --blur-input: 5px; /* 뉴스레터 입력창 배경 블러 → backdrop-blur-input */
+  /* 기타 */
+  --aspect-card-image: 360 / 227;
+  --blur-input: 5px;
 
-  /* R3 뉴스레터 */
+  /* 뉴스레터 */
   /*
-   * 결정: 이미지 로딩 전·실패 시 바탕 (명세에 없음). 오버레이 rgba(0,0,0,.5)만 흰 페이지 위에 깔리면 #808080이 되어
-   * 흰 글자 대비가 약 4:1로 AA(4.5:1) 미달. 이 색 위에 오버레이가 겹치면 #1a1a1a → 보조 문구(흰 60%) 약 7:1, 오류 문구(#ff6633) 약 6:1.
+   * 이미지 로딩 전·실패 시 바탕. 흰 페이지 위에 오버레이만 깔리면 #808080이 되어 흰 글자 대비가 AA(4.5:1)에 못 미친다.
+   * 이 색 위에 오버레이가 겹치면 #1a1a1a → 보조 문구 약 7:1, 오류 문구 약 6:1.
    */
   --color-newsletter-fallback: #333333;
-  --text-credit: 11px; /* 배경 사진 작가 크레딧 (명세에 없음, 지원자 결정: 오른쪽 아래 고정·11px) */
+  --text-credit: 11px;
   --text-credit--line-height: 16px;
 
   /*
-   * 구독 성공 토스트 애니메이션 (명세에 없음, 지원자 결정).
-   * 높이(grid-template-rows 0fr↔1fr)도 함께 바뀌어 위아래 토스트가 튀지 않고 자연스럽게 밀리고 당겨진다.
-   * 움직임 줄이기(prefers-reduced-motion) 설정이면 위치 이동 없이 투명도만(-reduced).
-   * overflow: hidden은 애니메이션 동안만 — 끝나면 그림자·포커스 테두리가 잘리지 않는다.
+   * 높이(grid-template-rows 0fr↔1fr)도 함께 바꿔야 위아래 토스트가 튀지 않고 밀리고 당겨진다.
+   * 움직임 줄이기 설정이면 위치 이동 없이 투명도만(-reduced).
+   * overflow: hidden은 애니메이션 동안만 — 끝난 뒤에도 두면 그림자·포커스 테두리가 잘린다.
    */
   --animate-toast-enter: toast-enter 240ms ease-out;
   --animate-toast-exit: toast-exit 200ms ease-in forwards;
@@ -152,12 +147,11 @@
     }
   }
 
-  /* R4 장소 */
-  --spacing-card-title-gap: 9px; /* 장소 카드 제목행 → 이미지 (Zeplin: 제목행 y15 h20 → 이미지 y44) */
-  --spacing-card-image-gap: 20px; /* 장소 카드 이미지 → 본문 (Zeplin) */
-  --spacing-empty-gap: 24px; /* 결과 없음 화면 안내 문구 → 초기화 버튼 (시안 없음, 직접 정의) */
-  /* 명세 줄간격 "기본" = 글꼴 기본값(normal). Preflight가 body에 1.5를 주므로 필요한 곳에 leading-natural로 되돌린다.
-     Zeplin 근거: 카드 본문 14px 6줄 높이 101(=normal), 제목행 16px 높이 20 */
+  /* 장소 */
+  --spacing-card-title-gap: 9px;
+  --spacing-card-image-gap: 20px;
+  --spacing-empty-gap: 24px;
+  /* 시안의 줄간격 "기본"은 글꼴 기본값(normal)인데, Preflight가 body에 1.5를 줘서 필요한 곳에서 되돌린다. */
   --leading-natural: normal;
 }
 
@@ -167,11 +161,9 @@ body {
   background: var(--color-page);
 }
 
-/* 연도 슬라이더 (native) */
 /*
- * range 핸들은 의사 요소(::-webkit-slider-thumb, ::-moz-range-thumb)라 Tailwind 유틸로 꾸밀 수 없어 여기서만 쓴다.
- * input 자체(트랙)는 투명하고 클릭을 받지 않으며, 핸들만 클릭을 받는다 → 겹친 두 input의 핸들을 모두 잡을 수 있다.
- * 트랙·선택 구간·핸들 숫자는 YearRangeSlider.tsx에서 따로 그린다.
+ * range 핸들은 의사 요소라 Tailwind 유틸로 꾸밀 수 없어 여기서 쓴다.
+ * input 트랙은 클릭을 받지 않고 핸들만 받아야 겹친 두 input의 핸들을 모두 잡을 수 있다.
  */
 .year-range-input {
   appearance: none;
@@ -204,7 +196,7 @@ body {
   background: var(--color-ink);
   cursor: pointer;
 }
-/* 키보드 포커스 링: 대륙 탭·버튼과 같은 모양(검정 2px, 2px 띄움) */
+/* 포커스 링을 대륙 탭·버튼과 같은 모양으로 맞추려고 기본 링을 끄고 핸들에 그린다 */
 .year-range-input:focus-visible {
   outline: none;
 }
@@ -217,9 +209,8 @@ body {
   outline-offset: 2px;
 }
 /*
- * 고대비 모드(forced-colors): 브라우저가 배경색을 지워 트랙·선택 구간·핸들이 사라진다.
- * 그때만 시스템 색으로 다시 그린다 — 트랙은 테두리, 선택 구간은 채움, 핸들은 테두리 있는 원(숫자가 읽히게 바탕색).
- * forced-color-adjust: none은 선택 구간의 채움색을 브라우저가 지우지 않게 한다. 평소 화면에는 영향 없음.
+ * 고대비 모드는 배경색을 지워 트랙·선택 구간·핸들이 사라지므로, 그때만 시스템 색으로 다시 그린다.
+ * forced-color-adjust: none이 없으면 브라우저가 선택 구간의 채움색도 지운다.
  */
 @media (forced-colors: active) {
   .year-range-track {

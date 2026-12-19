@@ -1,5 +1,4 @@
-// 섹션 3 장소 카드 8개. 문구·연도·대륙은 docs/CONTENT.md, 이미지는 public/images/card-*.webp.
-// 순서: 시안 4개(왼쪽부터) → 추가 4개. 연도는 착공(시작) 연도(DECISIONS R4).
+// 연도는 시작(착공·설계) 연도 — 시안에 나온 연도가 모두 시작 연도라 같은 기준으로 맞춘다.
 export const CONTINENTS = ['Asia', 'Europe', 'America', 'Oceania'] as const;
 
 export type Continent = (typeof CONTINENTS)[number];
@@ -18,7 +17,7 @@ export type Place = {
 export const PLACES: readonly Place[] = [
   {
     id: 'pisa',
-    name: 'Pisa', // 시안 표기 "Pica"는 오타로 보고 바로잡음(CONTENT.md)
+    name: 'Pisa', // 시안 표기 "Pica"는 오타로 보고 바로잡음
     country: 'Italy',
     continent: 'Europe',
     year: 1173,
@@ -53,7 +52,7 @@ export const PLACES: readonly Place[] = [
     id: 'saint-basils-cathedral',
     name: "Saint Basil's Cathedral",
     country: 'Russia',
-    continent: 'Europe', // 모스크바는 우랄산맥 서쪽 유럽 러시아(DECISIONS R4)
+    continent: 'Europe', // 모스크바는 우랄산맥 서쪽 유럽 러시아
     year: 1555,
     description:
       "The Cathedral of Vasily the Blessed (Russian: Собор Василия Блаженного, romanized: Sobor Vasiliya Blazhennogo), known in English as Saint Basil's Cathedral, is an Orthodox church in Red Square of Moscow, and is one of the most popular cultural symbols of Russia.",

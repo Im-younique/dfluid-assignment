@@ -1,4 +1,3 @@
-// 섹션 1 프로필 카드 3개. 문구는 docs/CONTENT.md(Zeplin 원문), 사진은 시안 왼쪽부터 순서대로.
 export type Profile = {
   id: string;
   name: string;

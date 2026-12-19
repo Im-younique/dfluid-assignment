@@ -1,7 +1,5 @@
 /**
- * GET /api/background — 섹션 2 배경으로 쓸 Unsplash 랜덤 자연 사진 하나.
- * Access Key는 여기서만 읽는다(브라우저 번들에 넣지 않음, docs/CONVENTIONS.md 7번).
- * 실패하면 이유를 감춘 오류 JSON을 돌려주고, 클라이언트가 Picsum으로 대체한다.
+ * Access Key를 브라우저 번들에 넣지 않으려고 서버 함수에서만 읽는다.
  * GET만 내보내므로 다른 메서드는 Vercel이 405로 응답한다.
  */
 import { waitUntil } from '@vercel/functions';
@@ -24,7 +22,6 @@ const fetchUnsplash = (url: string, accessKey: string) =>
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
   });
 
-/** 오류 상태(403 한도 초과·429·5xx)·네트워크 오류·시간 초과·형식 불일치 모두 null */
 const fetchRandomPhoto = async (accessKey: string): Promise<UnsplashPhoto | null> => {
   try {
     const response = await fetchUnsplash(RANDOM_PHOTO_URL, accessKey);
@@ -43,7 +40,7 @@ const trackDownload = async (downloadLocation: string, accessKey: string) => {
   try {
     await fetchUnsplash(downloadLocation, accessKey);
   } catch {
-    // 무시
+    // 통계용이라 실패해도 응답에 영향 없음
   }
 };
 
@@ -51,7 +48,7 @@ export async function GET(): Promise<Response> {
   const accessKey = process.env.UNSPLASH_ACCESS_KEY;
   if (!accessKey) return unavailable(503);
 
-  // 실패 이유는 클라이언트에 알리지 않고 모두 502
+  // 한도 초과·키 문제 같은 실패 이유를 밖에 드러내지 않게 모두 502
   const photo = await fetchRandomPhoto(accessKey);
   if (!photo) return unavailable(502);
 

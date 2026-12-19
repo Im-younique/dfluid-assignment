@@ -3,9 +3,8 @@ import ProfileCard from '../components/ProfileCard';
 import { PROFILES } from '../data/profiles';
 import { shuffle } from '../lib/shuffle';
 
-// 섹션 1 / R1: 페이지를 열 때마다 프로필 카드 순서를 무작위로.
 const ProfileSection = () => {
-  // 초기화 함수로 마운트 때 한 번만 섞는다. 이후 리렌더에서는 순서가 바뀌지 않는다.
+  // 리렌더마다 다시 섞이지 않게 초기화 함수로 마운트 때 한 번만 섞는다.
   const [profiles] = useState(() => shuffle(PROFILES));
 
   return (
@@ -13,7 +12,7 @@ const ProfileSection = () => {
       aria-labelledby="profiles-title"
       className="mx-auto max-w-page px-page-x pt-section-top pb-section1-bottom"
     >
-      {/* 시안(Zeplin 원문)의 "like" 뒤 줄바꿈 재현 — 제목 폭 750에서는 자연 줄바꿈 위치가 달라서 */}
+      {/* 제목 폭에서 자연 줄바꿈 위치가 시안과 달라 "like" 뒤에서 직접 줄을 바꾼다 */}
       <h1 id="profiles-title" className="max-w-title font-exo text-title">
         Snap photos and share like <br />
         never before

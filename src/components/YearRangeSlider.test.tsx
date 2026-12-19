@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest';
 import YearRangeSlider from './YearRangeSlider';
 
 // 키보드(방향키·Home/End)는 브라우저의 네이티브 range 동작이라 jsdom에는 없다 → e2e/year-range.spec.ts에서 확인.
-// 여기서는 값이 바뀌었을 때(change 이벤트) 컴포넌트가 어떻게 반응하는지 본다.
 describe('YearRangeSlider', () => {
   it('이름 있는 그룹 안에 시작·끝 연도 슬라이더를 보여준다', () => {
     render(<YearRangeSlider from={1000} to={2000} onChange={() => {}} />);

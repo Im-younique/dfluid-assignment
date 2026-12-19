@@ -5,7 +5,7 @@ import { validateEmail } from '../lib/validateEmail';
 type NewsletterFields = { email: string };
 
 const ERROR_MESSAGE = 'Please enter a valid email!';
-// 실제 발송·저장이 없으므로 [Demo]를 붙여 숨기지 않는다(DECISIONS R3). 표시 방식은 토스트(지원자 결정).
+// 실제 발송·저장이 없으므로 [Demo]를 붙여 숨기지 않는다.
 const SUCCESS_TITLE = '[Demo] Thanks for subscribing!';
 const confirmEmailMessage = (email: string) =>
   `Please check ${email} to confirm your subscription.`;
@@ -13,7 +13,6 @@ const confirmEmailMessage = (email: string) =>
 const EMAIL_ID = 'newsletter-email';
 const ERROR_ID = 'newsletter-email-error';
 
-// 섹션 2 / R3: 뉴스레터 구독 폼. 기본·valid·invalid 세 상태(명세 @input validation).
 const NewsletterForm = () => {
   const showToast = useToast();
   const {
@@ -29,18 +28,17 @@ const NewsletterForm = () => {
   });
 
   const isInvalid = Boolean(errors.email);
-  // 제출을 한 번 시도한 뒤(재검증 중)에 오류가 없으면 valid. 입력 전·첫 제출 전에는 기본 상태.
+  // 판정은 첫 제출부터라, 그 전에는 오류가 없어도 valid가 아니라 기본 상태다.
   const isValid = isSubmitted && !isInvalid;
 
   const handleValidSubmit = ({ email }: NewsletterFields) => {
-    // 구독할 때마다 성공 토스트가 쌓인다(최대 개수를 넘으면 오래된 것부터 사라짐)
     showToast(
       <>
         <span className="block font-bold">{SUCCESS_TITLE}</span>
         <span className="mt-1 block">{confirmEmailMessage(email)}</span>
       </>,
     );
-    reset(); // 값과 제출 상태를 모두 처음으로 → 테두리도 기본 상태로 돌아간다
+    reset(); // 제출 상태까지 지워야 테두리도 기본 상태로 돌아간다
   };
 
   return (

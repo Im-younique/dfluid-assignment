@@ -9,11 +9,9 @@ type ContinentFilterProps = {
 };
 
 /**
- * 대륙 필터: 하나만 고르는 필터라 라디오 그룹(DECISIONS R4).
- * 네이티브 input[type=radio]를 써서 키보드 동작을 브라우저에 맡긴다:
- * Tab으로 그룹에 들어오면 선택된 항목에 포커스, 방향키(←→↑↓)로 이동과 동시에 선택, 끝에서 반대쪽으로 순환.
- * 라디오 원형은 숨기고(sr-only) label을 탭 모양으로 그린다. 상태 스타일은 has-checked / has-focus-visible.
- * 고대비 모드(forced-colors)는 배경색을 덮어써 선택 탭이 안 보이므로, 그때만 테두리로 선택을 표시한다.
+ * 탭처럼 보이지만 하나만 고르는 필터라 라디오 그룹이다(tablist는 탭마다 패널이 있어야 한다).
+ * 네이티브 radio라 Tab 진입·방향키 이동과 선택·순환을 브라우저가 처리한다.
+ * 고대비 모드는 배경색을 덮어써 선택 탭이 안 보이므로, 그때만 테두리로 선택을 표시한다.
  */
 const ContinentFilter = ({ value, onChange }: ContinentFilterProps) => {
   return (

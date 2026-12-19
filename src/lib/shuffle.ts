@@ -1,11 +1,7 @@
 /**
- * 배열을 무작위 순서로 섞은 새 배열을 돌려준다. 원본은 바꾸지 않는다.
- *
- * Fisher–Yates(Durstenfeld) 제자리 교환: 뒤에서부터 각 자리를 앞쪽 무작위 자리와 바꾼다. O(n),
- * 모든 순서가 같은 확률(`sort(() => Math.random() - 0.5)`는 치우침이 있어 쓰지 않음).
- * `noUncheckedIndexedAccess`로 `result[j]`가 `T | undefined`라 `as T`로 좁힌다 — i·j는 항상 범위 안.
- *
- * @param random 0 이상 1 미만의 난수 함수. 테스트에서 결과를 고정하려고 주입한다.
+ * Fisher–Yates: `sort(() => Math.random() - 0.5)`는 순서마다 확률이 치우쳐서 쓰지 않는다.
+ * `noUncheckedIndexedAccess`라 `result[j]`가 `T | undefined`지만 i·j는 항상 범위 안이라 `as T`로 좁힌다.
+ * random은 테스트에서 결과를 고정하려고 주입받는다.
  */
 export const shuffle = <T>(items: readonly T[], random: () => number = Math.random): T[] => {
   const result = [...items];

@@ -32,7 +32,7 @@ describe('PlacesSection', () => {
     render(<PlacesSection />);
     await user.click(screen.getByRole('radio', { name: 'Asia' }));
     expect(cardTitles()).toEqual(['India, Taj Mahal', 'China, Forbidden City']);
-    expect(await screen.findByText('2 places found')).toBeInTheDocument(); // 잠시 뒤 안내
+    expect(await screen.findByText('2 places found')).toBeInTheDocument(); // 개수 안내는 debounce 뒤에 바뀌어 기다린다
   });
 
   it('결과가 없으면 안내와 초기화 버튼을 보여주고, 초기화하면 처음 상태로 돌아간다', async () => {

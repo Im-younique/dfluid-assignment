@@ -7,12 +7,10 @@ import { PLACES } from '../data/places';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { filterPlaces, INITIAL_FILTER, type PlaceFilter } from '../lib/filterPlaces';
 
-/** 결과 개수 안내를 미루는 시간. 방향키를 누르고 있는 동안(연속 입력)에는 읽지 않는다 */
 const ANNOUNCE_DELAY_MS = 500;
 
-// 섹션 3 / R4: 대륙 + 연도 범위로 장소 카드를 거른다.
 const PlacesSection = () => {
-  // 필터 값만 state로 둔다. 결과는 PLACES와 필터에서 매번 계산(CONVENTIONS 3번).
+  // 결과를 state로 따로 두면 필터와 어긋날 수 있어 매번 계산한다.
   const [filter, setFilter] = useState<PlaceFilter>(INITIAL_FILTER);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const results = filterPlaces(PLACES, filter);

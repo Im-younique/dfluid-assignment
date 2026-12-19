@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import { expectNoA11yViolations } from './support/a11y';
 import { mockBackground } from './support/mockApi';
 
-// R3: 실제 브라우저에서 Enter 제출·오류·성공 흐름과 각 상태의 접근성(axe)을 확인한다. 실제 발송은 없다.
 test.describe('뉴스레터 폼', () => {
   test.beforeEach(async ({ page }) => {
     await mockBackground(page);

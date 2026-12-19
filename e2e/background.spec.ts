@@ -2,7 +2,6 @@ import { expect, test, type Page } from '@playwright/test';
 import { expectNoA11yViolations } from './support/a11y';
 import { FAKE_BACKGROUND, mockBackground } from './support/mockApi';
 
-// R2: 같은 브라우저에서는 새로고침해도 같은 배경 — 저장 후에는 API를 다시 부르지 않는다.
 const backgroundImage = (page: Page) =>
   page
     .getByRole('region', { name: 'Sed ut perspiciatis unde omnis' })

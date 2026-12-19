@@ -63,14 +63,13 @@ test('두 핸들 모두 마우스로 끌 수 있다', async ({ page }) => {
   const centerY = box.y + box.height / 2;
   const handleRadius = box.height / 2;
 
-  // 시작 핸들(왼쪽 끝)을 가운데로
   await page.mouse.move(box.x + handleRadius, centerY);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2, centerY, { steps: 5 });
   await page.mouse.up();
   await expect(startYear(page)).toHaveValue('1500');
 
-  // 끝 핸들(오른쪽 끝)을 가운데 쪽으로 — 시작 핸들 input이 위에 겹쳐 있어도 잡힌다
+  // 시작 핸들 input이 위에 겹쳐 있어도 끝 핸들이 잡히는지
   await page.mouse.move(box.x + box.width - handleRadius, centerY);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.75, centerY, { steps: 5 });

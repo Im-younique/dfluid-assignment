@@ -14,9 +14,9 @@ const ProfileCard = ({ profile }: ProfileCardProps) => {
       </h2>
       <p className="mt-profile-text-gap text-body text-ink-muted">{profile.body}</p>
       {/*
-        이동할 곳이 없어 링크가 아니라 버튼(DECISIONS "LEARN MORE").
+        이동할 곳이 없어 링크가 아니라 버튼.
         같은 이름의 버튼이 3개라 aria-describedby로 카드 이름을 연결해 스크린리더에서 구분되게 한다.
-        링크 색 대비는 지원자 보류 항목 — 그동안 axe 색 대비 검사에서만 제외(CONVENTIONS 9번).
+        시안 링크 색은 AA 대비에 못 미치지만 시안 색을 유지하기로 해 axe 색 대비 검사에서만 뺀다.
       */}
       <button
         type="button"
