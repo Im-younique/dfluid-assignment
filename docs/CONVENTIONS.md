@@ -6,13 +6,13 @@
 
 ## 1. 자동 검사 (하네스)
 
-| 언제                  | 무엇                                                                                       | 설정                                                                      |
-| --------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| AI가 파일을 수정할 때 | Prettier 포맷 → oxlint. 린트 실패 시 오류가 AI에게 돌아가 즉시 고침                        | `.claude/settings.json` PostToolUse → `scripts/claude-post-edit.sh`       |
-| AI가 작업을 끝내기 전 | 코드(.ts/.tsx)가 바뀌었으면 타입 검사 + 단위 테스트. 실패하면 AI가 고친 뒤에 끝냄          | `.claude/settings.json` Stop → `scripts/claude-stop-check.sh`             |
-| 커밋 직전             | 바뀐 파일 포맷·린트, 타입 검사, 관련 테스트, 비밀 값·개인정보 검사, 커밋 메시지 형식       | `lefthook.yml`, `scripts/check-secrets.sh`, `scripts/check-commit-msg.sh` |
-| 손으로 확인할 때      | `npm run check` = 타입 → 린트 → 포맷 확인 → 단위 테스트 → 빌드 → 번들 비밀 값 검사         | `package.json`, `scripts/check-bundle-secrets.sh`                         |
-| 제출 전 최종 확인     | `npm run check:all` = `check` + E2E(접근성 axe 포함) + `npm audit`(배포 의존성, high 이상) | `package.json`                                                            |
+| 언제                  | 무엇                                                                                                                                                                                    | 설정                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| AI가 파일을 수정할 때 | Prettier 포맷 → oxlint. 린트 실패 시 오류가 AI에게 돌아가 즉시 고침                                                                                                                     | `.claude/settings.json` PostToolUse → `scripts/claude-post-edit.sh`                                        |
+| AI가 작업을 끝내기 전 | 바뀐 파일 포맷·린트(새 폴더 포함), 타입 검사, 단위 테스트, **작업 기록 문서 갱신 여부**(코드를 바꿨는데 PLAN 진행 상태·AI_LOG가 그대로면 안내하고 멈춤). 실패하면 AI가 고친 뒤에 끝냄   | `.claude/settings.json` Stop → `scripts/claude-stop-check.sh`, `scripts/check-docs-updated.sh`             |
+| 커밋 직전             | 바뀐 파일 포맷·린트·임의 값, 타입 검사, 관련 테스트, 비밀 값·개인정보 검사, 커밋 메시지 형식, **작업 기록 동반 여부**(`feat` → PLAN·AI_LOG, `fix`·`refactor`·`perf` → AI_LOG 함께 커밋) | `lefthook.yml`, `scripts/check-secrets.sh`, `scripts/check-commit-msg.sh`, `scripts/check-docs-updated.sh` |
+| 손으로 확인할 때      | `npm run check` = 타입 → 린트 → 포맷 확인 → 단위 테스트 → 빌드 → 번들 비밀 값 검사                                                                                                      | `package.json`, `scripts/check-bundle-secrets.sh`                                                          |
+| 제출 전 최종 확인     | `npm run check:all` = `check` + E2E(접근성 axe 포함) + `npm audit`(배포 의존성, high 이상)                                                                                              | `package.json`                                                                                             |
 
 - 린트 경고도 실패로 본다(`--deny-warnings`). 규칙을 끄고 싶으면 그 줄에 `// oxlint-disable-next-line 규칙명 -- 이유`를 남긴다. 이유 없는 비활성화 금지.
 - 커밋 훅 건너뛰기(`LEFTHOOK=0`, `--no-verify`)는 쓰지 않는다.
@@ -66,7 +66,9 @@
 
 ## 5. 스타일 (Tailwind v4)
 
-- **명세 값은 `src/index.css`의 `@theme` 토큰으로만.** `p-[120px]`, `text-[#18a0fb]` 같은 임의 값 금지. 새 값이 필요하면 토큰을 먼저 추가하고 출처(명세/Zeplin)를 주석으로.
+- **명세 값은 `src/index.css`의 `@theme` 토큰으로만.** `p-[120px]`, `text-[#18a0fb]`, `aspect-[360/227]` 같은 임의 값 금지 — `scripts/check-arbitrary-values.sh`가 린트·커밋·종료 전 훅에서 막는다. 새 값이 필요하면 토큰을 먼저 추가하고 출처(명세/Zeplin)를 주석으로.
+  - 허용: Tailwind 기본 유틸(`rounded-full`, `line-clamp-6`, `object-cover`, `sr-only` 등)과 토큰 유틸(`aspect-card-image`, `backdrop-blur-input`, `text-card-body`).
+  - 허용: 실행 중에 계산되는 값(슬라이더 핸들 위치 %)은 `style` 속성으로. 계산식에 쓰는 상수(범위 1000~2000 등)는 코드 상수로 한 곳에.
 - 클래스 순서는 Prettier 플러그인이 정렬 — 손으로 맞추지 않는다.
 - 조건부 클래스는 템플릿 문자열 + 삼항으로 충분하면 라이브러리(clsx 등)를 넣지 않는다.
 - 상태 스타일은 가능한 한 속성 선택자로: `aria-invalid:border-invalid`, `aria-checked:bg-ink`. 상태와 접근성 속성이 하나로 묶여 어긋나지 않는다.
@@ -112,12 +114,12 @@
 - 순수 함수(`lib/`)는 단위 테스트 필수: 정상·경계·오류 케이스를 표(`it.each`)로.
 - 컴포넌트는 사용자 관점으로(Testing Library): 역할·이름으로 찾고(`getByRole('button', { name: … })`), 구현 세부(클래스명, state)를 검사하지 않는다.
 - 무작위·시간·저장소는 주입하거나 모킹해서 결과가 매번 같게.
-- 테스트 데이터의 이메일은 예약 도메인(`user@example.com`)만 쓴다. 커밋 훅의 개인정보 검사가 그 외 주소를 막는다.
+- 테스트 데이터의 이메일은 예약 도메인(`user@example.com`)만 쓴다. 커밋 훅의 개인정보 검사가 그 외 주소를 막는다. 예외는 명세에 적힌 예시 `email@domain.com` 하나(명세 재현 테스트용).
 - 단위 테스트 환경: `src/`는 jsdom, `api/`는 Node (Vitest projects `web`/`api`).
 - E2E(Playwright, `e2e/*.spec.ts`, `npm run test:e2e`)는 실제 브라우저가 필요한 흐름만: 새로고침 후 배경 유지(R2), 키보드로 필터 조작 등.
   - **API는 항상 가짜 응답**(`e2e/support/mockApi.ts`). Unsplash 한도를 쓰지 않고, 성공·실패·한도 초과를 매번 같게 재현.
   - **접근성**: 새 화면 상태(결과 없음, 폼 오류·성공 등)를 만들면 그 상태에서 `expectNoA11yViolations(page)`(`e2e/support/a11y.ts`, WCAG 2.1 AA)를 추가.
-  - 알려진 예외는 링크 색 대비 하나(지원자 보류 항목). LEARN MORE 링크에 `data-a11y-exception="link-contrast"`를 붙여 색 대비 검사에서만 제외. 다른 예외는 추가하지 않는다 — 결정이 바뀌면 속성을 지운다.
+  - 알려진 예외는 링크 색 대비 하나(지원자 보류 항목). 링크 색(#18a0fb)을 쓰는 LEARN MORE 요소(이동할 곳이 없어 `button`)에 `data-a11y-exception="link-contrast"`를 붙여 색 대비 검사에서만 제외. 다른 예외는 추가하지 않는다 — 결정이 바뀌면 속성을 지운다.
 
 ## 10. Git
 

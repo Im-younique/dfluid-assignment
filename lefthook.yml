@@ -1,4 +1,4 @@
-# 커밋 전 검사 (docs/CONVENTIONS.md "자동 검사"). 건너뛰기: LEFTHOOK=0 git commit ... (비상시에만)
+# 커밋 전 검사 (docs/CONVENTIONS.md 1. 자동 검사). 훅은 건너뛰지 않는다.
 pre-commit:
   parallel: false
   commands:
@@ -8,7 +8,7 @@ pre-commit:
       stage_fixed: true
     lint:
       glob: '*.{ts,tsx,js}'
-      run: npx oxlint --deny-warnings {staged_files}
+      run: npx oxlint --deny-warnings {staged_files} && sh scripts/check-arbitrary-values.sh {staged_files}
     typecheck:
       glob: '{*.ts,*.tsx,tsconfig*.json}'
       run: npx tsc -b
@@ -23,3 +23,6 @@ commit-msg:
   commands:
     format:
       run: sh scripts/check-commit-msg.sh {1}
+    # 코드 변경 커밋(feat·fix·refactor·perf)에 작업 기록 문서가 함께 있는지
+    docs:
+      run: sh scripts/check-docs-updated.sh commit {1}

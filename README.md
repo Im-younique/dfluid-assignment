@@ -5,6 +5,7 @@
 - 요구사항: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
 - 계획: [docs/PLAN.md](docs/PLAN.md)
 - 코드 컨벤션·자동 검사: [docs/CONVENTIONS.md](docs/CONVENTIONS.md)
+- 화면 문구 원문: [docs/CONTENT.md](docs/CONTENT.md) · 이미지·문구 출처: [docs/CREDITS.md](docs/CREDITS.md)
 - 선택과 시도: [docs/DECISIONS.md](docs/DECISIONS.md) · AI 사용 기록: [docs/AI_LOG.md](docs/AI_LOG.md)
 
 ## 준비물

@@ -174,7 +174,7 @@
 - 섹션 2: 제목 "Sed ut perspiciatis unde omnis", 본문 "There are many variations of passages of Lorem Ipsum…", 보조 문구 "Sed ut perspiciatis unde omnis iste natus error sit voluptatem…", 라벨 "Subscribe to our newsletter"
 - 섹션 3 제목: "Duis tincidunt ut ligula vitae mollis."
 - 카드: "Italy, Pica 1173", "Spain, Sagrada Família 1882", "US, Fallingwater 1935", "Russia, Saint Basil's Cathedral (연도 잘림)" — 본문은 각 건축물 위키 소개문
-- 정확한 문구는 Figma/Zeplin에서 확인 권장
+- 정확한 원문은 `docs/CONTENT.md`(Zeplin 텍스트 레이어에서 추출)
 
 ## 참고 링크 (모두 선택 사항)
 
