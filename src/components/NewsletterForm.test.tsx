@@ -53,22 +53,25 @@ describe('NewsletterForm', () => {
     expect(button).toHaveAttribute('aria-disabled', 'false')
   })
 
-  it('올바른 값을 버튼으로 제출하면 [Demo] 성공 안내를 보이고 입력을 비운다', async () => {
+  it('올바른 값을 버튼으로 제출하면 [Demo] 성공 토스트에 확인할 주소를 보여 주고 입력을 비운다', async () => {
     const { user, input, button } = setup()
     await user.type(input, 'email@domain.com')
     await user.click(button)
 
-    expect(screen.getByText('[Demo] Thanks for subscribing!')).toBeInTheDocument()
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('[Demo] Thanks for subscribing!')
+    expect(status).toHaveTextContent('Please check email@domain.com to confirm your subscription.')
     expect(input).toHaveValue('')
+    expect(button).toHaveFocus() // 토스트가 포커스를 가져가지 않는다(누른 버튼에 그대로)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  it('성공 뒤 다시 입력하기 시작하면 성공 안내를 지운다', async () => {
+  it('성공 뒤 다시 입력하기 시작하면 토스트를 닫는다', async () => {
     const { user, input } = setup()
     await user.type(input, 'user@example.com{Enter}')
-    expect(screen.getByText('[Demo] Thanks for subscribing!')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Thanks for subscribing!')
 
     await user.type(input, 'a')
-    expect(screen.queryByText('[Demo] Thanks for subscribing!')).not.toBeInTheDocument()
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
   })
 })

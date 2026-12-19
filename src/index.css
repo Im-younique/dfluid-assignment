@@ -99,6 +99,8 @@
    * 흰 글자 대비가 약 4:1로 AA(4.5:1) 미달. 이 색 위에 오버레이가 겹치면 #1a1a1a → 보조 문구(흰 60%) 약 7:1, 오류 문구(#ff6633) 약 6:1.
    */
   --color-newsletter-fallback: #333333;
+  --text-credit: 11px; /* 배경 사진 작가 크레딧 (명세에 없음, 지원자 결정: 오른쪽 아래 고정·11px) */
+  --text-credit--line-height: 16px;
 
   /* R4 장소 */
   --spacing-card-title-gap: 9px; /* 장소 카드 제목행 → 이미지 (Zeplin: 제목행 y15 h20 → 이미지 y44) */

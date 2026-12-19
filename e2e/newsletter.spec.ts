@@ -23,13 +23,20 @@ test.describe('뉴스레터 폼', () => {
     await expectNoA11yViolations(page)
   })
 
-  test('올바른 이메일을 제출하면 [Demo] 성공 안내를 보이고 입력을 비운다', async ({ page }) => {
+  test('올바른 이메일을 제출하면 [Demo] 성공 토스트를 보이고 입력을 비우며, 닫기로 닫힌다', async ({
+    page,
+  }) => {
     const input = page.getByLabel('Subscribe to our newsletter')
     await input.fill('user@example.com')
     await page.getByRole('button', { name: 'Subscribe' }).click()
 
-    await expect(page.getByText('[Demo] Thanks for subscribing!')).toBeVisible()
+    const toast = page.getByRole('status')
+    await expect(toast).toContainText('[Demo] Thanks for subscribing!')
+    await expect(toast).toContainText('Please check user@example.com to confirm')
     await expect(input).toHaveValue('')
     await expectNoA11yViolations(page)
+
+    await page.getByRole('button', { name: 'Dismiss notification' }).click()
+    await expect(toast).toBeEmpty()
   })
 })

@@ -9,7 +9,7 @@ const STORED = {
   url: 'https://images.unsplash.com/photo-1?w=1920',
   alt: 'Forest',
   authorName: 'Jane Doe',
-  authorUrl: 'https://unsplash.com/@jane?utm_source=dfluid_assignment&utm_medium=referral',
+  authorUrl: 'https://unsplash.com/@jane?utm_source=Dfluid&utm_medium=referral',
 }
 
 describe('NewsletterSection', () => {

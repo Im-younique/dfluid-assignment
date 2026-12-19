@@ -46,7 +46,7 @@ describe('GET /api/background', () => {
       url: 'https://images.unsplash.com/photo-1?ixid=xyz&w=1920&q=80&fm=webp&fit=crop',
       alt: 'green forest under blue sky',
       authorName: 'Jane Doe',
-      authorUrl: 'https://unsplash.com/@jane?utm_source=dfluid_assignment&utm_medium=referral',
+      authorUrl: 'https://unsplash.com/@jane?utm_source=Dfluid&utm_medium=referral',
     })
   })
 

@@ -21,7 +21,10 @@ const PlacesSection = () => {
   }
 
   return (
-    <section aria-labelledby="places-title" className="px-page-x pt-section-top pb-section3-bottom">
+    <section
+      aria-labelledby="places-title"
+      className="mx-auto max-w-page px-page-x pt-section-top pb-section3-bottom"
+    >
       <h2
         id="places-title"
         ref={titleRef}

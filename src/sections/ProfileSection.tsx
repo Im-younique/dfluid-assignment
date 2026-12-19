@@ -11,7 +11,7 @@ const ProfileSection = () => {
   return (
     <section
       aria-labelledby="profiles-title"
-      className="px-page-x pt-section-top pb-section1-bottom"
+      className="mx-auto max-w-page px-page-x pt-section-top pb-section1-bottom"
     >
       {/* 시안(Zeplin 원문)의 "like" 뒤 줄바꿈 재현 — 제목 폭 750에서는 자연 줄바꿈 위치가 달라서 */}
       <h1 id="profiles-title" className="max-w-title font-exo text-title">

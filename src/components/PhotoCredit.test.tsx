@@ -9,7 +9,7 @@ const unsplashBackground: StoredBackground = {
   url: 'https://images.unsplash.com/photo-1',
   alt: 'green forest',
   authorName: 'Jane Doe',
-  authorUrl: 'https://unsplash.com/@jane?utm_source=dfluid_assignment&utm_medium=referral',
+  authorUrl: 'https://unsplash.com/@jane?utm_source=Dfluid&utm_medium=referral',
 }
 
 describe('PhotoCredit', () => {

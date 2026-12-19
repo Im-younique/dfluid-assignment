@@ -29,14 +29,8 @@ const NewsletterSection = () => {
         />
       )}
       <div aria-hidden="true" className="absolute inset-0 bg-overlay" />
-      {/* 사진 작가 크레딧(Unsplash 가이드라인) — 디자인을 해치지 않게 오른쪽 아래 작게 */}
-      {isPhotoShown && (
-        <div className="absolute right-page-x bottom-4">
-          <PhotoCredit background={background} />
-        </div>
-      )}
 
-      <div className="relative px-page-x pt-section2-top text-center">
+      <div className="relative mx-auto max-w-page px-page-x pt-section2-top text-center">
         <h2 id="newsletter-title" className="text-heading font-bold text-on-image">
           Sed ut perspiciatis unde omnis
         </h2>
@@ -56,6 +50,16 @@ const NewsletterSection = () => {
           <NewsletterForm />
         </div>
       </div>
+
+      {/*
+        사진 작가 크레딧(Unsplash 가이드라인) — 디자인을 해치지 않게 오른쪽 아래 작게(11px, 지원자 결정).
+        보이는 위치(마지막)와 Tab 순서를 맞추려고 내용 뒤에 둔다(absolute라 위치는 같음).
+      */}
+      {isPhotoShown && (
+        <div className="absolute right-page-x bottom-4">
+          <PhotoCredit background={background} />
+        </div>
+      )}
     </section>
   )
 }

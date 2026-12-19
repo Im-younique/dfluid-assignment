@@ -19,7 +19,7 @@ export type UnsplashPhoto = {
 }
 
 /** Unsplash 가이드라인: 작가·Unsplash 링크에 앱 이름(utm_source)과 utm_medium=referral을 붙인다 */
-export const UNSPLASH_UTM_SOURCE = 'dfluid_assignment'
+export const UNSPLASH_UTM_SOURCE = 'Dfluid' // Unsplash에 등록한 앱 이름과 같게 (가이드라인)
 
 const FALLBACK_ALT = 'Nature photo from Unsplash'
 

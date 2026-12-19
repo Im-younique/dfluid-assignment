@@ -1,7 +1,7 @@
 import type { StoredBackground } from '../lib/background'
 
 /** Unsplash 가이드라인: Unsplash 링크에도 앱 이름(utm_source)과 utm_medium=referral (api/_lib/unsplash.ts와 같은 값) */
-const UNSPLASH_HOME_URL = 'https://unsplash.com/?utm_source=dfluid_assignment&utm_medium=referral'
+const UNSPLASH_HOME_URL = 'https://unsplash.com/?utm_source=Dfluid&utm_medium=referral'
 
 const LINK_CLASS =
   'underline hover:text-on-image focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-image'
@@ -20,7 +20,7 @@ const PhotoCredit = ({ background }: PhotoCreditProps) => {
   )
 
   return (
-    <p className="text-xs text-on-image-caption">
+    <p className="text-credit text-on-image-caption">
       {background.source === 'unsplash' ? (
         <>
           Photo by {authorLink} on{' '}

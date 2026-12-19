@@ -1,19 +1,24 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { validateEmail } from '../lib/validateEmail'
+import Toast from './Toast'
 
 type NewsletterFields = { email: string }
 
 const ERROR_MESSAGE = 'Please enter a valid email!'
-// 실제 발송·저장이 없으므로 [Demo]를 붙여 숨기지 않는다(DECISIONS R3). 표시 방식(인라인/토스트)은 열린 결정 — 바꿀 곳은 이 문구와 아래 status 영역뿐.
-const SUCCESS_MESSAGE = '[Demo] Thanks for subscribing!'
+// 실제 발송·저장이 없으므로 [Demo]를 붙여 숨기지 않는다(DECISIONS R3). 표시 방식은 토스트(지원자 결정).
+const SUCCESS_TITLE = '[Demo] Thanks for subscribing!'
+const confirmEmailMessage = (email: string) => `Please check ${email} to confirm your subscription.`
 
 const EMAIL_ID = 'newsletter-email'
 const ERROR_ID = 'newsletter-email-error'
 
 // 섹션 2 / R3: 뉴스레터 구독 폼. 기본·valid·invalid 세 상태(명세 @input validation).
 const NewsletterForm = () => {
-  const [isSubscribed, setIsSubscribed] = useState(false)
+  // 구독한 주소. 있으면 토스트가 열린 상태(안내 문구에 주소를 보여 준다)
+  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null)
+  // Toast의 타이머 effect가 렌더마다 다시 시작되지 않도록 같은 함수를 유지한다
+  const closeToast = useCallback(() => setSubscribedEmail(null), [])
   const {
     register,
     handleSubmit,
@@ -30,14 +35,17 @@ const NewsletterForm = () => {
   // 제출을 한 번 시도한 뒤(재검증 중)에 오류가 없으면 valid. 입력 전·첫 제출 전에는 기본 상태.
   const isValid = isSubmitted && !isInvalid
 
-  const handleValidSubmit = () => {
-    setIsSubscribed(true)
+  const handleValidSubmit = ({ email }: NewsletterFields) => {
+    setSubscribedEmail(email.trim())
     reset() // 값과 제출 상태를 모두 처음으로 → 테두리도 기본 상태로 돌아간다
   }
 
   return (
     <form noValidate onSubmit={handleSubmit(handleValidSubmit)} className="mx-auto max-w-form">
-      <label htmlFor={EMAIL_ID} className="block font-exo text-control font-bold text-on-image">
+      <label
+        htmlFor={EMAIL_ID}
+        className="block font-exo text-control leading-natural font-bold text-on-image"
+      >
         Subscribe to our newsletter
       </label>
       <div className="relative mt-label-gap">
@@ -56,7 +64,7 @@ const NewsletterForm = () => {
           {...register('email', {
             validate: (value) => validateEmail(value) || ERROR_MESSAGE,
             // 다시 입력하기 시작하면 이전 성공 안내는 지운다
-            onChange: () => setIsSubscribed(false),
+            onChange: closeToast,
           })}
         />
         {/*
@@ -73,14 +81,25 @@ const NewsletterForm = () => {
         </button>
       </div>
       {isInvalid && (
-        <p id={ERROR_ID} role="alert" className="mt-2 font-exo text-control text-invalid">
+        <p
+          id={ERROR_ID}
+          role="alert"
+          className="mt-2 font-exo text-control leading-natural text-invalid"
+        >
           {errors.email?.message}
         </p>
       )}
-      {/* 성공 안내: 처음부터 있는 aria-live 영역에 글자만 넣어야 스크린리더가 읽는다(숨기거나 새로 만들지 않음) */}
-      <p aria-live="polite" className="mt-2 font-exo text-control text-on-image">
-        {isSubscribed ? SUCCESS_MESSAGE : ''}
-      </p>
+      <Toast
+        message={
+          subscribedEmail === null ? null : (
+            <>
+              <span className="block font-bold">{SUCCESS_TITLE}</span>
+              <span className="mt-1 block">{confirmEmailMessage(subscribedEmail)}</span>
+            </>
+          )
+        }
+        onClose={closeToast}
+      />
     </form>
   )
 }
