@@ -17,3 +17,9 @@ pre-commit:
       run: npx vitest related --run --passWithNoTests {staged_files}
     secrets:
       run: sh scripts/check-secrets.sh
+
+# 커밋 메시지 형식: "type: 요약" (docs/CONVENTIONS.md 10번)
+commit-msg:
+  commands:
+    format:
+      run: sh scripts/check-commit-msg.sh {1}

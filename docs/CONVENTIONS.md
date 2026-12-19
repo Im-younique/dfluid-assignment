@@ -6,11 +6,11 @@
 
 ## 1. 자동 검사 (하네스)
 
-| 언제                  | 무엇                                                                | 설정                                                    |
-| --------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
-| AI가 파일을 수정할 때 | Prettier 포맷 → oxlint. 린트 실패 시 오류가 AI에게 돌아가 즉시 고침 | `.claude/settings.json` → `scripts/claude-post-edit.sh` |
-| 커밋 직전             | 바뀐 파일 포맷·린트, 타입 검사, 관련 테스트, 비밀 값·개인정보 검사  | `lefthook.yml`, `scripts/check-secrets.sh`              |
-| 손으로 전체 확인할 때 | `npm run check` = 타입 → 린트 → 포맷 확인 → 테스트 → 빌드           | `package.json`                                          |
+| 언제                  | 무엇                                                                                 | 설정                                                    |
+| --------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| AI가 파일을 수정할 때 | Prettier 포맷 → oxlint. 린트 실패 시 오류가 AI에게 돌아가 즉시 고침                  | `.claude/settings.json` → `scripts/claude-post-edit.sh` |
+| 커밋 직전             | 바뀐 파일 포맷·린트, 타입 검사, 관련 테스트, 비밀 값·개인정보 검사, 커밋 메시지 형식 | `lefthook.yml`, `scripts/check-secrets.sh`              |
+| 손으로 전체 확인할 때 | `npm run check` = 타입 → 린트 → 포맷 확인 → 테스트 → 빌드                            | `package.json`                                          |
 
 - 린트 경고도 실패로 본다(`--deny-warnings`). 규칙을 끄고 싶으면 그 줄에 `// oxlint-disable-next-line 규칙명 -- 이유`를 남긴다. 이유 없는 비활성화 금지.
 - 커밋 훅 건너뛰기(`LEFTHOOK=0`, `--no-verify`)는 쓰지 않는다.
@@ -27,7 +27,7 @@
   - 타입: `PascalCase`, 접미사 없이 (`Place`, `Continent`)
 - 이벤트 핸들러: props는 `onXxx`, 내부 함수는 `handleXxx`.
 - 테스트 파일은 대상 옆에 `*.test.ts(x)`.
-- 🔶 import 경로 별칭(`@/`)은 쓰지 않고 상대 경로 사용 — 설정이 하나 줄고 파일 수가 적어 충분.
+- import 경로 별칭(`@/`)은 쓰지 않고 상대 경로 사용 — 프로젝트가 작아 충분(지원자 결정).
 
 ## 3. React
 
@@ -57,6 +57,7 @@
 - 고정된 선택지는 유니온 + `as const` 배열 (`const CONTINENTS = ['Asia', …] as const`). `enum`은 쓰지 않는다.
 - `type`을 기본으로 사용(`interface`는 확장이 필요할 때만).
 - 타입만 가져올 때는 `import type`(린트).
+- `noUncheckedIndexedAccess` 켜짐: `arr[i]`는 `T | undefined`라서 범위 밖 접근을 타입이 잡아준다.
 
 ## 5. 스타일 (Tailwind v4)
 
@@ -81,6 +82,7 @@
 - **비밀 값은 브라우저 번들에 넣지 않는다.** Unsplash 키는 서버리스 함수(`api/`)에서만 `process.env.UNSPLASH_ACCESS_KEY`로 읽는다. `VITE_` 접두 환경 변수에는 공개돼도 되는 값만.
 - `.env*`(`.env.example` 제외)와 `docs/ref/`는 커밋 금지 — 커밋 훅이 막는다.
 - `dangerouslySetInnerHTML`, `eval`, `new Function`, `javascript:` URL 금지(린트).
+- 배포 응답에는 보안 헤더(CSP 등, `vercel.json`)가 붙는다. 새 외부 출처(이미지·폰트·API)를 쓰면 CSP에도 추가해야 한다.
 - 외부 링크는 `target="_blank"`일 때 `rel="noopener noreferrer"`(린트).
 - 외부 데이터 검증: API 응답·localStorage 값은 형태를 검사하고, 이미지 URL은 `https:` + 허용 호스트(`images.unsplash.com`, `picsum.photos`)인지 확인한 뒤에만 사용. 실패하면 버리고 대체 경로로.
 - 서버리스 함수: 허용된 메서드(GET)만, 키·내부 오류 메시지는 응답에 넣지 않는다. 클라이언트에는 필요한 필드만 골라서 반환.
@@ -93,7 +95,7 @@
 - 이미지:
   - 화면 아래쪽 이미지(장소 카드)는 `loading="lazy"` + `decoding="async"`, `width`/`height` 또는 `aspect-ratio`로 자리를 미리 잡아 레이아웃 밀림(CLS) 방지.
   - 배경 이미지는 화면 크기에 맞는 해상도만 요청(Unsplash `w`, `q`, `fm=webp` 파라미터).
-  - 🔶 제공 에셋이 큼(`card-pisa.png` 3.3MB 등, 합계 약 6.5MB). 표시 크기(카드 360px의 2배)에 맞춰 WebP로 한 번 변환해 `public/images`에 두는 것을 제안.
+  - 이미지는 WebP(`public/images/*.webp`). 새 이미지도 표시 크기의 2배 이하로 줄여 WebP로 넣는다.
 - 폰트: `preconnect` + `display=swap`, 쓰는 굵기(400·700)만 요청.
 - 슬라이더 드래그처럼 연속 이벤트는 상태 업데이트를 가볍게 유지(필터 계산은 수십 개 배열이라 그대로 충분 — 느려지면 그때 `useDeferredValue`).
 - 외부 API 호출은 최소화: 배경 이미지는 첫 방문 1회만(R2).
@@ -104,10 +106,11 @@
 - 순수 함수(`lib/`)는 단위 테스트 필수: 정상·경계·오류 케이스를 표(`it.each`)로.
 - 컴포넌트는 사용자 관점으로(Testing Library): 역할·이름으로 찾고(`getByRole('button', { name: … })`), 구현 세부(클래스명, state)를 검사하지 않는다.
 - 무작위·시간·저장소는 주입하거나 모킹해서 결과가 매번 같게.
+- E2E(Playwright, `e2e/*.spec.ts`, `npm run test:e2e`)는 실제 브라우저가 필요한 흐름만: 새로고침 후 배경 유지(R2), 키보드로 필터 조작 등.
 
 ## 10. Git
 
 - 브랜치: `main` + 기능 브랜치(`feature/slider-custom` 등).
-- 🔶 커밋 메시지: `type: 한국어 요약` (Conventional Commits 접두 — `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`). 본문은 "왜"를 적는다.
+- 커밋 메시지: `type: 한국어 요약`. type = `Init`(초기 설정, 지원자 결정) · `feat` · `fix` · `refactor` · `test` · `docs` · `chore` · `style` · `perf`. 본문은 "왜"를 적는다. commit-msg 훅(`scripts/check-commit-msg.sh`)이 형식을 검사.
 - 커밋 하나 = 의미 있는 변경 하나. 검사가 모두 통과한 상태로만 커밋.
 - 커밋·푸시는 지원자 확인 후(CLAUDE.md).

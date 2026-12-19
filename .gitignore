@@ -11,3 +11,8 @@ docs/ref/
 *.local
 dist-ssr
 *.log
+!.vscode/settings.json
+
+# Playwright
+test-results/
+playwright-report/
