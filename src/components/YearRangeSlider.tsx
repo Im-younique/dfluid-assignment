@@ -28,9 +28,10 @@ const YearRangeSlider = ({ from, to, onChange }: YearRangeSliderProps) => {
       <legend className="sr-only">Filter by year</legend>
       <div className="relative h-slider-handle w-full">
         <div aria-hidden="true" className="absolute inset-y-0" style={handleCenterArea}>
-          <div className="absolute inset-x-0 top-1/2 h-slider-track -translate-y-1/2 bg-track" />
+          {/* year-range-track·selected: 고대비 모드에서 다시 그리기 위한 이름(index.css) */}
+          <div className="year-range-track absolute inset-x-0 top-1/2 h-slider-track -translate-y-1/2 bg-track" />
           <div
-            className="absolute top-1/2 h-slider-track -translate-y-1/2 bg-ink"
+            className="year-range-selected absolute top-1/2 h-slider-track -translate-y-1/2 bg-ink"
             style={{ left: `${fromPercent}%`, width: `${toPercent - fromPercent}%` }}
           />
         </div>

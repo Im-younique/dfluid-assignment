@@ -88,7 +88,7 @@ const ToastBox = ({ id, isLeaving, children, onDismiss, onExited }: ToastBoxProp
           onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
           onBlur={() => setIsPaused(false)}
-          className="pointer-events-auto flex max-w-form items-start gap-4 rounded-input bg-ink px-5 py-4 text-left font-exo text-control leading-natural text-page shadow-lg"
+          className="pointer-events-auto flex max-w-form items-start gap-4 rounded-input bg-ink px-5 py-4 text-left font-exo text-control leading-natural text-page shadow-lg forced-colors:border"
         >
           <span>{children}</span>
           <button
