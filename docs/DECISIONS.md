@@ -27,6 +27,12 @@
 - **보안 헤더(`vercel.json`)** — CSP로 스크립트는 자기 출처만, 이미지는 Unsplash·Picsum, 폰트는 Google Fonts만 허용. `nosniff`, `X-Frame-Options: DENY`(+`frame-ancestors 'none'`), `Referrer-Policy`, `Permissions-Policy`. 스타일은 슬라이더 위치 계산 등 인라인 `style` 속성 때문에 `'unsafe-inline'` 허용 — 사용자 HTML을 렌더링하지 않아 위험이 낮다고 판단.
 - **에셋 WebP 변환** — 제공 PNG 합계 6.2MB → WebP 약 374KB. 카드 이미지는 폭 800px(카드 표시 폭 약 325~365px의 2배 이상), 프로필 216px·아이콘 64px는 원래 크기, 품질 80, 투명 배경 유지 확인. sharp로 한 번 변환했고 의존성에는 넣지 않음. 원본 PNG는 로컬 `docs/ref/assets_unzipped/`에 있음.
 - **E2E: Playwright(Chromium)** — `e2e/`에 1680px 화면 기준 테스트. 지금은 "콘솔 오류 없이 열린다" 하나.
+- **하네스 보강 (작업 시작 전)** — 평가 항목(접근성·예외 처리·보안)을 사람 눈이 아니라 검사가 지키게 했다.
+  - 접근성: E2E에 axe(WCAG 2.1 AA) 검사. 예외는 보류 중인 링크 색 대비 하나만, 해당 요소에 표시 속성을 붙여 그 요소의 색 대비만 제외.
+  - AI 작업 종료 전 타입 검사·단위 테스트(Claude Code Stop 훅). 커밋 시점까지 기다리지 않고 AI가 바로 고치게.
+  - 번들 비밀 값 검사: 빌드 결과에 `.env*`의 키 값이 있으면 실패(`VITE_` 접두 실수 방지). 커밋 diff 검사만으로는 못 잡는 경로.
+  - `api/` 전용 tsconfig·Node 테스트 환경, E2E의 API 가짜 응답 도우미 — Unsplash 한도를 테스트가 쓰지 않고 실패·한도 초과를 재현.
+  - `npm run check:all`(+E2E·`npm audit`)은 제출 전용. E2E는 느려서 커밋 훅에는 넣지 않음.
 - **import는 상대 경로** — 프로젝트가 작아 `@/` 별칭 설정이 주는 이득이 적다.
 - **폼 라이브러리: React Hook Form** — 검증 타이밍을 RHF 기본 동작(`mode: 'onSubmit'`, `reValidateMode: 'onChange'`)에 맡긴다: 제출 시 첫 판정, 그 뒤로는 입력마다 재판정. 이유: 타이핑 중 바로 오류가 뜨지 않으면서, 한 번 틀린 뒤에는 고치는 즉시 초록으로 바뀌어 피드백이 빠르다. 익숙한 표준 동작이라 설명이 쉽다.
 

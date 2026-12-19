@@ -16,5 +16,6 @@ hits=$(printf '%s\n' "$added" | grep -nE \
   -e '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|net|io|kr|co\.kr|org)' \
   | grep -vE 'noreply@anthropic\.com|email@domain\.com|example\.(com|org)' || true)
 if [ -n "$hits" ]; then
-  echo "비밀 값 또는 이메일로 보이는 내용이 있음. 확인 후 다시 커밋:"; echo "$hits"; exit 1
+  echo "비밀 값 또는 이메일로 보이는 내용이 있음. 확인 후 다시 커밋:"; echo "$hits"
+  echo "테스트용 이메일은 예약 도메인(example.com/.org/.net)을 쓴다 — 실제 주소처럼 보이는 값이 섞이지 않게"; exit 1
 fi

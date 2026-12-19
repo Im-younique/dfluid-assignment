@@ -4,7 +4,13 @@
 
 - 요구사항: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
 - 계획: [docs/PLAN.md](docs/PLAN.md)
+- 코드 컨벤션·자동 검사: [docs/CONVENTIONS.md](docs/CONVENTIONS.md)
 - 선택과 시도: [docs/DECISIONS.md](docs/DECISIONS.md) · AI 사용 기록: [docs/AI_LOG.md](docs/AI_LOG.md)
+
+## 준비물
+
+- Node 22 이상(`.nvmrc`), `jq`(Claude Code 훅·커밋 훅 스크립트에서 사용)
+- Vercel CLI(`vercel dev`로 서버리스 함수까지 로컬 실행, 최초 1회 `vercel link`)
 
 ## 실행
 
@@ -13,7 +19,9 @@ npm install
 cp .env.example .env.local   # UNSPLASH_ACCESS_KEY 입력
 npm run dev                  # 개발 서버
 npm run test:run             # 단위 테스트
-npm run build                # 타입 검사 + 빌드
+npm run test:e2e             # E2E (Playwright, 접근성 axe 포함)
+npm run check                # 타입·린트·포맷·단위 테스트·빌드·번들 비밀 값 검사
+npm run check:all            # check + E2E + npm audit (제출 전)
 ```
 
 기술: Vite + React + TypeScript, Tailwind CSS v4(디자인 토큰은 `src/index.css`의 `@theme`), React Hook Form, Vitest + Testing Library.

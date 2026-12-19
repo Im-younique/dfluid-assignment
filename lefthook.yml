@@ -10,7 +10,7 @@ pre-commit:
       glob: '*.{ts,tsx,js}'
       run: npx oxlint --deny-warnings {staged_files}
     typecheck:
-      glob: '*.{ts,tsx}'
+      glob: '{*.ts,*.tsx,tsconfig*.json}'
       run: npx tsc -b
     test:
       glob: '*.{ts,tsx}'

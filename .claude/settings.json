@@ -12,6 +12,18 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/claude-stop-check.sh\"",
+            "timeout": 120,
+            "statusMessage": "타입 검사 + 단위 테스트"
+          }
+        ]
+      }
     ]
   }
 }

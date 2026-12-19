@@ -6,11 +6,13 @@
 
 ## 1. 자동 검사 (하네스)
 
-| 언제                  | 무엇                                                                                 | 설정                                                    |
-| --------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| AI가 파일을 수정할 때 | Prettier 포맷 → oxlint. 린트 실패 시 오류가 AI에게 돌아가 즉시 고침                  | `.claude/settings.json` → `scripts/claude-post-edit.sh` |
-| 커밋 직전             | 바뀐 파일 포맷·린트, 타입 검사, 관련 테스트, 비밀 값·개인정보 검사, 커밋 메시지 형식 | `lefthook.yml`, `scripts/check-secrets.sh`              |
-| 손으로 전체 확인할 때 | `npm run check` = 타입 → 린트 → 포맷 확인 → 테스트 → 빌드                            | `package.json`                                          |
+| 언제                  | 무엇                                                                                       | 설정                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| AI가 파일을 수정할 때 | Prettier 포맷 → oxlint. 린트 실패 시 오류가 AI에게 돌아가 즉시 고침                        | `.claude/settings.json` PostToolUse → `scripts/claude-post-edit.sh`       |
+| AI가 작업을 끝내기 전 | 코드(.ts/.tsx)가 바뀌었으면 타입 검사 + 단위 테스트. 실패하면 AI가 고친 뒤에 끝냄          | `.claude/settings.json` Stop → `scripts/claude-stop-check.sh`             |
+| 커밋 직전             | 바뀐 파일 포맷·린트, 타입 검사, 관련 테스트, 비밀 값·개인정보 검사, 커밋 메시지 형식       | `lefthook.yml`, `scripts/check-secrets.sh`, `scripts/check-commit-msg.sh` |
+| 손으로 확인할 때      | `npm run check` = 타입 → 린트 → 포맷 확인 → 단위 테스트 → 빌드 → 번들 비밀 값 검사         | `package.json`, `scripts/check-bundle-secrets.sh`                         |
+| 제출 전 최종 확인     | `npm run check:all` = `check` + E2E(접근성 axe 포함) + `npm audit`(배포 의존성, high 이상) | `package.json`                                                            |
 
 - 린트 경고도 실패로 본다(`--deny-warnings`). 규칙을 끄고 싶으면 그 줄에 `// oxlint-disable-next-line 규칙명 -- 이유`를 남긴다. 이유 없는 비활성화 금지.
 - 커밋 훅 건너뛰기(`LEFTHOOK=0`, `--no-verify`)는 쓰지 않는다.
@@ -46,6 +48,9 @@
 - 상태는 쓰는 곳 가장 가까이에 둔다. 전역 상태·Context는 필요해질 때까지 만들지 않는다.
 - 계산으로 얻을 수 있는 값은 state로 두지 않는다(필터 결과는 `places`와 필터 값에서 매번 계산).
 - `useEffect`는 외부 시스템(fetch, localStorage, 이벤트 구독)과 동기화할 때만. 정리 함수(abort, removeEventListener)를 빠뜨리지 않는다.
+- `StrictMode`의 effect 두 번 실행은 **개발 모드에서만** 일어나고 배포 빌드는 한 번 실행된다. 그래도 개발/배포를 나누는 분기(`import.meta.env.DEV`)나 StrictMode 제거로 피하지 않는다 — 테스트한 코드와 배포되는 코드가 달라지고, StrictMode가 드러내려는 정리 함수 누락을 숨기기 때문.
+  - 같은 외부 요청은 환경과 상관없이 한 번만: 진행 중인 요청(Promise)을 모듈에 보관해 다시 부르면 재사용한다.
+  - 정리 함수에서는 "언마운트 뒤 상태 갱신"만 막는다(무시 플래그 또는 AbortController). 클라이언트에서 abort해도 이미 나간 요청은 서버에 도달할 수 있어, abort만으로는 호출 횟수를 줄이지 못한다.
 - 리스트 `key`는 데이터의 `id`. 배열 인덱스 금지(린트).
 - 컴포넌트 안에서 컴포넌트를 선언하지 않는다(린트).
 
@@ -85,6 +90,7 @@
 - 배포 응답에는 보안 헤더(CSP 등, `vercel.json`)가 붙는다. 새 외부 출처(이미지·폰트·API)를 쓰면 CSP에도 추가해야 한다.
 - 외부 링크는 `target="_blank"`일 때 `rel="noopener noreferrer"`(린트).
 - 외부 데이터 검증: API 응답·localStorage 값은 형태를 검사하고, 이미지 URL은 `https:` + 허용 호스트(`images.unsplash.com`, `picsum.photos`)인지 확인한 뒤에만 사용. 실패하면 버리고 대체 경로로.
+- 서버리스 함수(`api/*.ts`): 표준 `Request`/`Response`로 작성(`export function GET(request: Request)`), Node에서 그대로 실행되므로 상대 import에 `.js` 확장자를 붙인다(`./_lib/x.js`). `_`로 시작하는 폴더는 함수로 배포되지 않으니 공용 코드는 `api/_lib/`. 환경 변수 타입은 `api/_lib/env.d.ts`.
 - 서버리스 함수: 허용된 메서드(GET)만, 키·내부 오류 메시지는 응답에 넣지 않는다. 클라이언트에는 필요한 필드만 골라서 반환.
 - 사용자 입력(이메일)은 화면에 그대로 다시 그릴 때도 React 텍스트로만 렌더링(HTML로 삽입하지 않음).
 - 의존성은 꼭 필요한 것만. 추가할 때 이유를 `docs/DECISIONS.md`에 남긴다.
@@ -106,7 +112,12 @@
 - 순수 함수(`lib/`)는 단위 테스트 필수: 정상·경계·오류 케이스를 표(`it.each`)로.
 - 컴포넌트는 사용자 관점으로(Testing Library): 역할·이름으로 찾고(`getByRole('button', { name: … })`), 구현 세부(클래스명, state)를 검사하지 않는다.
 - 무작위·시간·저장소는 주입하거나 모킹해서 결과가 매번 같게.
+- 테스트 데이터의 이메일은 예약 도메인(`user@example.com`)만 쓴다. 커밋 훅의 개인정보 검사가 그 외 주소를 막는다.
+- 단위 테스트 환경: `src/`는 jsdom, `api/`는 Node (Vitest projects `web`/`api`).
 - E2E(Playwright, `e2e/*.spec.ts`, `npm run test:e2e`)는 실제 브라우저가 필요한 흐름만: 새로고침 후 배경 유지(R2), 키보드로 필터 조작 등.
+  - **API는 항상 가짜 응답**(`e2e/support/mockApi.ts`). Unsplash 한도를 쓰지 않고, 성공·실패·한도 초과를 매번 같게 재현.
+  - **접근성**: 새 화면 상태(결과 없음, 폼 오류·성공 등)를 만들면 그 상태에서 `expectNoA11yViolations(page)`(`e2e/support/a11y.ts`, WCAG 2.1 AA)를 추가.
+  - 알려진 예외는 링크 색 대비 하나(지원자 보류 항목). LEARN MORE 링크에 `data-a11y-exception="link-contrast"`를 붙여 색 대비 검사에서만 제외. 다른 예외는 추가하지 않는다 — 결정이 바뀌면 속성을 지운다.
 
 ## 10. Git
 

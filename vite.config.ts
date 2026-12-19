@@ -6,8 +6,21 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    // 화면 코드(src)는 브라우저 흉내(jsdom), 서버리스 함수(api)는 Node 환경에서 테스트
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'web',
+          environment: 'jsdom',
+          setupFiles: ['./src/test/setup.ts'],
+          include: ['src/**/*.test.{ts,tsx}'],
+        },
+      },
+      {
+        extends: true,
+        test: { name: 'api', environment: 'node', include: ['api/**/*.test.ts'] },
+      },
+    ],
   },
 })
