@@ -1,0 +1,22 @@
+# 디플루이드 프론트엔드 과제 — 에이전트 작업 지침
+
+항상 한국어로 답한다. 이 저장소는 지원자의 **채용 과제**다. 마감 **2026-12-22(화) 00:17 KST**.
+
+## 먼저 읽을 것
+1. `docs/REQUIREMENTS.md` — 필수 4가지(R1~R4)와 디자인 명세 전체
+2. `docs/PLAN.md` — 기술 선택안, 기능별 설계, 일정, 열린 결정
+3. `docs/ref/`(로컬 전용, .gitignore — 개인정보·게스트 계정 포함이라 공개 저장소에 올리지 않음) — 원문(recruit_page.txt, spec_page.txt, submit_page.txt), 시안(design-full.png), 에셋(assets_unzipped/)
+
+## 원칙
+- **지원자가 면접에서 모든 코드를 설명하고 즉석 수정할 수 있어야 한다.** 과한 추상화·불필요한 라이브러리 금지, 파일당 책임 하나, 이름은 명확하게.
+- 결정은 지원자와 확정한다. `docs/PLAN.md` 5번 "열린 결정"을 먼저 물어보고 시작한다.
+- **모든 선택과 이유를 `docs/DECISIONS.md`에, AI 사용 내역(무엇을 맡겼고, AI가 틀린 점·지원자가 직접 고친 점)을 `docs/AI_LOG.md`에 작업하면서 바로 기록한다.** 제출 메모 2개가 여기서 나온다.
+- 명세 값(폰트·색·간격)은 토큰 한 곳에 정의하고 하드코딩하지 않는다.
+- 예외 처리(API 실패·rate limit·localStorage 불가·결과 없음)와 접근성(키보드·aria·포커스·대비)이 평가 항목이다.
+- 에셋은 `docs/ref/assets_unzipped/`에서 `public/images/`로 복사해 사용한다(디플루이드 제공 에셋).
+- API 키는 `.env.local`(커밋 금지). `.env.example`만 커밋.
+- 커밋·푸시·저장소 공개·배포·과제 제출은 지원자에게 확인받고 한다. 제출 폼(https://recruit.dfluid.kr/ STEP 04)은 지원자가 직접 누르거나 명시적 승인 후에만.
+- Zeplin/Figma 시안은 보기 전용 — 스크린을 수정·삭제하지 않는다.
+
+## 지원자 배경 (구현 스타일 참고)
+React·Next.js·TypeScript·TanStack Query·Tailwind CSS·MUI·Storybook·Vitest·Playwright 실무 사용. Vercel 배포 경험.

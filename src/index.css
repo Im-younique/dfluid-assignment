@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/*
+ * 디자인 토큰 — 명세(spec) 값을 여기 한 곳에만 둔다. 컴포넌트에서 px·색을 직접 쓰지 않는다.
+ * 기준: 명세에 값이 있으면 명세, 없으면 Zeplin 실측 (docs/REQUIREMENTS.md "Zeplin 레이어 실측", docs/DECISIONS.md)
+ * 각 토큰은 Tailwind 유틸리티로 쓰인다. 예) --color-link → text-link, --spacing-page-x → px-page-x, --text-title → text-title
+ */
+@theme {
+  /* 폰트 */
+  --font-exo: 'Exo 2', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+
+  /* 글자 크기·줄간격·자간 (명세 타이포그래피 표) */
+  --text-title: 48px; /* 섹션 1·3 제목, Exo 2 400 */
+  --text-title--line-height: 72px;
+  --text-title--letter-spacing: -0.015em;
+  --text-heading: 24px; /* 프로필 카드 제목 · 섹션 2 제목, Montserrat 700 */
+  --text-heading--line-height: 36px;
+  --text-heading--letter-spacing: -0.015em;
+  --text-body: 18px; /* 본문 · LEARN MORE */
+  --text-body--line-height: 30px;
+  --text-body--letter-spacing: -0.015em;
+  --text-caption: 14px; /* 섹션 2 보조 문구 */
+  --text-caption--line-height: 22px;
+  --text-caption--letter-spacing: -0.015em;
+  --text-control: 16px; /* 뉴스레터 라벨·입력, 대륙 탭, 장소 카드 제목행 (줄간격 기본) */
+  --text-control--letter-spacing: -0.015em;
+  --text-small: 14px; /* 장소 카드 본문 (줄간격 기본, 자간 -0.015em) · 슬라이더 숫자(자간 기본) */
+
+  /* 색 (명세 색상 표) */
+  --color-ink: #000000; /* 기본 글자, 활성 탭, 슬라이더 핸들·선택 구간 */
+  --color-ink-muted: rgb(0 0 0 / 0.8); /* 프로필 카드 본문 */
+  --color-link: #18a0fb;
+  --color-link-hover: #087dc3;
+  --color-card: #ececec; /* 장소 카드 배경 */
+  --color-track: #999999; /* 슬라이더 기본 트랙 */
+  --color-filter-border: rgb(0 0 0 / 0.5);
+  --color-overlay: rgb(0 0 0 / 0.5); /* 섹션 2 배경 이미지 위 */
+  --color-on-image: #ffffff; /* 섹션 2 제목, 입력창 테두리·글자 */
+  --color-on-image-body: rgb(255 255 255 / 0.8);
+  --color-on-image-caption: rgb(255 255 255 / 0.6);
+  --color-divider: rgb(255 255 255 / 0.5);
+  --color-input-bg: rgb(255 255 255 / 0.1);
+  --color-valid: #00c300;
+  --color-invalid: #ff6633;
+
+  /* 레이아웃 (1680px 기준) */
+  --container-page: 1680px; /* 최대 콘텐츠 폭 → max-w-page */
+  --container-title: 750px; /* 섹션 1·3 제목 박스 폭 (Zeplin) */
+  --container-form: 500px; /* 뉴스레터 폼 최대 폭 */
+  --container-filter: 408px; /* 대륙 필터·연도 슬라이더 최대 폭 */
+
+  /* 간격 (명세 레이아웃·간격 표, 없는 값은 Zeplin) */
+  --spacing-page-x: 80px; /* 좌우 여백 */
+  --spacing-section-top: 120px; /* 섹션 1·3 위 여백 */
+  --spacing-section1-bottom: 110px; /* Zeplin */
+  --spacing-section3-bottom: 80px; /* Zeplin */
+  --spacing-title-to-profiles: 134px;
+  --spacing-column-gap: 20px; /* 프로필 열 간격, 장소 카드 간격, 필터 사이 */
+  --spacing-profile-image: 108px;
+  --spacing-profile-image-gap: 40px; /* 이미지 → 제목 */
+  --spacing-profile-text-gap: 24px; /* 제목 → 본문, 본문 → 링크 */
+  --spacing-section2-height: 740px;
+  --spacing-section2-top: 152px;
+  --spacing-section2-title-gap: 23px; /* 제목 → 본문 */
+  --spacing-section2-divider-gap: 32px; /* 본문 → 구분선 → 보조 문구 */
+  --spacing-section2-form-gap: 106px; /* 보조 문구 → 폼 */
+  --spacing-label-gap: 16px; /* 뉴스레터 라벨 → 입력창 */
+  --spacing-input-height: 50px;
+  --spacing-send-button: 56px;
+  --spacing-send-icon: 32px;
+  --spacing-title-to-filters: 59px;
+  --spacing-filters-to-cards: 67px;
+  --spacing-filter-height: 50px;
+  --spacing-filter-inset: 5px; /* 필터 안쪽 여백, 탭 사이 (Zeplin) */
+  --spacing-tab-height: 40px;
+  --spacing-tab-x: 16px;
+  --spacing-slider-track: 10px;
+  --spacing-slider-handle: 40px;
+  --spacing-card-min-height: 415px;
+  --spacing-card-pad: 20px;
+  --spacing-card-pad-top: 15px;
+
+  /* 모서리 */
+  --radius-input: 7px;
+  --radius-card: 10px;
+  --radius-card-image: 5px;
+}
+
+body {
+  font-family: var(--font-montserrat);
+  color: var(--color-ink);
+  background: #ffffff;
+}
