@@ -1,13 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { MAX_TOASTS } from '../lib/toastQueue';
+import ToastProvider from './ToastProvider';
 import NewsletterForm from './NewsletterForm';
 
 // 상태는 aria-invalid 속성으로 확인한다. toBeInvalid()는 브라우저 기본 검증(type="email")까지 보므로
 // noValidate로 끈 기본 검증 결과와 섞여 앱의 판정만 따로 확인할 수 없다.
 const setup = () => {
   const user = userEvent.setup();
-  render(<NewsletterForm />);
+  render(<NewsletterForm />, { wrapper: ToastProvider });
   return {
     user,
     input: screen.getByLabelText('Subscribe to our newsletter'),
@@ -66,12 +68,33 @@ describe('NewsletterForm', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  it('성공 뒤 다시 입력하기 시작하면 토스트를 닫는다', async () => {
+  it('앞뒤 공백은 잘라서 검증·안내한다', async () => {
+    const { user, input } = setup();
+    await user.type(input, '  email@domain.com  {Enter}');
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Please check email@domain.com to confirm your subscription.',
+    );
+  });
+
+  it('성공 뒤 다시 입력해도 토스트는 그대로 둔다', async () => {
     const { user, input } = setup();
     await user.type(input, 'user@example.com{Enter}');
-    expect(screen.getByRole('status')).toHaveTextContent('Thanks for subscribing!');
-
     await user.type(input, 'a');
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(screen.getByRole('status')).toHaveTextContent('Thanks for subscribing!');
+  });
+
+  it(`여러 번 구독하면 토스트가 쌓이고, ${MAX_TOASTS}개를 넘으면 가장 오래된 것부터 사라진다`, async () => {
+    const { user, input } = setup();
+    for (const name of ['a', 'b', 'c', 'd']) await user.type(input, `${name}@example.com{Enter}`);
+
+    const status = screen.getByRole('status');
+    // 가장 오래된 a는 사라지는 중(inert)이라 스크린리더에서 빠지고, 나머지 3개는 순서대로 남는다
+    expect(screen.getByText(/a@example\.com/).closest('[inert]')).not.toBeNull();
+    for (const name of ['b', 'c', 'd']) {
+      expect(screen.getByText(new RegExp(`${name}@example\\.com`)).closest('[inert]')).toBeNull();
+    }
+    expect(status).toHaveTextContent(/b@example.*c@example.*d@example/);
   });
 });

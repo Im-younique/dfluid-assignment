@@ -1,6 +1,27 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ToastItem } from '../lib/toastQueue';
 import Toast, { TOAST_DURATION_MS } from './Toast';
+
+const toast = (id: number, message: string, isLeaving = false): ToastItem => ({
+  id,
+  message,
+  isLeaving,
+});
+
+// 상자 = 애니메이션이 걸린 바깥 요소(문구 → 내용 span → 멈춤 처리 span → 간격 span → 상자)
+const boxOf = (text: string) =>
+  screen.getByText(text).parentElement?.parentElement?.parentElement as HTMLElement;
+const hoverTargetOf = (text: string) => screen.getByText(text).parentElement as HTMLElement;
+
+const renderToast = (toasts: ToastItem[]) => {
+  const onDismiss = vi.fn();
+  const onExited = vi.fn();
+  const view = render(<Toast toasts={toasts} onDismiss={onDismiss} onExited={onExited} />);
+  const rerender = (next: ToastItem[]) =>
+    view.rerender(<Toast toasts={next} onDismiss={onDismiss} onExited={onExited} />);
+  return { onDismiss, onExited, rerender };
+};
 
 describe('Toast', () => {
   beforeEach(() => {
@@ -10,53 +31,69 @@ describe('Toast', () => {
     vi.useRealTimers();
   });
 
-  it('닫힌 상태에서도 status 영역은 남아 있다(스크린리더가 내용 변화를 읽도록)', () => {
-    render(<Toast message={null} onClose={() => {}} />);
+  it('토스트가 없어도 status 영역은 남아 있다(스크린리더가 추가를 읽도록)', () => {
+    renderToast([]);
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
-  it('정해진 시간이 지나면 onClose를 부른다', () => {
-    const onClose = vi.fn();
-    render(<Toast message="Saved" onClose={onClose} />);
-    expect(screen.getByRole('status')).toHaveTextContent('Saved');
+  it('여러 토스트를 한 status 영역에 오래된 것부터 쌓는다', () => {
+    renderToast([toast(1, 'First'), toast(2, 'Second')]);
+    expect(screen.getByRole('status')).toHaveTextContent(/First.*Second/);
+  });
+
+  it('정해진 시간이 지나면 그 토스트를 닫는다(토스트마다 따로)', () => {
+    const { onDismiss } = renderToast([toast(1, 'First'), toast(2, 'Second')]);
 
     act(() => vi.advanceTimersByTime(TOAST_DURATION_MS - 1));
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onDismiss).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onDismiss).toHaveBeenCalledWith(1);
+    expect(onDismiss).toHaveBeenCalledWith(2);
   });
 
-  it('마우스를 올려 둔 동안에는 닫히지 않고, 떠나면 다시 시간을 센다', () => {
-    const onClose = vi.fn();
-    render(<Toast message="Saved" onClose={onClose} />);
-    const box = screen.getByText('Saved').parentElement as HTMLElement;
+  it('마우스를 올려 둔 토스트는 닫히지 않고, 떠나면 다시 시간을 센다', () => {
+    const { onDismiss } = renderToast([toast(1, 'Saved')]);
 
-    fireEvent.mouseEnter(box);
+    fireEvent.mouseEnter(hoverTargetOf('Saved'));
     act(() => vi.advanceTimersByTime(TOAST_DURATION_MS * 2));
-    expect(onClose).not.toHaveBeenCalled();
+    expect(onDismiss).not.toHaveBeenCalled();
 
-    fireEvent.mouseLeave(box);
+    fireEvent.mouseLeave(hoverTargetOf('Saved'));
     act(() => vi.advanceTimersByTime(TOAST_DURATION_MS));
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onDismiss).toHaveBeenCalledWith(1);
   });
 
-  it('마우스를 올린 채 닫아도 다음 토스트는 다시 자동으로 닫힌다(멈춤 상태가 남지 않음)', () => {
-    const onClose = vi.fn();
-    const { rerender } = render(<Toast message="First" onClose={onClose} />);
-    fireEvent.mouseEnter(screen.getByText('First').parentElement as HTMLElement);
-    fireEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
-    rerender(<Toast message={null} onClose={onClose} />); // 부모가 닫음 → 상자가 사라짐(mouseleave 없음)
-    onClose.mockClear();
+  it('마우스를 올린 채 사라져도 다음 토스트는 자동으로 닫힌다(멈춤 상태가 남지 않음)', () => {
+    const { onDismiss, rerender } = renderToast([toast(1, 'First')]);
+    fireEvent.mouseEnter(hoverTargetOf('First'));
+    rerender([]); // 목록에서 지워짐 → mouseleave 없음
+    rerender([toast(2, 'Second')]);
 
-    rerender(<Toast message="Second" onClose={onClose} />);
     act(() => vi.advanceTimersByTime(TOAST_DURATION_MS));
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onDismiss).toHaveBeenCalledWith(2);
   });
 
   it('닫기 버튼으로 바로 닫을 수 있다', () => {
-    const onClose = vi.fn();
-    render(<Toast message="Saved" onClose={onClose} />);
+    const { onDismiss } = renderToast([toast(1, 'Saved')]);
     fireEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
-    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onDismiss).toHaveBeenCalledWith(1);
+  });
+
+  it('사라지는 중이면 시간을 세지 않고, 포커스·스크린리더에서 빠지며, 애니메이션이 끝나면 지운다', () => {
+    const { onDismiss, onExited } = renderToast([toast(1, 'Bye', true)]);
+    const box = boxOf('Bye');
+
+    act(() => vi.advanceTimersByTime(TOAST_DURATION_MS));
+    expect(onDismiss).not.toHaveBeenCalled();
+    expect(box).toHaveAttribute('inert');
+
+    fireEvent.animationEnd(box);
+    expect(onExited).toHaveBeenCalledWith(1);
+  });
+
+  it('나타나는 애니메이션이 끝날 때는 지우지 않는다', () => {
+    const { onExited } = renderToast([toast(1, 'Hello')]);
+    fireEvent.animationEnd(boxOf('Hello'));
+    expect(onExited).not.toHaveBeenCalled();
   });
 });

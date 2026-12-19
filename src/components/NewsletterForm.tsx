@@ -1,7 +1,6 @@
-import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useToast } from '../hooks/useToast';
 import { validateEmail } from '../lib/validateEmail';
-import Toast from './Toast';
 
 type NewsletterFields = { email: string };
 
@@ -16,10 +15,7 @@ const ERROR_ID = 'newsletter-email-error';
 
 // 섹션 2 / R3: 뉴스레터 구독 폼. 기본·valid·invalid 세 상태(명세 @input validation).
 const NewsletterForm = () => {
-  // 구독한 주소. 있으면 토스트가 열린 상태(안내 문구에 주소를 보여 준다)
-  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
-  // Toast의 타이머 effect가 렌더마다 다시 시작되지 않도록 같은 함수를 유지한다
-  const closeToast = useCallback(() => setSubscribedEmail(null), []);
+  const showToast = useToast();
   const {
     register,
     handleSubmit,
@@ -37,7 +33,13 @@ const NewsletterForm = () => {
   const isValid = isSubmitted && !isInvalid;
 
   const handleValidSubmit = ({ email }: NewsletterFields) => {
-    setSubscribedEmail(email.trim());
+    // 구독할 때마다 성공 토스트가 쌓인다(최대 개수를 넘으면 오래된 것부터 사라짐)
+    showToast(
+      <>
+        <span className="block font-bold">{SUCCESS_TITLE}</span>
+        <span className="mt-1 block">{confirmEmailMessage(email)}</span>
+      </>,
+    );
     reset(); // 값과 제출 상태를 모두 처음으로 → 테두리도 기본 상태로 돌아간다
   };
 
@@ -63,9 +65,9 @@ const NewsletterForm = () => {
           aria-describedby={isInvalid ? ERROR_ID : undefined}
           className={`h-input-height w-full rounded-input border ${isValid ? 'border-valid' : 'border-on-image'} bg-input-bg pr-send-button pl-4 font-exo text-control text-on-image backdrop-blur-input placeholder:text-on-image focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-image aria-invalid:border-invalid`}
           {...register('email', {
+            // 검증·제출 모두 앞뒤 공백을 자른 값으로(브라우저도 자르지만 한 번 더 지키는 가드)
+            setValueAs: (value: string) => value.trim(),
             validate: (value) => validateEmail(value) || ERROR_MESSAGE,
-            // 다시 입력하기 시작하면 이전 성공 안내는 지운다
-            onChange: closeToast,
           })}
         />
         {/*
@@ -90,17 +92,6 @@ const NewsletterForm = () => {
           {errors.email?.message}
         </p>
       )}
-      <Toast
-        message={
-          subscribedEmail === null ? null : (
-            <>
-              <span className="block font-bold">{SUCCESS_TITLE}</span>
-              <span className="mt-1 block">{confirmEmailMessage(subscribedEmail)}</span>
-            </>
-          )
-        }
-        onClose={closeToast}
-      />
     </form>
   );
 };

@@ -102,6 +102,56 @@
   --text-credit: 11px; /* 배경 사진 작가 크레딧 (명세에 없음, 지원자 결정: 오른쪽 아래 고정·11px) */
   --text-credit--line-height: 16px;
 
+  /*
+   * 구독 성공 토스트 애니메이션 (명세에 없음, 지원자 결정).
+   * 높이(grid-template-rows 0fr↔1fr)도 함께 바뀌어 위아래 토스트가 튀지 않고 자연스럽게 밀리고 당겨진다.
+   * 움직임 줄이기(prefers-reduced-motion) 설정이면 위치 이동 없이 투명도만(-reduced).
+   * overflow: hidden은 애니메이션 동안만 — 끝나면 그림자·포커스 테두리가 잘리지 않는다.
+   */
+  --animate-toast-enter: toast-enter 240ms ease-out;
+  --animate-toast-exit: toast-exit 200ms ease-in forwards;
+  --animate-toast-enter-reduced: toast-fade-in 240ms linear;
+  --animate-toast-exit-reduced: toast-fade-out 200ms linear forwards;
+
+  @keyframes toast-enter {
+    from {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(0.75rem);
+      overflow: hidden;
+    }
+    to {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: none;
+      overflow: hidden;
+    }
+  }
+  @keyframes toast-exit {
+    from {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: none;
+      overflow: hidden;
+    }
+    to {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateX(1rem);
+      overflow: hidden;
+    }
+  }
+  @keyframes toast-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes toast-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
   /* R4 장소 */
   --spacing-card-title-gap: 9px; /* 장소 카드 제목행 → 이미지 (Zeplin: 제목행 y15 h20 → 이미지 y44) */
   --spacing-card-image-gap: 20px; /* 장소 카드 이미지 → 본문 (Zeplin) */
