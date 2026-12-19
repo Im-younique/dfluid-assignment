@@ -1,4 +1,4 @@
-import type { StoredBackground } from './background'
+import type { StoredBackground } from '../../shared/background'
 
 /**
  * Unsplash를 못 쓸 때(키 없음·한도 초과·장애)의 대체 배경. Lorem Picsum은 키·호출 제한이 없다.

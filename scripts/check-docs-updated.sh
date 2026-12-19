@@ -5,7 +5,7 @@
 #   sh scripts/check-docs-updated.sh worktree                     — Claude Code Stop 훅(안내만, 막지 않음). 커밋 안 된 변경 기준
 #
 # 규칙
-#   - 코드 = src/, api/, e2e/ 의 .ts/.tsx (테스트 포함)
+#   - 코드 = src/, api/, shared/, e2e/ 의 .ts/.tsx (테스트 포함)
 #   - feat → docs/PLAN.md(0번 진행 상태) + docs/AI_LOG.md 를 같은 커밋에. 그 밖의 종류는 검사 안 함
 #     (fix·refactor까지 강제하면 작은 수정마다 기록이 쌓여 제출 메모가 불어난다. AI가 틀려서 고친 건은 CLAUDE.md 규칙대로 직접 기록)
 #   - worktree: 테스트가 아닌 코드가 바뀌었는데 AI_LOG가 그대로면 종료 1 + 안내 문구. Stop 훅은 이를 화면 안내로만 쓴다.
@@ -29,12 +29,12 @@ if [ "$mode" = "commit" ]; then
 elif [ "$mode" = "worktree" ]; then
   required="docs/AI_LOG.md"
   files=$(git status --porcelain -uall | awk '{ print $NF }')
-  printf '%s\n' "$files" | grep -E '^(src|api)/.*\.(ts|tsx)$' | grep -qvE '\.test\.tsx?$' || exit 0
+  printf '%s\n' "$files" | grep -E '^(src|api|shared)/.*\.(ts|tsx)$' | grep -qvE '\.test\.tsx?$' || exit 0
 else
   echo "사용법: $0 commit <메시지 파일> | worktree"; exit 1
 fi
 
-printf '%s\n' "$files" | grep -qE '^(src|api|e2e)/.*\.(ts|tsx)$' || exit 0
+printf '%s\n' "$files" | grep -qE '^(src|api|shared|e2e)/.*\.(ts|tsx)$' || exit 0
 
 missing=""
 for doc in $required; do

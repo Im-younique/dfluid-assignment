@@ -1,5 +1,7 @@
+import { isHttpsUrlOnHosts } from './url.js'
+
 /**
- * 섹션 2 배경 이미지 정보. 서버(api/background.ts) 응답과 localStorage 저장값이 같은 모양이다.
+ * 섹션 2 배경 이미지 정보. 서버(api/background.ts) 응답과 클라이언트 localStorage 저장값이 같은 모양이라 여기 한 곳에 둔다.
  * 둘 다 바깥에서 들어온 값이라 `isStoredBackground`로 확인한 뒤에만 쓴다(docs/CONVENTIONS.md 4·7번).
  */
 export type StoredBackground = {
@@ -17,16 +19,6 @@ const IMAGE_HOSTS = ['images.unsplash.com', 'picsum.photos', 'fastly.picsum.phot
 
 /** 크레딧 링크로 걸어도 되는 호스트 */
 const AUTHOR_HOSTS = ['unsplash.com', 'picsum.photos']
-
-const isHttpsUrlOnHosts = (value: unknown, hosts: readonly string[]) => {
-  if (typeof value !== 'string') return false
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' && hosts.includes(url.hostname)
-  } catch {
-    return false
-  }
-}
 
 const isNonEmptyString = (value: unknown) => typeof value === 'string' && value.trim() !== ''
 

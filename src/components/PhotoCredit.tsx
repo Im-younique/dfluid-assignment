@@ -1,4 +1,4 @@
-import type { StoredBackground } from '../lib/background'
+import type { StoredBackground } from '../../shared/background'
 
 /** Unsplash 가이드라인: Unsplash 링크에도 앱 이름(utm_source)과 utm_medium=referral (api/_lib/unsplash.ts와 같은 값) */
 const UNSPLASH_HOME_URL = 'https://unsplash.com/?utm_source=Dfluid&utm_medium=referral'

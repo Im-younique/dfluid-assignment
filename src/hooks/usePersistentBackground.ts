@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { isStoredBackground } from '../lib/background'
-import type { StoredBackground } from '../lib/background'
+import { isStoredBackground, type StoredBackground } from '../../shared/background'
 import { readStoredBackground, writeStoredBackground } from '../lib/backgroundStorage'
 import { createPicsumBackground } from '../lib/picsumBackground'
 

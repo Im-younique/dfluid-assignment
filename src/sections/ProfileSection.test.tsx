@@ -31,11 +31,11 @@ describe('ProfileSection', () => {
   it.each([
     {
       random: 0,
-      expected: ['Sed ut perspiciatis', 'Lorem ipsum dolor', 'Nemo enim ipsam'],
+      expected: ['Lorem ipsum dolor', 'Nemo enim ipsam', 'Sed ut perspiciatis'],
     },
     {
       random: 0.999,
-      expected: ['Nemo enim ipsam', 'Lorem ipsum dolor', 'Sed ut perspiciatis'],
+      expected: ['Sed ut perspiciatis', 'Lorem ipsum dolor', 'Nemo enim ipsam'],
     },
   ])('카드 순서는 난수에 따라 바뀐다 (random=$random)', ({ random, expected }) => {
     vi.spyOn(Math, 'random').mockReturnValue(random)

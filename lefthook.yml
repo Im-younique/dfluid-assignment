@@ -22,6 +22,7 @@ pre-commit:
       glob:
         - 'src/*.{ts,tsx,css}'
         - 'src/**/*.{ts,tsx,css}'
+        - 'shared/*.ts'
         - 'e2e/*.ts'
         - 'e2e/**/*.ts'
       run: npx playwright test

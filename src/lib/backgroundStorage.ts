@@ -1,5 +1,4 @@
-import { isStoredBackground } from './background'
-import type { StoredBackground } from './background'
+import { isStoredBackground, type StoredBackground } from '../../shared/background'
 
 /** 저장 형식이 바뀌면 v2로 올려 예전 값과 섞이지 않게 한다 */
 export const BACKGROUND_STORAGE_KEY = 'dfluid:newsletter-bg:v1'

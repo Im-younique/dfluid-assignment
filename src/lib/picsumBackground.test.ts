@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isStoredBackground } from './background'
+import { isStoredBackground } from '../../shared/background'
 import { createPicsumBackground } from './picsumBackground'
 
 describe('createPicsumBackground', () => {

@@ -14,9 +14,9 @@ describe('shuffle', () => {
   })
 
   it.each([
-    { name: '항상 첫 번째를 뽑으면 원래 순서', random: () => 0, expected: ['a', 'b', 'c'] },
-    { name: '항상 마지막을 뽑으면 역순', random: () => 0.999, expected: ['c', 'b', 'a'] },
-    { name: '가운데를 먼저 뽑으면 그 원소가 맨 앞', random: () => 0.5, expected: ['b', 'c', 'a'] },
+    { name: '항상 자기 자리를 고르면 원래 순서', random: () => 0.999, expected: ['a', 'b', 'c'] },
+    { name: '항상 맨 앞과 바꾸면 한 칸씩 밀림', random: () => 0, expected: ['b', 'c', 'a'] },
+    { name: '가운데와 바꾸면 뒤 두 개만 교환', random: () => 0.5, expected: ['a', 'c', 'b'] },
   ])('주입한 난수로 결과가 고정된다: $name', ({ random, expected }) => {
     expect(shuffle(['a', 'b', 'c'], random)).toEqual(expected)
   })

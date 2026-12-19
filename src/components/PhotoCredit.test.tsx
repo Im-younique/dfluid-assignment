@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import type { StoredBackground } from '../lib/background'
+import type { StoredBackground } from '../../shared/background'
 import { createPicsumBackground } from '../lib/picsumBackground'
 import PhotoCredit from './PhotoCredit'
 

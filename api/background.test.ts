@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { waitUntil } from '@vercel/functions'
+import { isStoredBackground } from '../shared/background.js'
 import { GET } from './background.js'
+
+vi.mock('@vercel/functions', () => ({ waitUntil: vi.fn() }))
 
 // 실제 Unsplash는 절대 부르지 않는다 — fetch를 가짜로 바꿔 응답을 정한다.
 
@@ -13,8 +17,6 @@ const unsplashPhoto = (overrides: Record<string, unknown> = {}) => ({
   links: { download_location: DOWNLOAD_LOCATION },
   ...overrides,
 })
-
-const request = () => new Request('http://localhost/api/background')
 
 const mockFetch = (...responses: Response[]) => {
   const fetchMock = vi.fn<typeof fetch>()
@@ -31,12 +33,13 @@ describe('GET /api/background', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
     vi.unstubAllGlobals()
+    vi.clearAllMocks()
   })
 
   it('필요한 필드만 골라 돌려준다', async () => {
     mockFetch(Response.json(unsplashPhoto()), new Response(null, { status: 200 }))
 
-    const response = await GET(request())
+    const response = await GET()
 
     expect(response.status).toBe(200)
     expect(response.headers.get('Cache-Control')).toBe('no-store')
@@ -48,12 +51,14 @@ describe('GET /api/background', () => {
       authorName: 'Jane Doe',
       authorUrl: 'https://unsplash.com/@jane?utm_source=Dfluid&utm_medium=referral',
     })
+    // 타입은 공유하지만 값 규칙(허용 호스트 등)은 실행해야 안다 — 서버 응답이 클라이언트 검사를 통과하는지
+    expect(isStoredBackground(body)).toBe(true)
   })
 
   it('Unsplash에 키와 버전 헤더를 실어 보낸다', async () => {
     const fetchMock = mockFetch(Response.json(unsplashPhoto()), new Response(null))
 
-    await GET(request())
+    await GET()
 
     const [url, init] = fetchMock.mock.calls[0] ?? []
     expect(String(url)).toContain('query=nature')
@@ -65,13 +70,14 @@ describe('GET /api/background', () => {
     })
   })
 
-  it('download_location을 호출한다(Unsplash 가이드라인)', async () => {
+  it('download_location 호출을 waitUntil에 맡긴다(Unsplash 가이드라인, 응답은 기다리지 않음)', async () => {
     const fetchMock = mockFetch(Response.json(unsplashPhoto()), new Response(null))
 
-    await GET(request())
+    await GET()
 
     expect(fetchMock).toHaveBeenCalledTimes(2)
     expect(fetchMock.mock.calls[1]?.[0]).toBe(DOWNLOAD_LOCATION)
+    expect(waitUntil).toHaveBeenCalledOnce()
   })
 
   it('download_location 호출이 실패해도 사진은 돌려준다', async () => {
@@ -81,7 +87,7 @@ describe('GET /api/background', () => {
       .mockRejectedValueOnce(new Error('network down'))
     vi.stubGlobal('fetch', fetchMock)
 
-    const response = await GET(request())
+    const response = await GET()
 
     expect(response.status).toBe(200)
   })
@@ -89,7 +95,7 @@ describe('GET /api/background', () => {
   it('alt_description이 없으면 대체 문구를 쓴다', async () => {
     mockFetch(Response.json(unsplashPhoto({ alt_description: null })), new Response(null))
 
-    const body: unknown = await (await GET(request())).json()
+    const body: unknown = await (await GET()).json()
 
     expect(body).toMatchObject({ alt: 'Nature photo from Unsplash' })
   })
@@ -98,7 +104,7 @@ describe('GET /api/background', () => {
     vi.stubEnv('UNSPLASH_ACCESS_KEY', '')
     const fetchMock = mockFetch()
 
-    const response = await GET(request())
+    const response = await GET()
 
     expect(response.status).toBe(503)
     expect(fetchMock).not.toHaveBeenCalled()
@@ -111,7 +117,7 @@ describe('GET /api/background', () => {
   ])('$name이면 502, 내부 사정과 키를 응답에 담지 않는다', async ({ status }) => {
     mockFetch(new Response('Rate Limit Exceeded', { status }))
 
-    const response = await GET(request())
+    const response = await GET()
     const text = await response.text()
 
     expect(response.status).toBe(502)
@@ -135,7 +141,7 @@ describe('GET /api/background', () => {
   ])('응답 형태가 다르면($name) 502', async ({ body }) => {
     const fetchMock = mockFetch(Response.json(body))
 
-    const response = await GET(request())
+    const response = await GET()
 
     expect(response.status).toBe(502)
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -144,7 +150,7 @@ describe('GET /api/background', () => {
   it('네트워크 오류면 502', async () => {
     vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockRejectedValue(new Error('offline')))
 
-    const response = await GET(request())
+    const response = await GET()
 
     expect(response.status).toBe(502)
   })

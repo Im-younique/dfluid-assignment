@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { StoredBackground } from '../lib/background'
+import type { StoredBackground } from '../../shared/background'
 import { BACKGROUND_STORAGE_KEY } from '../lib/backgroundStorage'
 
 const unsplashBackground: StoredBackground = {

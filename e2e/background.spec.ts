@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test'
-import type { Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { expectNoA11yViolations } from './support/a11y'
 import { FAKE_BACKGROUND, mockBackground } from './support/mockApi'
 

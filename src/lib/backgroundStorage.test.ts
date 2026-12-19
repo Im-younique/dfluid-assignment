@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { StoredBackground } from './background'
+import type { StoredBackground } from '../../shared/background'
 import {
   BACKGROUND_STORAGE_KEY,
   readStoredBackground,
