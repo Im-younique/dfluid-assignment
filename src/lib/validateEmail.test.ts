@@ -8,7 +8,7 @@ describe('validateEmail', () => {
     { name: '로컬 부분에 점', value: 'first.last@example.com' },
     { name: '로컬 부분에 +태그', value: 'user+news@example.com' },
     { name: '하위 도메인', value: 'user@mail.example.com' },
-    { name: '하위 도메인(점이 여러 개)', value: 'user@mail.example.com' },
+    { name: '하위 도메인 여러 단계', value: 'user@a.b.example.com' },
     { name: '대문자', value: 'User@Example.COM' },
   ])('올바른 형식: $name ($value)', ({ value }) => {
     expect(validateEmail(value)).toBe(true)
