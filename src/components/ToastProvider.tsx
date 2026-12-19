@@ -5,7 +5,7 @@ import Toast from './Toast';
 
 /**
  * 앱 전체에 토스트 스택 하나. 목록 상태와 렌더링은 여기서만 하고, 쓰는 쪽에는 showToast만 내려 준다.
- * 스택은 폼 같은 다른 요소 밖(앱 최상단)에 그려진다 — <output>이 폼 안에 있으면 form.reset()이 내용을 덮어쓴다.
+ * 스택은 앱 최상단(main 뒤)에 한 번만 그린다 — 쓰는 쪽이 각자 그리면 스택이 여러 개 생긴다.
  */
 const ToastProvider = ({ children }: { children: ReactNode }) => {
   const { toasts, showToast, dismissToast, handleToastExited } = useToastQueue();

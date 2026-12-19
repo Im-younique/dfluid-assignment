@@ -30,7 +30,7 @@ test.describe('뉴스레터 폼', () => {
     await input.fill('user@example.com');
     await page.getByRole('button', { name: 'Subscribe' }).click();
 
-    const toast = page.getByRole('status');
+    const toast = page.getByRole('region', { name: 'Notifications' });
     await expect(toast).toContainText('[Demo] Thanks for subscribing!');
     await expect(toast).toContainText('Please check user@example.com to confirm');
     await expect(input).toHaveValue('');

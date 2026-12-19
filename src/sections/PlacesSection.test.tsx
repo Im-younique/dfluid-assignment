@@ -32,7 +32,7 @@ describe('PlacesSection', () => {
     render(<PlacesSection />);
     await user.click(screen.getByRole('radio', { name: 'Asia' }));
     expect(cardTitles()).toEqual(['India, Taj Mahal', 'China, Forbidden City']);
-    expect(screen.getByText('2 places found')).toBeInTheDocument();
+    expect(await screen.findByText('2 places found')).toBeInTheDocument(); // 잠시 뒤 안내
   });
 
   it('결과가 없으면 안내와 초기화 버튼을 보여주고, 초기화하면 처음 상태로 돌아간다', async () => {
@@ -42,7 +42,7 @@ describe('PlacesSection', () => {
 
     expect(cardTitles()).toEqual([]);
     expect(screen.getByText('No places match your filters.')).toBeInTheDocument();
-    expect(screen.getByText('0 places found')).toBeInTheDocument();
+    expect(await screen.findByText('0 places found')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Reset filters' }));
 

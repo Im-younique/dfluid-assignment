@@ -31,14 +31,18 @@ describe('Toast', () => {
     vi.useRealTimers();
   });
 
-  it('토스트가 없어도 status 영역은 남아 있다(스크린리더가 추가를 읽도록)', () => {
+  it('토스트가 없어도 알림 영역은 남아 있다(스크린리더가 추가를 읽도록)', () => {
     renderToast([]);
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    const region = screen.getByRole('region', { name: 'Notifications' });
+    expect(region).toBeEmptyDOMElement();
+    expect(region).toHaveAttribute('aria-live', 'polite');
   });
 
-  it('여러 토스트를 한 status 영역에 오래된 것부터 쌓는다', () => {
+  it('여러 토스트를 한 알림 영역에 오래된 것부터 쌓는다', () => {
     renderToast([toast(1, 'First'), toast(2, 'Second')]);
-    expect(screen.getByRole('status')).toHaveTextContent(/First.*Second/);
+    expect(screen.getByRole('region', { name: 'Notifications' })).toHaveTextContent(
+      /First.*Second/,
+    );
   });
 
   it('정해진 시간이 지나면 그 토스트를 닫는다(토스트마다 따로)', () => {

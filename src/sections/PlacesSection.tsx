@@ -4,7 +4,11 @@ import EmptyState from '../components/EmptyState';
 import PlaceCard from '../components/PlaceCard';
 import YearRangeSlider from '../components/YearRangeSlider';
 import { PLACES } from '../data/places';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { filterPlaces, INITIAL_FILTER, type PlaceFilter } from '../lib/filterPlaces';
+
+/** 결과 개수 안내를 미루는 시간. 방향키를 누르고 있는 동안(연속 입력)에는 읽지 않는다 */
+const ANNOUNCE_DELAY_MS = 500;
 
 // 섹션 3 / R4: 대륙 + 연도 범위로 장소 카드를 거른다.
 const PlacesSection = () => {
@@ -13,6 +17,7 @@ const PlacesSection = () => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const results = filterPlaces(PLACES, filter);
   const hasResults = results.length > 0;
+  const announcedCount = useDebouncedValue(results.length, ANNOUNCE_DELAY_MS);
 
   const handleReset = () => {
     setFilter(INITIAL_FILTER);
@@ -46,9 +51,12 @@ const PlacesSection = () => {
         />
       </div>
 
-      {/* 필터를 바꿀 때마다 결과 개수를 스크린리더에 알린다(화면에는 카드가 보이므로 sr-only) */}
+      {/*
+        필터를 바꾸면 결과 개수를 스크린리더에 알린다(화면에는 카드가 보이므로 sr-only).
+        슬라이더를 누르고 있는 동안 매번 읽지 않도록, 멈춘 뒤 ANNOUNCE_DELAY_MS가 지나면 알린다.
+      */}
       <p aria-live="polite" className="sr-only">
-        {results.length === 1 ? '1 place found' : `${results.length} places found`}
+        {announcedCount === 1 ? '1 place found' : `${announcedCount} places found`}
       </p>
 
       <div className="mt-filters-to-cards">

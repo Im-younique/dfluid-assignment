@@ -28,8 +28,8 @@ describe('ToastProvider', () => {
     await user.click(first);
     await user.click(second);
 
-    expect(screen.getAllByRole('status')).toHaveLength(1);
-    expect(screen.getByRole('status')).toHaveTextContent(/Saved.*Saved/);
+    expect(screen.getAllByRole('region', { name: 'Notifications' })).toHaveLength(1);
+    expect(screen.getByRole('region', { name: 'Notifications' })).toHaveTextContent(/Saved.*Saved/);
   });
 
   it('Provider 밖에서 useToast를 쓰면 바로 알 수 있게 오류를 던진다', () => {

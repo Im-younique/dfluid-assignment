@@ -5,7 +5,7 @@ import type { ToastItem } from '../lib/toastQueue';
 export const TOAST_DURATION_MS = 6000;
 
 type ToastProps = {
-  /** 보여줄 토스트들(오래된 것부터). 내용은 <output> 안이라 span 같은 글자 요소만 */
+  /** 보여줄 토스트들(오래된 것부터) */
   toasts: readonly ToastItem[];
   /** 닫기 버튼·시간 초과 → 사라지는 애니메이션 시작 */
   onDismiss: (id: number) => void;
@@ -16,13 +16,18 @@ type ToastProps = {
 /**
  * 화면 오른쪽 아래에 쌓이는 안내. 가운데에 두면 화면 아래에 걸친 입력창을 가려서 오른쪽으로 뺐다.
  * 새것이 아래, 오래된 것이 위 — 최대 개수를 넘으면 맨 위부터 사라진다(lib/toastQueue).
- * - 스크린리더: 처음부터 있는 status 영역에 토스트를 더해야 읽힌다(영역을 새로 만들지 않음).
+ * - 스크린리더: 처음부터 있는 aria-live 영역에 토스트를 더해야 읽힌다(영역을 새로 만들지 않음).
+ *   aria-atomic이 없어(기본 false) 쌓여 있는 토스트 중 새로 더해진 것만 읽는다.
+ *   "Notifications"라는 이름의 영역이라 스크린리더의 영역 목록에서도 찾을 수 있다.
  * - 포커스를 가져가지 않는다 — 입력하던 흐름을 끊지 않기 위해.
  */
 const Toast = ({ toasts, onDismiss, onExited }: ToastProps) => {
-  // <output>은 암묵적으로 role="status"(aria-live="polite") — 별도 role 속성 없이 스크린리더가 읽는다
   return (
-    <output className="pointer-events-none fixed right-page-x bottom-8 z-50 flex flex-col items-end">
+    <section
+      aria-label="Notifications"
+      aria-live="polite"
+      className="pointer-events-none fixed right-page-x bottom-8 z-50 flex flex-col items-end"
+    >
       {toasts.map((toast) => (
         <ToastBox
           key={toast.id}
@@ -34,7 +39,7 @@ const Toast = ({ toasts, onDismiss, onExited }: ToastProps) => {
           {toast.message}
         </ToastBox>
       ))}
-    </output>
+    </section>
   );
 };
 

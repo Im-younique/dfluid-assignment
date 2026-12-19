@@ -60,7 +60,7 @@ describe('NewsletterForm', () => {
     await user.type(input, 'email@domain.com');
     await user.click(button);
 
-    const status = screen.getByRole('status');
+    const status = screen.getByRole('region', { name: 'Notifications' });
     expect(status).toHaveTextContent('[Demo] Thanks for subscribing!');
     expect(status).toHaveTextContent('Please check email@domain.com to confirm your subscription.');
     expect(input).toHaveValue('');
@@ -73,7 +73,7 @@ describe('NewsletterForm', () => {
     await user.type(input, '  email@domain.com  {Enter}');
 
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getByRole('region', { name: 'Notifications' })).toHaveTextContent(
       'Please check email@domain.com to confirm your subscription.',
     );
   });
@@ -82,14 +82,16 @@ describe('NewsletterForm', () => {
     const { user, input } = setup();
     await user.type(input, 'user@example.com{Enter}');
     await user.type(input, 'a');
-    expect(screen.getByRole('status')).toHaveTextContent('Thanks for subscribing!');
+    expect(screen.getByRole('region', { name: 'Notifications' })).toHaveTextContent(
+      'Thanks for subscribing!',
+    );
   });
 
   it(`여러 번 구독하면 토스트가 쌓이고, ${MAX_TOASTS}개를 넘으면 가장 오래된 것부터 사라진다`, async () => {
     const { user, input } = setup();
     for (const name of ['a', 'b', 'c', 'd']) await user.type(input, `${name}@example.com{Enter}`);
 
-    const status = screen.getByRole('status');
+    const status = screen.getByRole('region', { name: 'Notifications' });
     // 가장 오래된 a는 사라지는 중(inert)이라 스크린리더에서 빠지고, 나머지 3개는 순서대로 남는다
     expect(screen.getByText(/a@example\.com/).closest('[inert]')).not.toBeNull();
     for (const name of ['b', 'c', 'd']) {
