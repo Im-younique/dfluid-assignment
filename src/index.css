@@ -106,6 +106,10 @@
   /* 명세 줄간격 "기본" = 글꼴 기본값(normal). Preflight가 body에 1.5를 주므로 필요한 곳에 leading-natural로 되돌린다.
      Zeplin 근거: 카드 본문 14px 6줄 높이 101(=normal), 제목행 16px 높이 20 */
   --leading-natural: normal;
+
+  /* 연도 슬라이더 (custom) */
+  /* 트랙 좌우 여백 = 핸들 반지름(40/2). Zeplin: 트랙은 양 끝 핸들 중심 사이(필터 안쪽 5 + 20 = x25) */
+  --spacing-slider-rail-inset: 20px;
 }
 
 body {
