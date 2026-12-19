@@ -1,0 +1,19 @@
+# 커밋 전 검사 (docs/CONVENTIONS.md "자동 검사"). 건너뛰기: LEFTHOOK=0 git commit ... (비상시에만)
+pre-commit:
+  parallel: false
+  commands:
+    format:
+      glob: '*.{ts,tsx,js,json,css,md,html,yml}'
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+    lint:
+      glob: '*.{ts,tsx,js}'
+      run: npx oxlint --deny-warnings {staged_files}
+    typecheck:
+      glob: '*.{ts,tsx}'
+      run: npx tsc -b
+    test:
+      glob: '*.{ts,tsx}'
+      run: npx vitest related --run --passWithNoTests {staged_files}
+    secrets:
+      run: sh scripts/check-secrets.sh
