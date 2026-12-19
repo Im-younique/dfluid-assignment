@@ -9,6 +9,8 @@
 #   - feat           → docs/PLAN.md(0번 진행 상태) + docs/AI_LOG.md
 #   - fix·refactor·perf → docs/AI_LOG.md
 #   - test·style·chore·docs·Init·Merge 등 → 검사 안 함
+#   - worktree(종료 전): 커밋 종류를 아직 모르므로 모든 코드 커밋에 공통인 AI_LOG만 요구하고 PLAN은 안내.
+#     테스트 파일(*.test.ts(x), e2e/)만 바뀌었으면 검사 안 함 — 커밋 훅의 test 면제와 맞춤.
 #   - 새 결정이 있었는지는 기계가 알 수 없으므로 안내만 한다(docs/DECISIONS.md).
 mode=$1
 
@@ -28,8 +30,9 @@ if [ "$mode" = "commit" ]; then
   esac
   files=$(git diff --cached --name-only --diff-filter=ACMRD)
 elif [ "$mode" = "worktree" ]; then
-  required="docs/PLAN.md docs/AI_LOG.md"
+  required="docs/AI_LOG.md"
   files=$(git status --porcelain -uall | awk '{ print $NF }')
+  printf '%s\n' "$files" | grep -E '^(src|api)/.*\.(ts|tsx)$' | grep -qvE '\.test\.tsx?$' || exit 0
 else
   echo "사용법: $0 commit <메시지 파일> | worktree"; exit 1
 fi

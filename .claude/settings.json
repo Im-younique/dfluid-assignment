@@ -20,7 +20,7 @@
             "type": "command",
             "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/claude-stop-check.sh\"",
             "timeout": 120,
-            "statusMessage": "타입 검사 + 단위 테스트"
+            "statusMessage": "종료 전 검사: 포맷·린트·타입·단위 테스트·작업 기록"
           }
         ]
       }

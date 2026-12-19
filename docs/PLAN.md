@@ -59,6 +59,14 @@ scripts/                    # 훅·검사 스크립트
 - 테스트: 같은 원소 집합, 원본 불변, 주입한 난수로 결과 고정.
 - 프로필 3개의 이름·본문은 `docs/CONTENT.md`. 사진은 `profile-1~3.webp`를 시안 왼쪽부터 순서대로 매칭(어차피 무작위 배치라 순서는 의미 없음).
 - LEARN MORE: 이동할 곳이 없어 `button`으로 만든다(DECISIONS "LEARN MORE"). 대문자는 CSS. 링크 색 대비 예외 속성 `data-a11y-exception="link-contrast"`를 붙인다.
+- 구현 세부 (기본값 — 근거: 명세 → Zeplin → 컨벤션 순. 바꾸려면 지원자 확인 후 DECISIONS에 기록):
+  - 제목 줄바꿈: Zeplin 원문에 "like" 뒤 강제 줄바꿈이 있어 `<br />`로 재현(폭 750에서 자연 줄바꿈은 "never" 뒤라 다름).
+  - 정렬: 카드 안 사진·이름·본문·링크 모두 왼쪽 정렬(Zeplin 텍스트 레이어 `align left`).
+  - 제목 단계: 섹션 1 제목 `h1`, 프로필 이름 `h2` / 섹션 2·3 제목 `h2`, 장소 카드 이름 `h3`.
+  - 프로필 사진 `alt=""`: 바로 옆 이름(h2)이 같은 정보를 주므로 장식 이미지로 처리해 스크린리더 중복 낭독 방지.
+  - 사진 크기: `size-profile-image` 클래스로 자리를 고정(숫자 `width`/`height` 속성을 따로 쓰지 않음 — 토큰 한 곳 원칙).
+  - LEARN MORE 3개 구분: 같은 이름 버튼이 3개라 `aria-describedby`로 각 카드 이름을 연결("Learn more, Sed ut perspiciatis"로 읽힘).
+  - 포커스 표시: `focus-visible:outline-2 outline-offset-2 outline-ink` (기본 유틸 + 기존 토큰).
 
 ### R2 배경 이미지 고정
 

@@ -15,7 +15,7 @@
 | 2   | Lorem ipsum dolor   | Amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis.        |
 | 3   | Nemo enim ipsam     | Consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor.               |
 
-- 링크: `Learn more` (화면에서는 CSS로 대문자)
+- LEARN MORE: 문구 `Learn more` (화면에서는 CSS로 대문자). 이동할 곳이 없어 `button`(DECISIONS "LEARN MORE").
 
 ## 섹션 2
 
