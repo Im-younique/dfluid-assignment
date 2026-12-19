@@ -6,7 +6,7 @@
 
 ## 섹션 1
 
-- 제목: `Snap photos and share like never before` (시안은 "like" 뒤 줄바꿈 — 제목 폭 750px에서는 자연 줄바꿈이 "never" 뒤라 `<br />` 또는 폭 조정 필요)
+- 제목: `Snap photos and share like never before` (시안은 "like" 뒤 줄바꿈 — 제목 폭 750px에서는 자연 줄바꿈이 "never" 뒤라 `<br />`로 재현 — PLAN R1 구현 세부)
 - 프로필 카드 (사진 `profile-1~3.webp`를 시안 왼쪽부터 순서대로 매칭)
 
 | #   | 이름                | 본문                                                                                                                                        |

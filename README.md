@@ -23,6 +23,7 @@ npm run test:run             # 단위 테스트
 npm run test:e2e             # E2E (Playwright, 접근성 axe 포함)
 npm run check                # 타입·린트·포맷·단위 테스트·빌드·번들 비밀 값 검사
 npm run check:all            # check + E2E + npm audit (제출 전)
+npm run verify:harness       # 훅·검사 자체가 막을 것은 막고 통과시킬 것은 통과시키는지 확인 (하네스 수정 후)
 ```
 
 기술: Vite + React + TypeScript, Tailwind CSS v4(디자인 토큰은 `src/index.css`의 `@theme`), React Hook Form, Vitest + Testing Library.

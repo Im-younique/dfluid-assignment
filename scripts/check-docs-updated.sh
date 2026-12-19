@@ -2,15 +2,13 @@
 # 코드를 바꿨는데 작업 기록 문서가 빠졌는지 검사한다 (CLAUDE.md "작업하면서 바로 기록").
 #
 #   sh scripts/check-docs-updated.sh commit <커밋 메시지 파일>   — commit-msg 훅. 스테이징된 파일 기준
-#   sh scripts/check-docs-updated.sh worktree                     — Claude Code Stop 훅. 커밋 안 된 변경 기준
+#   sh scripts/check-docs-updated.sh worktree                     — Claude Code Stop 훅(안내만, 막지 않음). 커밋 안 된 변경 기준
 #
 # 규칙
 #   - 코드 = src/, api/, e2e/ 의 .ts/.tsx (테스트 포함)
-#   - feat           → docs/PLAN.md(0번 진행 상태) + docs/AI_LOG.md
-#   - fix·refactor·perf → docs/AI_LOG.md
-#   - test·style·chore·docs·Init·Merge 등 → 검사 안 함
-#   - worktree(종료 전): 커밋 종류를 아직 모르므로 모든 코드 커밋에 공통인 AI_LOG만 요구하고 PLAN은 안내.
-#     테스트 파일(*.test.ts(x), e2e/)만 바뀌었으면 검사 안 함 — 커밋 훅의 test 면제와 맞춤.
+#   - feat → docs/PLAN.md(0번 진행 상태) + docs/AI_LOG.md 를 같은 커밋에. 그 밖의 종류는 검사 안 함
+#     (fix·refactor까지 강제하면 작은 수정마다 기록이 쌓여 제출 메모가 불어난다. AI가 틀려서 고친 건은 CLAUDE.md 규칙대로 직접 기록)
+#   - worktree: 테스트가 아닌 코드가 바뀌었는데 AI_LOG가 그대로면 종료 1 + 안내 문구. Stop 훅은 이를 화면 안내로만 쓴다.
 #   - 새 결정이 있었는지는 기계가 알 수 없으므로 안내만 한다(docs/DECISIONS.md).
 mode=$1
 
@@ -25,7 +23,6 @@ if [ "$mode" = "commit" ]; then
   type=$(printf '%s' "$first" | sed -nE 's/^([A-Za-z]+)(\([a-z0-9-]+\))?: .*/\1/p')
   case "$type" in
     feat) required="docs/PLAN.md docs/AI_LOG.md" ;;
-    fix | refactor | perf) required="docs/AI_LOG.md" ;;
     *) exit 0 ;;
   esac
   files=$(git diff --cached --name-only --diff-filter=ACMRD)
@@ -49,8 +46,7 @@ if [ "$mode" = "commit" ]; then
   echo "코드 변경 커밋($type)에 작업 기록이 빠짐:$missing"
   echo "함께 스테이징할 것:"
 else
-  echo "코드를 바꿨는데 작업 기록이 아직 없음:$missing"
-  echo "작업을 마치기 전에:"
+  echo "알림: 코드를 바꿨는데 작업 기록이 아직 없음:$missing — 기능 단위로 커밋할 때 함께:"
 fi
 guide
 exit 1
