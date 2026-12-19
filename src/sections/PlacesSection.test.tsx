@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type * as PlacesModule from '../data/places'
 import PlacesSection from './PlacesSection'
 
-// 실제 데이터는 대륙마다 1개 이상이라 대륙만으로는 결과 없음이 안 나온다(연도 슬라이더는 별도 브랜치).
+// 실제 데이터는 대륙마다 1개 이상이라 대륙만으로는 결과 없음이 안 나온다(연도 슬라이더로 만드는 흐름은 e2e/year-range.spec.ts).
 // 그래서 Oceania 장소를 뺀 데이터로 바꿔 "Oceania 선택 → 결과 없음"을 만든다.
 vi.mock('../data/places', async (importOriginal) => {
   const original = await importOriginal<typeof PlacesModule>()

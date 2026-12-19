@@ -37,5 +37,4 @@ test('대륙을 고른 상태에서도 WCAG 2.1 AA 위반이 없다', async ({ p
   await expectNoA11yViolations(page)
 })
 
-// 결과 없음 화면은 연도 슬라이더가 생겨야 화면에서 만들 수 있다(대륙마다 장소가 1개 이상).
-// 그때까지는 단위 테스트(PlacesSection.test.tsx)에서 확인하고, 슬라이더 브랜치에서 이 파일에 axe 검사를 추가한다.
+// 결과 없음 화면은 대륙만으로는 만들 수 없어(대륙마다 장소가 1개 이상) 연도 슬라이더로 만든다 → e2e/year-range.spec.ts.

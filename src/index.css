@@ -113,3 +113,53 @@ body {
   color: var(--color-ink);
   background: var(--color-page);
 }
+
+/* 연도 슬라이더 (native) */
+/*
+ * range 핸들은 의사 요소(::-webkit-slider-thumb, ::-moz-range-thumb)라 Tailwind 유틸로 꾸밀 수 없어 여기서만 쓴다.
+ * input 자체(트랙)는 투명하고 클릭을 받지 않으며, 핸들만 클릭을 받는다 → 겹친 두 input의 핸들을 모두 잡을 수 있다.
+ * 트랙·선택 구간·핸들 숫자는 YearRangeSlider.tsx에서 따로 그린다.
+ */
+.year-range-input {
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.year-range-input::-webkit-slider-runnable-track {
+  height: var(--spacing-slider-handle);
+  background: transparent;
+}
+.year-range-input::-moz-range-track {
+  height: var(--spacing-slider-handle);
+  background: transparent;
+}
+.year-range-input::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: var(--spacing-slider-handle);
+  height: var(--spacing-slider-handle);
+  border-radius: 9999px;
+  background: var(--color-ink);
+  cursor: pointer;
+}
+.year-range-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: var(--spacing-slider-handle);
+  height: var(--spacing-slider-handle);
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  cursor: pointer;
+}
+/* 키보드 포커스 링: 대륙 탭·버튼과 같은 모양(검정 2px, 2px 띄움) */
+.year-range-input:focus-visible {
+  outline: none;
+}
+.year-range-input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.year-range-input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}

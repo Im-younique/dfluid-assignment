@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import ContinentFilter from '../components/ContinentFilter'
 import EmptyState from '../components/EmptyState'
 import PlaceCard from '../components/PlaceCard'
+import YearRangeSlider from '../components/YearRangeSlider'
 import { PLACES } from '../data/places'
 import { filterPlaces, INITIAL_FILTER, type PlaceFilter } from '../lib/filterPlaces'
 
@@ -35,10 +36,11 @@ const PlacesSection = () => {
           value={filter.continent}
           onChange={(continent) => setFilter((current) => ({ ...current, continent }))}
         />
-        {/*
-          연도 범위 슬라이더 자리(A/B 브랜치에서 구현).
-          filter.from / filter.to를 값으로, setFilter((current) => ({ ...current, from, to }))로 바꾼다.
-        */}
+        <YearRangeSlider
+          from={filter.from}
+          to={filter.to}
+          onChange={(from, to) => setFilter((current) => ({ ...current, from, to }))}
+        />
       </div>
 
       {/* 필터를 바꿀 때마다 결과 개수를 스크린리더에 알린다(화면에는 카드가 보이므로 sr-only) */}
