@@ -13,7 +13,7 @@
 | 커밋 직전             | 바뀐 파일 포맷·린트·임의 값, 타입 검사, 관련 테스트, 화면 코드가 바뀌면 E2E(콘솔 오류·axe 접근성, 약 3초), 비밀 값·개인정보 검사, 커밋 메시지 형식, **작업 기록 동반 여부**(`feat` 커밋에만 PLAN·AI_LOG 필수) | `lefthook.yml`, `scripts/check-secrets.sh`, `scripts/check-commit-msg.sh`, `scripts/check-docs-updated.sh` |
 | 손으로 확인할 때      | `npm run check` = 타입 → 린트 → 포맷 확인 → 단위 테스트 → 빌드 → 번들 비밀 값 검사                                                                                                                            | `package.json`, `scripts/check-bundle-secrets.sh`                                                          |
 | 하네스를 고친 뒤      | `npm run verify:harness` = 위 훅·검사가 막을 것은 막고 통과시킬 것은 통과시키는지 임시 작업 트리에서 실행(실제 작업 트리 무관)                                                                                | `scripts/verify-harness.sh`                                                                                |
-| 제출 전 최종 확인     | `npm run check:all` = `check` + E2E(접근성 axe 포함) + `npm audit`(배포 의존성, high 이상)                                                                                                                    | `package.json`                                                                                             |
+| 제출 전 최종 확인     | `npm run check:all` = `check` + E2E(접근성 axe 포함) + `verify:harness`(훅·검사 자체 검증) + `npm audit`(배포 의존성, high 이상)                                                                              | `package.json`                                                                                             |
 
 - 린트 경고도 실패로 본다(`--deny-warnings`). 규칙을 끄고 싶으면 그 줄에 `// oxlint-disable-next-line 규칙명 -- 이유`를 남긴다. 이유 없는 비활성화 금지.
 - 커밋 훅 건너뛰기(`LEFTHOOK=0`, `--no-verify`)는 쓰지 않는다.

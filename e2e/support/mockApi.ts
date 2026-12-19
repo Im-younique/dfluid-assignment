@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
 /**
- * /api/background 가짜 성공 응답. 서버 응답 모양(src/lib/background.ts StoredBackground)과 같다.
+ * /api/background 가짜 성공 응답. 서버 응답 모양(shared/background.ts StoredBackground)과 같다.
  * 이미지 주소는 키가 필요 없는 Picsum(seed 고정)이라 Unsplash 한도를 쓰지 않는다.
  */
 export const FAKE_BACKGROUND = {

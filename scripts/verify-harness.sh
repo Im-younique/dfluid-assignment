@@ -31,26 +31,26 @@ echo "[1] 수정 후 훅 (PostToolUse)"
 mkdir -p src/lib
 printf 'export const a   =  1\n' > src/lib/a.ts
 expect 0 "정상 파일 통과" post_edit src/lib/a.ts
-expect 0 "포맷 자동 수정됨" grep -qx 'export const a = 1' src/lib/a.ts
+expect 0 "포맷 자동 수정됨" grep -qx 'export const a = 1;' src/lib/a.ts
 printf 'export const a: any = 1\n' > src/lib/a.ts
 expect 2 "린트 위반(any) 차단" post_edit src/lib/a.ts
 reset
 
 echo "[2] 종료 전 훅 (Stop)"
 expect 0 "변경 없음 통과" stop_hook
-mkdir -p src/lib && printf "export const a: number = 'x'\n" > src/lib/a.ts
+mkdir -p src/lib && printf "export const a: number = 'x';\n" > src/lib/a.ts
 expect 2 "새 폴더 안 타입 오류 차단" stop_hook
 printf 'export const a   = 1\n' > src/lib/a.ts
 expect 2 "포맷 깨짐 차단(Bash 수정 대비)" stop_hook
-printf 'export const A = () => <div className="mt-[120px]" />\n' > src/lib/a.tsx; rm src/lib/a.ts
+printf 'export const A = () => <div className="mt-[120px]" />;\n' > src/lib/a.tsx; rm src/lib/a.ts
 expect 2 "Tailwind 임의 값 차단" stop_hook
-rm src/lib/a.tsx && printf 'export const a = 1\n' > src/lib/a.ts
+rm src/lib/a.tsx && printf 'export const a = 1;\n' > src/lib/a.ts
 expect 0 "코드 변경 + AI_LOG 없음은 막지 않음" stop_hook
 expect 0 "… 대신 화면 안내(systemMessage) 출력" sh -c "stop_out=\$(echo '{\"stop_hook_active\":false}' | CLAUDE_PROJECT_DIR='$WT' sh scripts/claude-stop-check.sh); printf '%s' \"\$stop_out\" | jq -e '.systemMessage'"
 echo '| x |' >> docs/AI_LOG.md && npx prettier --write docs/AI_LOG.md >/dev/null # 실제로는 수정 훅이 정렬해 줌
 expect 0 "코드 변경 + AI_LOG 있으면 안내 없음" sh -c "[ -z \"\$(echo '{\"stop_hook_active\":false}' | CLAUDE_PROJECT_DIR='$WT' sh scripts/claude-stop-check.sh)\" ]"
 reset
-mkdir -p src/lib && printf "import { it } from 'vitest'\n\nit('ok', () => {})\n" > src/lib/a.test.ts
+mkdir -p src/lib && printf "import { it } from 'vitest';\n\nit('ok', () => {});\n" > src/lib/a.test.ts
 expect 0 "테스트만 변경은 안내 없음" sh -c "[ -z \"\$(echo '{\"stop_hook_active\":false}' | CLAUDE_PROJECT_DIR='$WT' sh scripts/claude-stop-check.sh)\" ]"
 expect 0 "재진입(stop_hook_active) 통과" sh -c "echo '{\"stop_hook_active\":true}' | CLAUDE_PROJECT_DIR='$WT' sh scripts/claude-stop-check.sh"
 reset

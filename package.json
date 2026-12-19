@@ -17,7 +17,7 @@
     "prepare": "[ ! -d .git ] || lefthook install",
     "test:e2e": "playwright test",
     "build:verify": "vite build && sh scripts/check-bundle-secrets.sh",
-    "check:all": "npm run check && npm run test:e2e && npm audit --omit=dev --audit-level=high",
+    "check:all": "npm run check && npm run test:e2e && npm run verify:harness && npm audit --omit=dev --audit-level=high",
     "verify:harness": "sh scripts/verify-harness.sh"
   },
   "dependencies": {

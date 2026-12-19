@@ -22,7 +22,7 @@ npm run dev                  # 개발 서버
 npm run test:run             # 단위 테스트
 npm run test:e2e             # E2E (Playwright, 접근성 axe 포함)
 npm run check                # 타입·린트·포맷·단위 테스트·빌드·번들 비밀 값 검사
-npm run check:all            # check + E2E + npm audit (제출 전)
+npm run check:all            # check + E2E + 하네스 자체 검증 + npm audit (제출 전)
 npm run verify:harness       # 훅·검사 자체가 막을 것은 막고 통과시킬 것은 통과시키는지 확인 (하네스 수정 후)
 ```
 
