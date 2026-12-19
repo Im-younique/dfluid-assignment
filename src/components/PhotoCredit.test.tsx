@@ -16,12 +16,14 @@ describe('PhotoCredit', () => {
   it('Unsplash 사진은 작가와 Unsplash를 링크로 표기한다', () => {
     render(<PhotoCredit background={unsplashBackground} />);
 
-    expect(screen.getByText(/Photo by/)).toHaveTextContent('Photo by Jane Doe on Unsplash');
-    expect(screen.getByRole('link', { name: 'Jane Doe' })).toHaveAttribute(
+    expect(screen.getByText(/Photo by/)).toHaveTextContent(
+      'Photo by Jane Doe (opens in new tab) on Unsplash (opens in new tab)',
+    );
+    expect(screen.getByRole('link', { name: /^Jane Doe ?\(opens in new tab\)$/ })).toHaveAttribute(
       'href',
       unsplashBackground.authorUrl,
     );
-    const unsplashLink = screen.getByRole('link', { name: 'Unsplash' });
+    const unsplashLink = screen.getByRole('link', { name: /^Unsplash ?\(opens in new tab\)$/ });
     expect(unsplashLink).toHaveAttribute('href', expect.stringContaining('utm_medium=referral'));
     expect(unsplashLink).toHaveAttribute('target', '_blank');
     expect(unsplashLink).toHaveAttribute('rel', 'noopener noreferrer');
@@ -30,11 +32,12 @@ describe('PhotoCredit', () => {
   it('Picsum 대체 이미지는 Lorem Picsum을 표기한다', () => {
     render(<PhotoCredit background={createPicsumBackground(() => 0)} />);
 
-    expect(screen.getByText(/Photo from/)).toHaveTextContent('Photo from Lorem Picsum');
-    expect(screen.getByRole('link', { name: 'Lorem Picsum' })).toHaveAttribute(
-      'href',
-      'https://picsum.photos/',
+    expect(screen.getByText(/Photo from/)).toHaveTextContent(
+      'Photo from Lorem Picsum (opens in new tab)',
     );
-    expect(screen.queryByRole('link', { name: 'Unsplash' })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /^Lorem Picsum ?\(opens in new tab\)$/ }),
+    ).toHaveAttribute('href', 'https://picsum.photos/');
+    expect(screen.queryByRole('link', { name: /Unsplash/ })).not.toBeInTheDocument();
   });
 });

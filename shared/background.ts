@@ -1,18 +1,19 @@
 import { isHttpsUrlOnHosts } from './url.js';
 
+/** 배경 이미지 출처. 타입(`StoredBackground['source']`)과 검사가 모두 이 목록에서 나온다. */
+const SOURCES = ['unsplash', 'picsum'] as const;
+
 /**
  * 섹션 2 배경 이미지 정보. 서버(api/background.ts) 응답과 클라이언트 localStorage 저장값이 같은 모양이라 여기 한 곳에 둔다.
  * 둘 다 바깥에서 들어온 값이라 `isStoredBackground`로 확인한 뒤에만 쓴다(docs/CONVENTIONS.md 4·7번).
  */
 export type StoredBackground = {
-  source: 'unsplash' | 'picsum';
+  source: (typeof SOURCES)[number];
   url: string;
   alt: string;
   authorName: string;
   authorUrl: string;
 };
-
-const SOURCES = ['unsplash', 'picsum'] as const;
 
 /** 이미지로 띄워도 되는 호스트. Picsum은 picsum.photos에서 fastly.picsum.photos로 리다이렉트한다. */
 const IMAGE_HOSTS = ['images.unsplash.com', 'picsum.photos', 'fastly.picsum.photos'];

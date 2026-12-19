@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { isStoredBackground, type StoredBackground } from '../../shared/background';
-import { readStoredBackground, writeStoredBackground } from '../lib/backgroundStorage';
+import {
+  clearStoredBackground,
+  readStoredBackground,
+  writeStoredBackground,
+} from '../lib/backgroundStorage';
 import { createPicsumBackground } from '../lib/picsumBackground';
 
 /**
@@ -36,12 +40,22 @@ const loadBackground = (): Promise<StoredBackground> => {
   return pendingBackground;
 };
 
+type PersistentBackground = {
+  /** 받아 오는 중이거나 이미지가 깨졌으면 null — 섹션은 바탕색을 보여준다 */
+  background: StoredBackground | null;
+  /** 이미지 로드 실패 시 호출. 이번 방문은 바탕색으로, 저장값은 지워 다음 방문에 새로 받는다 */
+  discardBrokenBackground: () => void;
+};
+
 /**
  * 섹션 2 배경. 저장값이 있으면 첫 렌더부터 그 값(요청 없음), 없으면 받아 오는 동안 null.
- * 실패해도 null로 남지 않고 Picsum 대체 이미지가 온다.
+ * 요청이 실패해도 null로 남지 않고 Picsum 대체 이미지가 온다.
+ * 저장된 이미지 주소가 나중에 깨지면(사진 삭제 등) 저장값을 지운다 — 정상일 때는 같은 이미지를 유지(R2)하고,
+ * 깨진 이미지를 계속 고정하지 않는 것은 오류 처리. 같은 방문 중 바로 다시 받지는 않는다(실패 반복 방지).
  */
-export const usePersistentBackground = (): { background: StoredBackground | null } => {
+export const usePersistentBackground = (): PersistentBackground => {
   const [background, setBackground] = useState<StoredBackground | null>(readStoredBackground);
+  const [isBroken, setIsBroken] = useState(false);
 
   useEffect(() => {
     if (background) return;
@@ -55,5 +69,11 @@ export const usePersistentBackground = (): { background: StoredBackground | null
     };
   }, [background]);
 
-  return { background };
+  const discardBrokenBackground = () => {
+    setIsBroken(true);
+    clearStoredBackground();
+    pendingBackground = null;
+  };
+
+  return { background: isBroken ? null : background, discardBrokenBackground };
 };

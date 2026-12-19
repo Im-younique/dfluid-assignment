@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BACKGROUND_STORAGE_KEY } from '../lib/backgroundStorage';
 import NewsletterSection from './NewsletterSection';
@@ -38,9 +38,23 @@ describe('NewsletterSection', () => {
       'alt',
       '',
     );
-    expect(screen.getByRole('link', { name: 'Jane Doe' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Jane Doe ?\(opens in new tab\)$/ })).toHaveAttribute(
       'href',
       STORED.authorUrl,
     );
+  });
+
+  it('사진을 못 불러오면 사진과 크레딧을 빼고(바탕색), 저장값을 지운다', () => {
+    const { container } = render(<NewsletterSection />);
+    const backgroundImage = () =>
+      container.querySelector('img[src^="https://images.unsplash.com/"]');
+    const image = backgroundImage();
+    if (!image) throw new Error('배경 이미지가 없습니다');
+
+    fireEvent.error(image);
+
+    expect(backgroundImage()).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Jane Doe/ })).not.toBeInTheDocument();
+    expect(window.localStorage.getItem(BACKGROUND_STORAGE_KEY)).toBeNull();
   });
 });

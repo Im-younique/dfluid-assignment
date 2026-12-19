@@ -1,5 +1,6 @@
 // Unsplash 응답 검사와 클라이언트용 필드 고르기. 함수(background.ts)는 흐름만, 형태 판단은 여기서.
 import type { StoredBackground } from '../../shared/background.js';
+import { withUnsplashReferral } from '../../shared/unsplash.js';
 import { isHttpsUrlOnHosts } from '../../shared/url.js';
 
 /** Unsplash 응답 중 이 함수가 쓰는 필드만 */
@@ -10,9 +11,6 @@ export type UnsplashPhoto = {
   authorProfileUrl: string;
   downloadLocation: string;
 };
-
-/** Unsplash 가이드라인: 작가·Unsplash 링크에 앱 이름(utm_source)과 utm_medium=referral을 붙인다 */
-export const UNSPLASH_UTM_SOURCE = 'Dfluid'; // Unsplash에 등록한 앱 이름과 같게 (가이드라인)
 
 const FALLBACK_ALT = 'Nature photo from Unsplash';
 
@@ -62,8 +60,5 @@ export const toBackgroundResponse = (photo: UnsplashPhoto): StoredBackground => 
   url: withParams(photo.rawUrl, { w: '1920', q: '80', fm: 'webp', fit: 'crop' }),
   alt: photo.alt?.trim() || FALLBACK_ALT,
   authorName: photo.authorName,
-  authorUrl: withParams(photo.authorProfileUrl, {
-    utm_source: UNSPLASH_UTM_SOURCE,
-    utm_medium: 'referral',
-  }),
+  authorUrl: withUnsplashReferral(photo.authorProfileUrl),
 });

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { StoredBackground } from '../../shared/background';
 import {
   BACKGROUND_STORAGE_KEY,
+  clearStoredBackground,
   readStoredBackground,
   writeStoredBackground,
 } from './backgroundStorage';
@@ -48,5 +49,16 @@ describe('backgroundStorage', () => {
 
     expect(readStoredBackground()).toBeNull();
     expect(() => writeStoredBackground(background)).not.toThrow();
+  });
+
+  it('저장값을 지우면 다시 읽을 때 null(다음 방문에 새로 받기), 접근이 막혀도 오류 없음', () => {
+    writeStoredBackground(background);
+    clearStoredBackground();
+    expect(readStoredBackground()).toBeNull();
+
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+      throw new DOMException('denied', 'SecurityError');
+    });
+    expect(() => clearStoredBackground()).not.toThrow();
   });
 });

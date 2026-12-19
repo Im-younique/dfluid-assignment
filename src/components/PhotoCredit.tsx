@@ -1,10 +1,26 @@
+import type { ReactNode } from 'react';
 import type { StoredBackground } from '../../shared/background';
+import { withUnsplashReferral } from '../../shared/unsplash';
 
-/** Unsplash 가이드라인: Unsplash 링크에도 앱 이름(utm_source)과 utm_medium=referral (api/_lib/unsplash.ts와 같은 값) */
-const UNSPLASH_HOME_URL = 'https://unsplash.com/?utm_source=Dfluid&utm_medium=referral';
+const UNSPLASH_HOME_URL = withUnsplashReferral('https://unsplash.com/');
 
-const LINK_CLASS =
-  'underline hover:text-on-image focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-image';
+type CreditLinkProps = { href: string; children: ReactNode };
+
+/**
+ * 새 탭으로 열리는 크레딧 링크. 화면에는 안 보이지만 스크린리더에는 새 탭으로 열린다고 알린다.
+ * 띄어쓰기는 sr-only 안에 둔다 — 밖에 두면 밑줄이 이름 뒤 공백까지 그어진다.
+ */
+const CreditLink = ({ href, children }: CreditLinkProps) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="underline hover:text-on-image focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-image"
+  >
+    {children}
+    <span className="sr-only"> (opens in new tab)</span>
+  </a>
+);
 
 type PhotoCreditProps = { background: StoredBackground };
 
@@ -13,25 +29,13 @@ type PhotoCreditProps = { background: StoredBackground };
  * Unsplash: "Photo by 작가 on Unsplash" / Picsum: 작가를 알 수 없어 "Photo from Lorem Picsum".
  */
 const PhotoCredit = ({ background }: PhotoCreditProps) => {
-  const authorLink = (
-    <a href={background.authorUrl} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
-      {background.authorName}
-    </a>
-  );
+  const authorLink = <CreditLink href={background.authorUrl}>{background.authorName}</CreditLink>;
 
   return (
     <p className="text-credit text-on-image-caption">
       {background.source === 'unsplash' ? (
         <>
-          Photo by {authorLink} on{' '}
-          <a
-            href={UNSPLASH_HOME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={LINK_CLASS}
-          >
-            Unsplash
-          </a>
+          Photo by {authorLink} on <CreditLink href={UNSPLASH_HOME_URL}>Unsplash</CreditLink>
         </>
       ) : (
         <>Photo from {authorLink}</>

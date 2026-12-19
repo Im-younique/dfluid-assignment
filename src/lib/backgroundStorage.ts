@@ -26,3 +26,12 @@ export const writeStoredBackground = (background: StoredBackground): void => {
     // 저장 불가: 이번 방문 동안만 유지
   }
 };
+
+/** 저장값을 지운다(저장된 이미지가 깨졌을 때). 접근 불가면 지울 것도 없으니 넘어간다 */
+export const clearStoredBackground = (): void => {
+  try {
+    window.localStorage.removeItem(BACKGROUND_STORAGE_KEY);
+  } catch {
+    // 접근 불가
+  }
+};

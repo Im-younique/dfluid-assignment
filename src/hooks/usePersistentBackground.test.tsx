@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StoredBackground } from '../../shared/background';
 import { BACKGROUND_STORAGE_KEY } from '../lib/backgroundStorage';
@@ -122,6 +122,23 @@ describe('usePersistentBackground', () => {
     const second = await renderBackgroundHook();
 
     await waitFor(() => expect(second.result.current.background).toEqual(unsplashBackground));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('이미지가 깨졌다고 알리면 이번엔 null(바탕색), 저장값은 지워 다음 방문에 새로 받는다', async () => {
+    window.localStorage.setItem(BACKGROUND_STORAGE_KEY, JSON.stringify(unsplashBackground));
+    const fetchMock = mockFetch(Response.json(unsplashBackground));
+    const { result } = await renderBackgroundHook();
+
+    act(() => result.current.discardBrokenBackground());
+
+    expect(result.current.background).toBeNull();
+    expect(storedValue()).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled(); // 같은 방문 중에는 다시 받지 않는다
+
+    vi.resetModules(); // 다음 방문
+    const next = await renderBackgroundHook();
+    await waitFor(() => expect(next.result.current.background).toEqual(unsplashBackground));
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
