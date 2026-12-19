@@ -99,6 +99,13 @@
    * 흰 글자 대비가 약 4:1로 AA(4.5:1) 미달. 이 색 위에 오버레이가 겹치면 #1a1a1a → 보조 문구(흰 60%) 약 7:1, 오류 문구(#ff6633) 약 6:1.
    */
   --color-newsletter-fallback: #333333;
+
+  /* R4 장소 */
+  --spacing-card-title-gap: 9px; /* 장소 카드 제목행 → 이미지 (Zeplin: 제목행 y15 h20 → 이미지 y44) */
+  --spacing-card-image-gap: 20px; /* 장소 카드 이미지 → 본문 (Zeplin) */
+  /* 명세 줄간격 "기본" = 글꼴 기본값(normal). Preflight가 body에 1.5를 주므로 필요한 곳에 leading-natural로 되돌린다.
+     Zeplin 근거: 카드 본문 14px 6줄 높이 101(=normal), 제목행 16px 높이 20 */
+  --leading-natural: normal;
 }
 
 body {
