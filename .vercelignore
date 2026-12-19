@@ -1,0 +1,10 @@
+# Vercel CLI가 배포·업로드할 때 보내지 않을 파일 (.gitignore와 별개로 명시)
+# 개인정보·게스트 계정이 든 원문, 비밀 값, 빌드·테스트 산출물
+docs/ref/
+.env
+.env.*
+!.env.example
+dist/
+test-results/
+playwright-report/
+node_modules/
