@@ -83,6 +83,29 @@ describe('Toast', () => {
     expect(onDismiss).toHaveBeenCalledWith(1);
   });
 
+  it('포커스가 있던 토스트를 닫으면 남은 토스트의 닫기 버튼으로 포커스를 넘긴다(새것 먼저)', () => {
+    const { rerender } = renderToast([toast(1, 'First'), toast(2, 'Second'), toast(3, 'Third')]);
+    const [first, second, third] = screen.getAllByRole('button', { name: 'Dismiss notification' });
+
+    second?.focus();
+    fireEvent.click(second as HTMLElement);
+    expect(third).toHaveFocus();
+
+    // 두 번째가 사라지는 중(inert)이면 건너뛴다
+    rerender([toast(1, 'First'), toast(2, 'Second', true), toast(3, 'Third')]);
+    third?.focus();
+    fireEvent.click(third as HTMLElement);
+    expect(first).toHaveFocus(); // 새것이 없으면 이전 것
+  });
+
+  it('남은 토스트가 없으면 포커스를 옮기지 않는다', () => {
+    renderToast([toast(1, 'Only')]);
+    const button = screen.getByRole('button', { name: 'Dismiss notification' });
+    button.focus();
+    fireEvent.click(button);
+    expect(button).toHaveFocus(); // 목록 갱신 전이라 그대로 — 옮길 대상이 없다는 뜻
+  });
+
   it('사라지는 중이면 시간을 세지 않고, 포커스·스크린리더에서 빠지며, 애니메이션이 끝나면 지운다', () => {
     const { onDismiss, onExited } = renderToast([toast(1, 'Bye', true)]);
     const box = boxOf('Bye');

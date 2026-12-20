@@ -38,6 +38,21 @@ const Toast = ({ toasts, onDismiss, onExited }: ToastProps) => {
   );
 };
 
+/**
+ * 포커스가 있던 토스트를 닫으면 남은 토스트의 닫기 버튼으로 넘긴다(새것 먼저, 없으면 이전 것) —
+ * 닫히는 상자는 inert가 되어 포커스가 body로 빠지기 때문(Chrome 토스트 가이드).
+ * 마지막 토스트면 옮기지 않는다: 성공 안내 뒤에 입력창으로 포커스가 튀는 쪽이 더 어색하다.
+ */
+const moveFocusToNeighborToast = (closingButton: HTMLButtonElement) => {
+  const region = closingButton.closest('section');
+  if (!region) return;
+  const buttons = Array.from(
+    region.querySelectorAll<HTMLButtonElement>('button[data-toast-dismiss]'),
+  ).filter((button) => !button.closest('[inert]'));
+  const index = buttons.indexOf(closingButton);
+  (buttons[index + 1] ?? buttons[index - 1])?.focus();
+};
+
 type ToastBoxProps = {
   id: number;
   isLeaving: boolean;
@@ -90,7 +105,13 @@ const ToastBox = ({ id, isLeaving, children, onDismiss, onExited }: ToastBoxProp
           <button
             type="button"
             aria-label="Dismiss notification"
-            onClick={() => onDismiss(id)}
+            data-toast-dismiss
+            onClick={(event) => {
+              if (document.activeElement === event.currentTarget) {
+                moveFocusToNeighborToast(event.currentTarget);
+              }
+              onDismiss(id);
+            }}
             className="cursor-pointer leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-page"
           >
             <span aria-hidden="true">✕</span>
