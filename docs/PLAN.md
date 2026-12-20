@@ -20,6 +20,8 @@
 | 결과 없음 화면                 | ✅ 완료 | 슬라이더로 1000~1100 좁혀 E2E·axe, 초기화 후 카드 8개·핸들 복귀 확인                                                                  |
 | 연도 슬라이더 4핸들 실험       | ✅ 종료 | **채택 안 함**(지원자, 12/19). 브랜치 `feature/slider-four`에 보관, 이유는 DECISIONS "시도했다가 버린 것"                             |
 | 마무리                         | 🔄 진행 | 대조 점검 완료(12/19). 섹션 2 풀블리드·라벨 줄간격·크레딧 11px·파비콘·설명 반영. 남은 것은 제출 체크리스트(4번)                       |
+| 지원자 코드 리뷰               | ✅ 완료 | 12/19~20. 셔플 교환·`shared/`·토스트 Provider·aria-live 통일·개수 안내 debounce·고대비 대응·주석 정리 등 반영(DECISIONS)              |
+| 독립 리뷰 2종                  | ✅ 완료 | 12/20 면접관 관점 "조건부 제출 가능" + 일반 코드 리뷰. 문서 최신화·재배포 진행, 포커스·대비 등은 지원자가 우선순위 결정 중            |
 
 ## 1. 폴더 구조
 
@@ -36,15 +38,20 @@ src/
     ProfileCard.tsx, PlaceCard.tsx
     ContinentFilter.tsx, YearRangeSlider.tsx, EmptyState.tsx
     NewsletterForm.tsx
+    PhotoCredit.tsx
+    Toast.tsx, ToastProvider.tsx # 알림 스택(앱 최상단에 하나)
   hooks/
     usePersistentBackground.ts   # R2
+    useToast.ts, useToastQueue.ts, useDebouncedValue.ts
   lib/
-    shuffle.ts, validateEmail.ts, filterPlaces.ts, (R2 저장·검증 순수 로직)
+    shuffle.ts, validateEmail.ts, filterPlaces.ts, yearRange.ts, toastQueue.ts
+    backgroundStorage.ts, picsumBackground.ts   # R2 저장·대체 이미지
   data/
     profiles.ts, places.ts       # 문구는 docs/CONTENT.md
+shared/                     # 서버·브라우저 공용 (배경 응답 형식·검사, 허용 호스트, Unsplash UTM)
 api/
   background.ts             # R2 서버리스 함수 (Unsplash 호출, 키는 여기서만)
-  _lib/                     # 함수 공용 코드·환경 변수 타입 (배포 안 됨)
+  _lib/                     # 함수 전용 코드·환경 변수 타입 (배포 안 됨)
 e2e/
   *.spec.ts                 # Playwright
   support/                  # a11y.ts(axe), mockApi.ts(API 가짜 응답)

@@ -20,7 +20,7 @@
 
 ## 2. 파일·이름
 
-- 폴더 구조는 `docs/PLAN.md` 1번. `sections/`(페이지 섹션) → `components/`(재사용 UI) → `hooks/`(상태 로직) → `lib/`(순수 함수) → `data/`(정적 데이터).
+- 폴더 구조는 `docs/PLAN.md` 1번. `sections/`(페이지 섹션) → `components/`(재사용 UI) → `hooks/`(상태 로직) → `lib/`(순수 함수) → `data/`(정적 데이터). 서버·브라우저 공용은 루트 `shared/`.
 - **파일 하나에 책임 하나.** 컴포넌트 파일은 그 컴포넌트 하나만 default export.
 - 이름:
   - 컴포넌트 파일·이름: `PascalCase` (`ProfileCard.tsx`)
@@ -93,7 +93,7 @@
 - 배포 응답에는 보안 헤더(CSP 등, `vercel.json`)가 붙는다. 새 외부 출처(이미지·폰트·API)를 쓰면 CSP에도 추가해야 한다.
 - 외부 링크는 `target="_blank"`일 때 `rel="noopener noreferrer"`(린트).
 - 외부 데이터 검증: API 응답·localStorage 값은 형태를 검사하고, 이미지 URL은 `https:` + 허용 호스트(`images.unsplash.com`, `picsum.photos`)인지 확인한 뒤에만 사용. 실패하면 버리고 대체 경로로.
-- 서버리스 함수(`api/*.ts`): 표준 `Request`/`Response`로 작성(`export function GET(request: Request)`), Node에서 그대로 실행되므로 상대 import에 `.js` 확장자를 붙인다(`./_lib/x.js`). `_`로 시작하는 폴더는 함수로 배포되지 않으니 공용 코드는 `api/_lib/`. 환경 변수 타입은 `api/_lib/env.d.ts`.
+- 서버리스 함수(`api/*.ts`): 표준 `Request`/`Response`로 작성(`export function GET(request: Request)`), Node에서 그대로 실행되므로 상대 import에 `.js` 확장자를 붙인다(`./_lib/x.js`). `_`로 시작하는 폴더는 함수로 배포되지 않으니 함수 전용 코드는 `api/_lib/`, 브라우저와 함께 쓰는 코드는 `shared/`(여기도 `.js` 확장자). 환경 변수 타입은 `api/_lib/env.d.ts`.
 - 서버리스 함수: 허용된 메서드(GET)만, 키·내부 오류 메시지는 응답에 넣지 않는다. 클라이언트에는 필요한 필드만 골라서 반환.
 - 사용자 입력(이메일)은 화면에 그대로 다시 그릴 때도 React 텍스트로만 렌더링(HTML로 삽입하지 않음).
 - 의존성은 꼭 필요한 것만. 추가할 때 이유를 `docs/DECISIONS.md`에 남긴다.
