@@ -4,4 +4,7 @@
  */
 const EMAIL_PATTERN = /^[^\s@]+@(?:[^\s@.]+\.)+[a-zA-Z]{2,}$/;
 
+// 이메일 주소의 실질 상한(RFC 5321 경로 256바이트 − 꺾쇠 2개). 이보다 길면 실제로 쓸 수 없는 주소라 형식과 따로 알린다.
+export const EMAIL_MAX_LENGTH = 254;
+
 export const validateEmail = (value: string): boolean => EMAIL_PATTERN.test(value);

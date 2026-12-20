@@ -1,10 +1,12 @@
 import { useForm } from 'react-hook-form';
 import { useToast } from '../hooks/useToast';
-import { validateEmail } from '../lib/validateEmail';
+import { EMAIL_MAX_LENGTH, validateEmail } from '../lib/validateEmail';
 
 type NewsletterFields = { email: string };
 
 const ERROR_MESSAGE = 'Please enter a valid email!';
+// 시안에 없는 문구 — 형식 오류와 같은 문구면 무엇을 고칠지 알 수 없다. 숫자는 사용자에게 의미가 없어 뺐다.
+const TOO_LONG_MESSAGE = 'Email is too long.';
 // 실제 발송·저장이 없으므로 [Demo]를 붙여 숨기지 않는다.
 const SUCCESS_TITLE = '[Demo] Thanks for subscribing!';
 const confirmEmailMessage = (email: string) =>
@@ -65,6 +67,8 @@ const NewsletterForm = () => {
           {...register('email', {
             // 검증·제출 모두 앞뒤 공백을 자른 값으로(브라우저도 자르지만 한 번 더 지키는 가드)
             setValueAs: (value: string) => value.trim(),
+            // maxLength 속성은 쓰지 않는다 — 붙여 넣은 값을 말없이 잘라 틀린 주소가 통과할 수 있다. RHF는 길이를 validate보다 먼저 본다.
+            maxLength: { value: EMAIL_MAX_LENGTH, message: TOO_LONG_MESSAGE },
             validate: (value) => validateEmail(value) || ERROR_MESSAGE,
           })}
         />

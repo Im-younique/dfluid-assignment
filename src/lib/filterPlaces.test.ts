@@ -1,8 +1,26 @@
 import { describe, expect, it } from 'vitest';
 import { PLACES } from '../data/places';
-import { filterPlaces, INITIAL_FILTER, YEAR_MAX, YEAR_MIN, type PlaceFilter } from './filterPlaces';
+import {
+  describeResults,
+  filterPlaces,
+  INITIAL_FILTER,
+  YEAR_MAX,
+  YEAR_MIN,
+  type PlaceFilter,
+} from './filterPlaces';
 
 const idsFor = (filter: PlaceFilter) => filterPlaces(PLACES, filter).map((place) => place.id);
+
+describe('describeResults', () => {
+  it('개수와 대륙·연도 조건을 함께 문장으로 만든다', () => {
+    expect(describeResults(8, INITIAL_FILTER)).toBe(
+      '8 places found in all continents, 1000 to 2000',
+    );
+    expect(describeResults(1, { continent: 'Oceania', from: 1900, to: 2000 })).toBe(
+      '1 place found in Oceania, 1900 to 2000',
+    );
+  });
+});
 
 describe('filterPlaces', () => {
   it('초기값(All, 1000~2000)이면 모든 장소를 데이터 순서대로 돌려준다', () => {

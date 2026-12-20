@@ -5,7 +5,12 @@ import PlaceCard from '../components/PlaceCard';
 import YearRangeSlider from '../components/YearRangeSlider';
 import { PLACES } from '../data/places';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
-import { filterPlaces, INITIAL_FILTER, type PlaceFilter } from '../lib/filterPlaces';
+import {
+  describeResults,
+  filterPlaces,
+  INITIAL_FILTER,
+  type PlaceFilter,
+} from '../lib/filterPlaces';
 
 const ANNOUNCE_DELAY_MS = 500;
 
@@ -15,7 +20,10 @@ const PlacesSection = () => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const results = filterPlaces(PLACES, filter);
   const hasResults = results.length > 0;
-  const announcedCount = useDebouncedValue(results.length, ANNOUNCE_DELAY_MS);
+  const announcement = useDebouncedValue(
+    describeResults(results.length, filter),
+    ANNOUNCE_DELAY_MS,
+  );
 
   const handleReset = () => {
     setFilter(INITIAL_FILTER);
@@ -50,11 +58,11 @@ const PlacesSection = () => {
       </div>
 
       {/*
-        필터를 바꾸면 결과 개수를 스크린리더에 알린다(화면에는 카드가 보이므로 sr-only).
+        필터를 바꾸면 결과 개수와 조건을 스크린리더에 알린다(화면에는 카드가 보이므로 sr-only).
         슬라이더를 누르고 있는 동안 매번 읽지 않도록, 멈춘 뒤 ANNOUNCE_DELAY_MS가 지나면 알린다.
       */}
       <p aria-live="polite" className="sr-only">
-        {announcedCount === 1 ? '1 place found' : `${announcedCount} places found`}
+        {announcement}
       </p>
 
       <div className="mt-filters-to-cards">

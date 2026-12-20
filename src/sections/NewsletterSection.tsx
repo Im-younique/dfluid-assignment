@@ -8,7 +8,7 @@ const NewsletterSection = () => {
   return (
     <section
       aria-labelledby="newsletter-title"
-      className="relative h-section2-height overflow-hidden bg-newsletter-fallback"
+      className="relative min-h-section2-height overflow-hidden bg-newsletter-fallback"
     >
       {/*
         사진이 없을 때(로딩 전·실패)도 바탕색 위에 오버레이가 겹쳐 글자 대비가 유지된다.

@@ -23,7 +23,9 @@ test('연도 슬라이더를 키보드만으로 조작해 카드를 거른다', 
   await page.keyboard.press('ArrowRight');
   await expect(startYear(page)).toHaveValue('1201');
   await expect(cards(page)).toHaveCount(7);
-  await expect(placesSection(page).getByText('7 places found')).toBeAttached();
+  await expect(
+    placesSection(page).getByText('7 places found in all continents, 1201 to 2000'),
+  ).toBeAttached();
 
   // End: 끝까지 가려 해도 끝 핸들(2000)을 넘지 못한다 → 2000~2000, 결과 없음
   await page.keyboard.press('End');
@@ -46,7 +48,9 @@ test('범위를 좁혀 결과가 없으면 안내를 보여주고, 초기화하�
   await expect(endYear(page)).toHaveValue('1100');
 
   await expect(placesSection(page).getByText('No places match your filters.')).toBeVisible();
-  await expect(placesSection(page).getByText('0 places found')).toBeAttached();
+  await expect(
+    placesSection(page).getByText('0 places found in all continents, 1000 to 1100'),
+  ).toBeAttached();
   await expectNoA11yViolations(page);
 
   await placesSection(page).getByRole('button', { name: 'Reset filters' }).click();

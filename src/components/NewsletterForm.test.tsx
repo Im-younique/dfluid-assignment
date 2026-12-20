@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { MAX_TOASTS } from '../lib/toastQueue';
+import { EMAIL_MAX_LENGTH } from '../lib/validateEmail';
 import ToastProvider from './ToastProvider';
 import NewsletterForm from './NewsletterForm';
 
@@ -42,6 +43,19 @@ describe('NewsletterForm', () => {
     expect(input).toHaveAccessibleDescription('Please enter a valid email!');
     expect(input).toHaveFocus();
     expect(button).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('너무 긴 주소는 형식 오류와 다른 문구로 알리고, 254자까지는 받는다', async () => {
+    const { user, input } = setup();
+    const domain = '@example.com';
+    await user.click(input);
+    await user.paste(`${'a'.repeat(EMAIL_MAX_LENGTH + 1 - domain.length)}${domain}`);
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('alert')).toHaveTextContent('Email is too long.');
+    expect(input).toHaveAccessibleDescription('Email is too long.');
+
+    await user.keyboard('{Backspace}'); // 254자 — 끝의 m을 지워 .co가 되어도 형식이 맞다
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('오류 뒤에 올바르게 고치면 입력하는 즉시 오류가 사라진다(onChange 재검증)', async () => {

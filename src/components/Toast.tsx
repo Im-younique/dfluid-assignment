@@ -85,7 +85,8 @@ const ToastBox = ({ id, isLeaving, children, onDismiss, onExited }: ToastBoxProp
           onBlur={() => setIsPaused(false)}
           className="pointer-events-auto flex max-w-form items-start gap-4 rounded-input bg-ink px-5 py-4 text-left font-exo text-control leading-natural text-page shadow-lg forced-colors:border"
         >
-          <span>{children}</span>
+          {/* min-w-0·wrap-anywhere: 긴 이메일 주소도 줄을 바꿔 닫기 버튼이 상자 밖으로 밀리지 않게 */}
+          <span className="min-w-0 wrap-anywhere">{children}</span>
           <button
             type="button"
             aria-label="Dismiss notification"

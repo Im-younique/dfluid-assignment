@@ -21,7 +21,7 @@ test('대륙 필터를 키보드만으로 조작해 Oceania 카드 1개만 남�
   await expect(section.getByRole('heading', { level: 3 })).toHaveText([
     'Australia, Sydney Opera House',
   ]);
-  await expect(section.getByText('1 place found')).toBeAttached();
+  await expect(section.getByText('1 place found in Oceania, 1000 to 2000')).toBeAttached();
 
   // 오른쪽 방향키는 끝에서 처음(All)으로 순환
   await page.keyboard.press('ArrowRight');

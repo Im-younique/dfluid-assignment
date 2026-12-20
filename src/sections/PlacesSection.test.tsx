@@ -24,7 +24,7 @@ describe('PlacesSection', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'All' })).toBeChecked();
     expect(cardTitles()).toHaveLength(7);
-    expect(screen.getByText('7 places found')).toBeInTheDocument();
+    expect(screen.getByText('7 places found in all continents, 1000 to 2000')).toBeInTheDocument();
   });
 
   it('대륙을 고르면 그 대륙 카드만 남고 개수 안내가 바뀐다', async () => {
@@ -32,7 +32,16 @@ describe('PlacesSection', () => {
     render(<PlacesSection />);
     await user.click(screen.getByRole('radio', { name: 'Asia' }));
     expect(cardTitles()).toEqual(['India, Taj Mahal', 'China, Forbidden City']);
-    expect(await screen.findByText('2 places found')).toBeInTheDocument(); // 개수 안내는 debounce 뒤에 바뀌어 기다린다
+    expect(await screen.findByText('2 places found in Asia, 1000 to 2000')).toBeInTheDocument(); // 개수 안내는 debounce 뒤에 바뀌어 기다린다
+  });
+
+  it('대륙을 바꿔 개수가 같아도 안내 문구가 바뀐다', async () => {
+    const user = userEvent.setup();
+    render(<PlacesSection />);
+    await user.click(screen.getByRole('radio', { name: 'Asia' }));
+    expect(await screen.findByText('2 places found in Asia, 1000 to 2000')).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: 'America' }));
+    expect(await screen.findByText('2 places found in America, 1000 to 2000')).toBeInTheDocument();
   });
 
   it('결과가 없으면 안내와 초기화 버튼을 보여주고, 초기화하면 처음 상태로 돌아간다', async () => {
@@ -42,7 +51,7 @@ describe('PlacesSection', () => {
 
     expect(cardTitles()).toEqual([]);
     expect(screen.getByText('No places match your filters.')).toBeInTheDocument();
-    expect(await screen.findByText('0 places found')).toBeInTheDocument();
+    expect(await screen.findByText('0 places found in Oceania, 1000 to 2000')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Reset filters' }));
 

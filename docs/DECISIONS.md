@@ -27,7 +27,7 @@
   - 해 보니(12/19): `vercel dev`는 `vercel.json`의 CSP를 개발 서버에도 붙여, Vite 개발 모드의 인라인 스크립트(React 새로고침)가 `script-src 'self'`에 막혀 화면이 안 그려진다. 배포 빌드는 외부 스크립트 하나뿐이라 문제없음(확인). CSP를 개발용으로 풀면 배포와 설정이 갈라지므로 그대로 두고 역할을 나눈다: 화면 개발은 `npm run dev`, API 확인은 `vercel dev`(curl), 화면+CSP+실제 사진은 미리보기 배포.
   - 키는 Vercel 환경 변수: Production은 sensitive(다시 볼 수 없음), Development는 sensitive 불가라 일반 — `vercel dev`는 `.env.local`이 아니라 이 값을 읽는다. Preview는 미등록 — 미리보기 배포는 배경 API가 503을 돌려 Picsum 대체 경로로 동작(12/20 확인).
   - GitHub 저장소 연결(12/20): `main` push → Production 자동 배포(커밋에 Vercel 상태 표시). 그 전에는 CLI(`vercel deploy`)로 배포.
-- **보안 헤더(`vercel.json`)** — CSP로 스크립트는 자기 출처만, 이미지는 Unsplash·Picsum, 폰트는 Google Fonts만 허용. `nosniff`, `X-Frame-Options: DENY`(+`frame-ancestors 'none'`), `Referrer-Policy`, `Permissions-Policy`. 스타일은 슬라이더 위치 계산 등 인라인 `style` 속성 때문에 `'unsafe-inline'` 허용 — 사용자 HTML을 렌더링하지 않아 위험이 낮다고 판단.
+- **보안 헤더(`vercel.json`)** — CSP로 스크립트는 자기 출처만, 이미지는 Unsplash·Picsum, 폰트는 Google Fonts만 허용. `nosniff`, `X-Frame-Options: DENY`(+`frame-ancestors 'none'`), `Referrer-Policy`, `Permissions-Policy`. 스타일은 `'unsafe-inline'` 없이 자기 출처·Google Fonts만 — 처음엔 슬라이더 위치 계산의 인라인 `style` 때문에 필요하다고 보고 허용했으나, React는 style을 JS(CSSOM)로 넣어 CSP 대상이 아니었다(12/20 리뷰 지적, 빌드에 CSP를 붙여 위반 0건 확인 후 제거).
 - **에셋 WebP 변환** — 제공 PNG 합계 6.2MB → WebP 약 374KB. 카드 이미지는 폭 800px(카드 표시 폭 약 325~365px의 2배 이상), 프로필 216px·아이콘 64px는 원래 크기, 품질 80, 투명 배경 유지 확인. sharp로 한 번 변환했고 의존성에는 넣지 않음. 원본 PNG는 로컬 `docs/ref/assets_unzipped/`에 있음.
 - **E2E: Playwright(Chromium)** — `e2e/`에 1680px 화면 기준 12개. API는 가짜 응답으로(실제 Unsplash를 부르지 않음).
 - **하네스 보강 (작업 시작 전)** — 평가 항목(접근성·예외 처리·보안)을 사람 눈이 아니라 검사가 지키게 했다.
@@ -61,11 +61,13 @@
   - 이메일 규칙: `^[^\s@]+@(?:[^\s@.]+\.)+[a-zA-Z]{2,}$` — RFC 전체가 아니라 오타를 잡는 실용 규칙(실제 주소인지는 발송해야 앎). 빈 도메인 조각·공백·`@` 두 개는 거부. 앞뒤 공백은 RHF `setValueAs`로 검증 전에 자른다(브라우저도 자르지만 한 번 더 지키는 가드, 지원자 결정). 검증 라이브러리(Yup·Zod)는 필드 하나라 과해서 쓰지 않음.
   - valid(초록 테두리)는 제출을 한 번 시도한 뒤 오류가 없을 때 — RHF 재검증 타이밍과 일치. 제출 전에는 기본 흰 테두리.
   - invalid일 때 전송 버튼은 `disabled`가 아니라 `aria-disabled` + 흐리게: 포커스가 빠지지 않고, 눌러도 오류 문구로 이유를 알려 준다.
+  - 섹션 2 높이는 740px **최소값**(`min-h`) — 고정 높이면 400% 확대(WCAG 1.4.10)에서 폼이 잘렸다(12/20 리뷰).
   - 섹션 2 바탕 `#333333`(명세에 없음): 사진 로딩 전·실패 시 오버레이(검정 50%)만 흰 페이지 위에 깔리면 #808080이라 흰 글자 대비 약 4:1로 AA 미달 → 어두운 바탕 위에 오버레이가 겹쳐 #1a1a1a(보조 문구 약 7:1, 오류 문구 약 6:1).
   - 명세에 없는 값은 Tailwind 기본값: 입력창 왼쪽 여백 16px(`pl-4`, 시안 픽셀과 같음), 오류·성공 문구 Exo 2 16px·입력창과 간격 8px(`mt-2`).
 - R4 필터·결과 없음: 카드 데이터는 시안 4개 + 아시아·오세아니아 포함 추가분, 1000~2000 범위 밖 건축물은 넣지 않는다(슬라이더 범위와 데이터가 어긋나는 경우를 없앰). 연도 슬라이더는 구현 방식별로 feature 브랜치 2개를 나눠 A/B 비교 후 결정: `feature/slider-custom`(직접 만든 `role="slider"`, 핸들 2개) / `feature/slider-native`(`input[type=range]` 2개 겹치기, 핸들 2개). 시안의 핸들 4개 안은 위치가 연도 값에 비례하지 않아 동작 규칙부터 정해야 하므로, 둘 중 나은 쪽에 덧붙여 실험.
   - 대륙 필터: 라디오 그룹 — 하나만 고르는 필터라 의미가 맞고, Tab으로 그룹 진입 후 방향키로 이동. **구현은 `role="radio"` 버튼 대신 `fieldset` + 숨긴 네이티브 `input[type=radio]` + label 탭**: 방향키 이동·선택·순환·Tab 진입 위치를 브라우저가 처리해 키보드 JS가 없다(린트 `prefer-tag-over-role`도 네이티브 요소를 권함). 대신 Home/End는 없음(APG 라디오 패턴 필수 항목 아님). 스타일은 `has-checked:`·`has-focus-visible:`. 버린 대안: ARIA role + 직접 만든 키보드 처리(코드가 늘고 린트 예외 필요).
   - 결과 없음 화면: 안내 문구 + "필터 초기화" 버튼 + 결과 개수 `aria-live` 안내. 페이지 문구가 모두 영어라 "No places match your filters." / "Reset filters", 결과 개수는 sr-only "N places found". 초기화하면 누른 버튼이 사라지므로 포커스를 섹션 제목(h2, `tabIndex=-1`)으로 옮긴다.
+  - 안내 문구에 조건도 넣는다("2 places found in America, 1000 to 2000", 12/20 리뷰, 지원자 결정) — 개수만 읽으면 Asia→America처럼 개수가 같을 때 문구가 그대로라 아무것도 읽히지 않았다.
   - 결과 개수 안내는 값이 멈춘 뒤 500ms에 바꾼다(`useDebouncedValue`, 12/19 리뷰, 지원자 결정) — 슬라이더를 방향키로 누르고 있으면 안내가 계속 반복되어 스크린리더 사용자에게 시끄럽다. 함수 실행을 늦추는 방식(`useDebounce(fn)`) 대신 값 방식: 보여 줄 값이라 한 줄로 끝나고 의존성 배열을 밖에서 받지 않아 린트가 검사한다.
   - **고대비 모드(forced-colors) 대응**(12/19 리뷰): 선택 탭·슬라이더 트랙과 핸들·카드·결과 없음 상자·초기화 버튼·토스트가 배경색으로만 구분돼 Windows 고대비에서 사라졌다 → 그 모드에서만 테두리·시스템 색으로 다시 그림. 평소 화면은 시안 그대로라 요구사항과 충돌 없음(지원자가 먼저 확인 요청). Playwright `forcedColors` 밝은·어두운 테마로 확인, 회귀 E2E는 핵심 흐름이 아니라 두지 않음.
   - 카드: 제목행 → 이미지 9px, 이미지 → 본문 20px(Zeplin, 명세에 없음). 명세 줄간격 "기본"은 글꼴 기본값(normal)인데 Tailwind Preflight가 body에 1.5를 줘 카드가 419px로 커져서 `--leading-natural: normal` 토큰으로 되돌림(Zeplin 본문 6줄 높이 101과 일치). 연도는 스크린리더에만 "Construction began in" 앞말.
