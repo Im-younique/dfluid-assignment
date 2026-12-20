@@ -17,7 +17,7 @@ pre-commit:
       run: npx vitest related --run --passWithNoTests {staged_files}
     secrets:
       run: sh scripts/check-secrets.sh
-    # 화면 코드가 바뀌면 E2E(콘솔 오류·axe 접근성)까지 — 약 3초. 접근성 위반을 제출 직전이 아니라 커밋 때 잡는다.
+    # 화면 코드가 바뀌면 E2E(콘솔 오류·axe 접근성)까지 — 약 7초. 접근성 위반을 제출 직전이 아니라 커밋 때 잡는다.
     e2e:
       glob:
         - 'src/*.{ts,tsx,css}'

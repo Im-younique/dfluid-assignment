@@ -67,3 +67,15 @@
 - **Forbidden City**: The Forbidden City is the imperial palace complex in the center of the Imperial City in Beijing, China. It was the residence of twenty-four Ming and Qing dynasty Emperors and was the center of political power in China from 1420 to 1924. The palace is now administered by the Palace Museum and has been a UNESCO World Heritage Site since 1987. The Forbidden City is one of the most famous palaces in all of Chinese history and is the largest preserved royal palace complex still standing in the world.
 - **Sydney Opera House**: The Sydney Opera House is a multi-venue performing arts centre in Sydney, New South Wales, Australia. Located on the foreshore of Sydney Harbour, it is widely regarded as one of the world's most famous and distinctive buildings, and a masterpiece of 20th-century architecture.
 - **Empire State Building** (요약 앞 3문장): The Empire State Building is a 102-story, supertall skyscraper in the Midtown South neighborhood of Manhattan, New York City, United States. The building was designed in the Art Deco style by Shreve, Lamb & Harmon and constructed between 1930 and 1931. Its name is derived from "Empire State", the nickname of New York state.
+
+## 시안에 없어 추가한 문구
+
+시안에 없는 상태·안내라 직접 정했다(이유는 `docs/DECISIONS.md`).
+
+- 이메일 길이 초과(254자 초과): `Email is too long.`
+- 구독 성공 토스트: `[Demo] Thanks for subscribing!` / `Please check (입력한 주소) to confirm your subscription.`
+- 토스트 닫기 버튼(스크린리더): `Dismiss notification`
+- 결과 없음: `No places match your filters.` / 버튼 `Reset filters`
+- 결과 안내(스크린리더): `N places found in (대륙 또는 all continents), (시작) to (끝)` — 1개면 `1 place`
+- 장소 카드 연도 앞말(스크린리더): `Construction began in`
+- 사진 작가 표기: `Photo by (작가) on Unsplash`(Picsum이면 Picsum), 새 탭 안내(스크린리더) `(opens in new tab)`

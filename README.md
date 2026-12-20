@@ -18,7 +18,7 @@
 ```bash
 npm install
 cp .env.example .env.local   # UNSPLASH_ACCESS_KEY 입력
-npm run dev                  # 개발 서버
+npm run dev                  # 개발 서버 (/api가 없어 배경은 Picsum 대체 이미지 — Unsplash까지 보려면 npx vercel dev 또는 배포본)
 npm run test:run             # 단위 테스트
 npm run test:e2e             # E2E (Playwright, 접근성 axe 포함)
 npm run check                # 타입·린트·포맷·단위 테스트·빌드·번들 비밀 값 검사
@@ -38,7 +38,7 @@ npm run verify:harness       # 훅·검사 자체가 막을 것은 막고 통과
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | R1 프로필 랜덤 배치       | 페이지를 열 때 한 번 Fisher–Yates로 섞음(`src/lib/shuffle.ts`)                                                                                                |
 | R2 배경 이미지 고정       | Unsplash 랜덤 사진을 서버리스 함수로 받아 `localStorage`에 저장, 이후 방문은 저장값 사용. 실패하면 Picsum으로 대체하고 그것도 저장(같은 브라우저에서 안 바뀜) |
-| R3 뉴스레터 폼 검증       | React Hook Form. 제출 시 첫 판정, 이후 입력마다 재판정. 기본·valid·invalid 시안 상태, 성공은 `[Demo]` 토스트                                                  |
+| R3 뉴스레터 폼 검증       | React Hook Form. 제출 시 첫 판정, 이후 입력마다 재판정. 기본·valid·invalid 시안 상태(254자 초과는 별도 문구), 성공은 `[Demo]` 토스트                          |
 | R4 카드 데이터 + 필터 2개 | 카드 8개(대륙마다 최소 1개). 대륙 라디오 + 연도 범위 슬라이더(네이티브 range 2개), 결과 없음 화면과 초기화                                                    |
 
 - 시안과 다르게 한 곳, 시도했다가 버린 것(슬라이더 A안·4핸들안 등)은 [docs/DECISIONS.md](docs/DECISIONS.md). 각 시도는 `feature/*` 브랜치에 남겨 두었습니다.

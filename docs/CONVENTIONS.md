@@ -10,7 +10,7 @@
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | AI가 파일을 수정할 때 | Prettier 포맷 → oxlint. 린트 실패 시 오류가 AI에게 돌아가 즉시 고침                                                                                                                                           | `.claude/settings.json` PostToolUse → `scripts/claude-post-edit.sh`                                        |
 | AI가 작업을 끝내기 전 | 바뀐 파일 포맷·린트(새 폴더 포함), 타입 검사, 단위 테스트, 실패하면 AI가 고친 뒤에 끝냄. 작업 기록(AI_LOG)이 그대로면 **막지 않고 화면 안내만**                                                               | `.claude/settings.json` Stop → `scripts/claude-stop-check.sh`, `scripts/check-docs-updated.sh`             |
-| 커밋 직전             | 바뀐 파일 포맷·린트·임의 값, 타입 검사, 관련 테스트, 화면 코드가 바뀌면 E2E(콘솔 오류·axe 접근성, 약 3초), 비밀 값·개인정보 검사, 커밋 메시지 형식, **작업 기록 동반 여부**(`feat` 커밋에만 PLAN·AI_LOG 필수) | `lefthook.yml`, `scripts/check-secrets.sh`, `scripts/check-commit-msg.sh`, `scripts/check-docs-updated.sh` |
+| 커밋 직전             | 바뀐 파일 포맷·린트·임의 값, 타입 검사, 관련 테스트, 화면 코드가 바뀌면 E2E(콘솔 오류·axe 접근성, 약 7초), 비밀 값·개인정보 검사, 커밋 메시지 형식, **작업 기록 동반 여부**(`feat` 커밋에만 PLAN·AI_LOG 필수) | `lefthook.yml`, `scripts/check-secrets.sh`, `scripts/check-commit-msg.sh`, `scripts/check-docs-updated.sh` |
 | 손으로 확인할 때      | `npm run check` = 타입 → 린트 → 포맷 확인 → 단위 테스트 → 빌드 → 번들 비밀 값 검사                                                                                                                            | `package.json`, `scripts/check-bundle-secrets.sh`                                                          |
 | 하네스를 고친 뒤      | `npm run verify:harness` = 위 훅·검사가 막을 것은 막고 통과시킬 것은 통과시키는지 임시 작업 트리에서 실행(실제 작업 트리 무관)                                                                                | `scripts/verify-harness.sh`                                                                                |
 | 제출 전 최종 확인     | `npm run check:all` = `check` + E2E(접근성 axe 포함) + `verify:harness`(훅·검사 자체 검증) + `npm audit`(배포 의존성, high 이상)                                                                              | `package.json`                                                                                             |
@@ -73,7 +73,7 @@
 - 클래스 순서는 Prettier 플러그인이 정렬 — 손으로 맞추지 않는다.
 - 조건부 클래스는 템플릿 문자열 + 삼항으로 충분하면 라이브러리(clsx 등)를 넣지 않는다.
 - 상태 스타일은 가능한 한 속성 선택자로: `aria-invalid:border-invalid`, `aria-checked:bg-ink`. 상태와 접근성 속성이 하나로 묶여 어긋나지 않는다.
-- 반응형은 후속 작업. 지금은 데스크톱(1680px) 기준으로 만들되, 폭을 고정값 대신 `max-w-*` + 그리드로 잡아 나중에 브레이크포인트만 추가하면 되게 한다.
+- 데스크톱(1680px) 기준(DECISIONS). 폭은 고정값 대신 `max-w-*` + 그리드로 잡는다.
 
 ## 6. 접근성 (평가 항목)
 
