@@ -98,6 +98,14 @@ describe('Toast', () => {
     expect(first).toHaveFocus(); // 새것이 없으면 이전 것
   });
 
+  it('마우스로 닫으면 포커스를 옮기지 않는다(받은 토스트가 멈추지 않게)', () => {
+    renderToast([toast(1, 'First'), toast(2, 'Second')]);
+    const [first, second] = screen.getAllByRole('button', { name: 'Dismiss notification' });
+    first?.focus(); // 브라우저는 마우스로 누른 버튼에도 포커스를 준다
+    fireEvent.click(first as HTMLElement, { detail: 1 });
+    expect(second).not.toHaveFocus();
+  });
+
   it('남은 토스트가 없으면 포커스를 옮기지 않는다', () => {
     renderToast([toast(1, 'Only')]);
     const button = screen.getByRole('button', { name: 'Dismiss notification' });

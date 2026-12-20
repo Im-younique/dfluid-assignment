@@ -107,7 +107,9 @@ const ToastBox = ({ id, isLeaving, children, onDismiss, onExited }: ToastBoxProp
             aria-label="Dismiss notification"
             data-toast-dismiss
             onClick={(event) => {
-              if (document.activeElement === event.currentTarget) {
+              // 키보드로 누른 경우만(detail 0) — 마우스 클릭도 버튼에 포커스를 주는데, 옮기면 받은 토스트가
+              // 포커스 때문에 멈춘 채(링도 안 보임) 닫히지 않는다.
+              if (event.detail === 0 && document.activeElement === event.currentTarget) {
                 moveFocusToNeighborToast(event.currentTarget);
               }
               onDismiss(id);
