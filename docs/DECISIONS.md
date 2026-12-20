@@ -25,7 +25,8 @@
   - 컴포넌트 스타일: 화살표 함수 + default export(지원자 결정).
 - **로컬 서버리스 실행: `vercel dev`** — 배포 환경과 같은 방식으로 `api/` 함수를 돌린다. 버린 대안: Vite 개발 서버에 함수를 붙이는 플러그인 직접 작성(코드가 늘고 배포 환경과 달라질 수 있음).
   - 해 보니(12/19): `vercel dev`는 `vercel.json`의 CSP를 개발 서버에도 붙여, Vite 개발 모드의 인라인 스크립트(React 새로고침)가 `script-src 'self'`에 막혀 화면이 안 그려진다. 배포 빌드는 외부 스크립트 하나뿐이라 문제없음(확인). CSP를 개발용으로 풀면 배포와 설정이 갈라지므로 그대로 두고 역할을 나눈다: 화면 개발은 `npm run dev`, API 확인은 `vercel dev`(curl), 화면+CSP+실제 사진은 미리보기 배포.
-  - 키는 Vercel 환경 변수: Production은 sensitive(다시 볼 수 없음), Development는 sensitive 불가라 일반 — `vercel dev`는 `.env.local`이 아니라 이 값을 읽는다. Preview는 Git 연결이 없어 아직 미등록(미리보기 배포 전에 대시보드에서 추가).
+  - 키는 Vercel 환경 변수: Production은 sensitive(다시 볼 수 없음), Development는 sensitive 불가라 일반 — `vercel dev`는 `.env.local`이 아니라 이 값을 읽는다. Preview는 미등록 — 미리보기 배포는 배경 API가 503을 돌려 Picsum 대체 경로로 동작(12/20 확인).
+  - GitHub 저장소 연결(12/20): `main` push → Production 자동 배포(커밋에 Vercel 상태 표시). 그 전에는 CLI(`vercel deploy`)로 배포.
 - **보안 헤더(`vercel.json`)** — CSP로 스크립트는 자기 출처만, 이미지는 Unsplash·Picsum, 폰트는 Google Fonts만 허용. `nosniff`, `X-Frame-Options: DENY`(+`frame-ancestors 'none'`), `Referrer-Policy`, `Permissions-Policy`. 스타일은 슬라이더 위치 계산 등 인라인 `style` 속성 때문에 `'unsafe-inline'` 허용 — 사용자 HTML을 렌더링하지 않아 위험이 낮다고 판단.
 - **에셋 WebP 변환** — 제공 PNG 합계 6.2MB → WebP 약 374KB. 카드 이미지는 폭 800px(카드 표시 폭 약 325~365px의 2배 이상), 프로필 216px·아이콘 64px는 원래 크기, 품질 80, 투명 배경 유지 확인. sharp로 한 번 변환했고 의존성에는 넣지 않음. 원본 PNG는 로컬 `docs/ref/assets_unzipped/`에 있음.
 - **E2E: Playwright(Chromium)** — `e2e/`에 1680px 화면 기준 12개. API는 가짜 응답으로(실제 Unsplash를 부르지 않음).
