@@ -42,4 +42,4 @@ npm run verify:harness       # 훅·검사 자체가 막을 것은 막고 통과
 | R4 카드 데이터 + 필터 2개 | 카드 8개(대륙마다 최소 1개). 대륙 라디오 + 연도 범위 슬라이더(네이티브 range 2개), 결과 없음 화면과 초기화                                                    |
 
 - 시안과 다르게 한 곳, 시도했다가 버린 것(슬라이더 A안·4핸들안 등)은 [docs/DECISIONS.md](docs/DECISIONS.md). 각 시도는 `feature/*` 브랜치에 남겨 두었습니다.
-- 검사: 단위 테스트(Vitest), E2E와 접근성(Playwright + axe, WCAG 2.1 AA), 커밋 훅(포맷·린트·타입·테스트·비밀 값). Lighthouse 데스크톱 85·96·100·100.
+- 검사: 단위 테스트(Vitest), E2E와 접근성(Playwright + axe, WCAG 2.1 AA), 커밋 훅(포맷·린트·타입·테스트·비밀 값). Lighthouse 데스크톱 89·96·100·100(12/20, 3회 중 중앙값).
