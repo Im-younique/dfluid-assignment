@@ -211,6 +211,15 @@ body {
   outline-offset: 2px;
 }
 /*
+ * 숫자 원이 input보다 위에 있어 핸들 링이 다른 숫자 원에 가려진다 → 포커스한 핸들의 숫자 원에도 같은 링을 그린다.
+ * 포커스한 핸들이 위로 올라오므로 이 원의 링은 가려지지 않는다.
+ */
+.year-range:has([data-handle='start']:focus-visible) .year-range-label[data-handle='start'],
+.year-range:has([data-handle='end']:focus-visible) .year-range-label[data-handle='end'] {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+/*
  * 고대비 모드는 배경색을 지워 트랙·선택 구간·핸들이 사라지므로, 그때만 시스템 색으로 다시 그린다.
  * forced-color-adjust: none이 없으면 브라우저가 선택 구간의 채움색도 지운다.
  */
@@ -227,5 +236,12 @@ body {
   }
   .year-range-input::-moz-range-thumb {
     border: 2px solid CanvasText;
+  }
+  /* 숫자 원도 핸들과 같은 모양으로 — 바탕이 불투명해야 위 숫자가 아래 숫자를 가린다 */
+  .year-range-label {
+    forced-color-adjust: none;
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
   }
 }

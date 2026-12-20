@@ -38,7 +38,19 @@ describe('isStartOnTop', () => {
     [1500, false], // 정확히 가운데는 끝 핸들이 위
     [1501, true],
     [2000, true],
-  ])('시작 %i → %s', (from, expected) => {
-    expect(isStartOnTop(from)).toBe(expected);
+  ])('두 값이 같으면(%i) 움직일 자리가 넓은 쪽이 위 → 시작이 위: %s', (year, expected) => {
+    // 마지막으로 잡은 핸들과 상관없이 같은 결과여야 겹친 채로 빠져나올 수 있다
+    expect(isStartOnTop(year, year, 'start')).toBe(expected);
+    expect(isStartOnTop(year, year, 'end')).toBe(expected);
+  });
+
+  it('값이 다르면 마지막으로 잡은 핸들이 위', () => {
+    expect(isStartOnTop(1300, 1500, 'start')).toBe(true);
+    expect(isStartOnTop(1600, 1700, 'end')).toBe(false);
+  });
+
+  it('아직 아무 핸들도 잡지 않았으면 위치로 정한다', () => {
+    expect(isStartOnTop(1300, 1500, null)).toBe(false);
+    expect(isStartOnTop(1600, 1700, null)).toBe(true);
   });
 });

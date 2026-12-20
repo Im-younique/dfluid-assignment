@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { YEAR_MAX, YEAR_MIN } from '../lib/filterPlaces';
-import { clampEnd, clampStart, isStartOnTop, valueToPercent } from '../lib/yearRange';
+import { clampEnd, clampStart, isStartOnTop, valueToPercent, type Handle } from '../lib/yearRange';
 
 type YearRangeSliderProps = {
   from: number;
@@ -21,11 +22,19 @@ const YearRangeSlider = ({ from, to, onChange }: YearRangeSliderProps) => {
   const fromPercent = valueToPercent(from);
   const toPercent = valueToPercent(to);
   const valueText = `${from} to ${to}`;
+  // 마우스로 누르거나 키보드로 포커스한 핸들 — 위에 올릴 핸들을 정한다
+  const [lastHandle, setLastHandle] = useState<Handle | null>(null);
+  const startOnTop = isStartOnTop(from, to, lastHandle);
+
+  // 숫자 순서를 핸들 위아래와 맞춘다 — 나중에 그린 숫자의 원이 먼저 그린 숫자를 가린다.
+  const startLabel = { key: 'start', year: from, percent: fromPercent };
+  const endLabel = { key: 'end', year: to, percent: toPercent };
+  const labels = startOnTop ? [endLabel, startLabel] : [startLabel, endLabel];
 
   return (
     <fieldset className="flex h-filter-height w-full max-w-filter items-center rounded-full border border-filter-border px-filter-inset">
       <legend className="sr-only">Filter by year</legend>
-      <div className="relative h-slider-handle w-full">
+      <div className="year-range relative h-slider-handle w-full">
         <div aria-hidden="true" className="absolute inset-y-0" style={handleCenterArea}>
           {/* year-range-track·selected: 고대비 모드에서 CSS가 다시 그리려고 찾는 이름 */}
           <div className="year-range-track absolute inset-x-0 top-1/2 h-slider-track -translate-y-1/2 bg-track" />
@@ -42,9 +51,12 @@ const YearRangeSlider = ({ from, to, onChange }: YearRangeSliderProps) => {
           step={1}
           value={from}
           aria-label="Start year"
+          data-handle="start"
           aria-valuetext={valueText}
+          onPointerDown={() => setLastHandle('start')}
+          onFocus={() => setLastHandle('start')}
           onChange={(event) => onChange(clampStart(event.target.valueAsNumber, to), to)}
-          className={`year-range-input absolute inset-0 h-full w-full ${isStartOnTop(from) ? 'z-10' : ''}`}
+          className={`year-range-input absolute inset-0 h-full w-full ${startOnTop ? 'z-10' : ''}`}
         />
         <input
           type="range"
@@ -53,7 +65,10 @@ const YearRangeSlider = ({ from, to, onChange }: YearRangeSliderProps) => {
           step={1}
           value={to}
           aria-label="End year"
+          data-handle="end"
           aria-valuetext={valueText}
+          onPointerDown={() => setLastHandle('end')}
+          onFocus={() => setLastHandle('end')}
           onChange={(event) => onChange(from, clampEnd(event.target.valueAsNumber, from))}
           className="year-range-input absolute inset-0 h-full w-full"
         />
@@ -63,12 +78,20 @@ const YearRangeSlider = ({ from, to, onChange }: YearRangeSliderProps) => {
           className="pointer-events-none absolute inset-y-0 z-20 font-exo text-slider leading-natural text-page"
           style={handleCenterArea}
         >
-          <span className="absolute top-1/2 -translate-1/2" style={{ left: `${fromPercent}%` }}>
-            {from}
-          </span>
-          <span className="absolute top-1/2 -translate-1/2" style={{ left: `${toPercent}%` }}>
-            {to}
-          </span>
+          {/*
+            숫자마다 핸들과 같은 검정 원을 깐다 — 핸들이 겹치면 위 핸들의 숫자가 아래 숫자를 가려 글자가 겹치지 않는다.
+            year-range-label·data-handle: 고대비 모드와 포커스 링을 CSS가 그리려고 찾는 이름.
+          */}
+          {labels.map((label) => (
+            <span
+              key={label.key}
+              data-handle={label.key}
+              className="year-range-label absolute top-1/2 grid size-slider-handle -translate-1/2 place-items-center rounded-full bg-ink"
+              style={{ left: `${label.percent}%` }}
+            >
+              {label.year}
+            </span>
+          ))}
         </div>
       </div>
     </fieldset>
