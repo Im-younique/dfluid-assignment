@@ -25,6 +25,11 @@ pre-commit:
         - 'shared/*.ts'
         - 'e2e/*.ts'
         - 'e2e/**/*.ts'
+        - 'index.html'
+        - 'public/**'
+        - 'vite.config.ts'
+        - 'playwright.config.ts'
+        - 'package.json'
       run: npx playwright test
 
 # 커밋 메시지 형식: "type: 요약" (docs/CONVENTIONS.md 10번)

@@ -119,10 +119,10 @@
 - 단위 테스트 환경: `src/`는 jsdom, `api/`는 Node (Vitest projects `web`/`api`).
 - E2E(Playwright, `e2e/*.spec.ts`, `npm run test:e2e`)는 실제 브라우저가 필요한 흐름만: 새로고침 후 배경 유지(R2), 키보드로 필터 조작 등.
   - **API는 항상 가짜 응답**(`e2e/support/mockApi.ts`). Unsplash 한도를 쓰지 않고, 성공·실패·한도 초과를 매번 같게 재현.
-    페이지를 열면 섹션 2가 항상 `/api/background`를 부르므로 **모든 spec은 `page.goto` 전에 `mockBackground(page)`** — 배경 이미지 요청(Picsum)도 로컬 파일로 돌려 외부 네트워크를 타지 않는다.
-  - 브랜치별 작업 트리(`git worktree`)에서 E2E·커밋할 때는 `E2E_PORT=518x`처럼 포트를 따로 준다. 같은 포트면 다른 브랜치의 개발 서버를 재사용해 엉뚱한 화면을 검사한다(커밋 훅 E2E 포함).
+    페이지를 열면 섹션 2가 항상 `/api/background`를 부르므로 **모든 spec은 `page.goto` 전에 `mockBackground(page)`** — 배경 이미지 요청(Picsum)은 로컬 파일, Google Fonts는 빈 CSS로 돌려 외부 네트워크를 타지 않는다.
+  - E2E는 전용 포트(5199)에 매번 새 개발 서버를 띄운다(떠 있는 서버를 재사용하지 않음, 개발 서버를 켜 둔 채로도 실행 가능). 여러 작업 트리에서 동시에 돌릴 때만 `E2E_PORT=518x`로 포트를 나눈다.
   - **접근성**: 새 화면 상태(결과 없음, 폼 오류·성공 등)를 만들면 그 상태에서 `expectNoA11yViolations(page)`(`e2e/support/a11y.ts`, WCAG 2.1 AA)를 추가.
-  - 알려진 예외는 링크 색 대비 하나(지원자 보류 항목). 링크 색(#18a0fb)을 쓰는 LEARN MORE 요소(이동할 곳이 없어 `button`)에 `data-a11y-exception="link-contrast"`를 붙여 색 대비 검사에서만 제외. 다른 예외는 추가하지 않는다 — 결정이 바뀌면 속성을 지운다.
+  - 알려진 예외는 링크 색 대비 하나(시안 색 유지 결정). 링크 색(#18a0fb)을 쓰는 LEARN MORE 요소(이동할 곳이 없어 `button`)에 `data-a11y-exception="link-contrast"`를 붙여 색 대비 검사에서만 제외. 다른 예외는 추가하지 않는다 — 결정이 바뀌면 속성을 지운다.
 
 ## 10. Git
 

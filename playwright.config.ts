@@ -1,8 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // E2E: 실제 브라우저에서 사용자 흐름 확인 (단위 테스트는 Vitest, src/**/*.test.ts)
-// 포트는 E2E_PORT로 바꿀 수 있다 — 브랜치별 작업 트리를 동시에 돌릴 때 서로의 개발 서버를 재사용하지 않게.
-const port = process.env.E2E_PORT ?? '5173';
+// 개발용(5173)과 다른 전용 포트에 매번 새 서버를 띄운다 — 떠 있는 서버를 재사용하면 다른 작업 트리나
+// 예전 코드를 검사할 수 있다. 동시에 여러 작업 트리에서 돌릴 때는 E2E_PORT로 포트를 나눈다.
+const port = process.env.E2E_PORT ?? '5199';
 const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
@@ -12,6 +13,7 @@ export default defineConfig({
   use: {
     baseURL,
     viewport: { width: 1680, height: 1000 }, // 시안 기준 폭
+    trace: 'retain-on-failure', // 가끔 실패할 때 원인을 볼 수 있게(npx playwright show-trace)
   },
   projects: [
     {
@@ -20,8 +22,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run dev -- --port ${port} --strictPort`,
+    // --bypass-lock: Vite 8은 같은 프로젝트의 개발 서버가 이미 있으면 새 서버를 거부한다(개발 중에도 E2E가 돌게).
+    command: `npm run dev -- --port ${port} --strictPort --bypass-lock`,
     url: baseURL,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
   },
 });
