@@ -42,6 +42,8 @@
   --color-input-bg: rgb(255 255 255 / 0.1);
   --color-valid: #00c300;
   --color-invalid: #ff6633;
+  /* 사진이 밝으면 50% 오버레이만으로는 오류 문구가 거의 안 보여(흰 사진에서 1.35:1), 색은 그대로 두고 글자 뒤만 어둡게 받친다 */
+  --text-shadow-on-image: 0 1px 3px rgb(0 0 0 / 0.7);
 
   /* 레이아웃 */
   --container-page: 1680px;

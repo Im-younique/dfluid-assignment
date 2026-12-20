@@ -89,7 +89,7 @@ const NewsletterForm = () => {
         <p
           id={ERROR_ID}
           role="alert"
-          className="mt-2 font-exo text-control leading-natural text-invalid"
+          className="mt-2 font-exo text-control leading-natural text-invalid text-shadow-on-image"
         >
           {errors.email?.message}
         </p>
